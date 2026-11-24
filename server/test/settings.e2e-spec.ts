@@ -60,6 +60,25 @@ describe('settings and currency (e2e)', () => {
         await http().post(`${api}/settings/reset/nope`).expect(400);
     });
 
+    it('stores the dashboard layout and refuses a malformed one', async () => {
+        const first = (await http().get(`${api}/settings`).expect(200)).body.dashboard;
+        expect(first.widgets.map((w: { id: string }) => w.id)).toContain('heatmap');
+        expect(first.kpis).toHaveLength(6);
+
+        const widgets = [{ id: 'leaks', visible: false, width: 'full' }];
+        const saved = await http()
+            .put(`${api}/settings`)
+            .send({ dashboard: { widgets, kpis: first.kpis } })
+            .expect(200);
+        expect(saved.body.dashboard.widgets).toEqual(widgets);
+
+        await http()
+            .put(`${api}/settings`)
+            .send({ dashboard: { widgets: [{ id: '', visible: true, width: 'wide' }], kpis: [] } })
+            .expect(400);
+        await http().post(`${api}/settings/reset/dashboard`).expect(201);
+    });
+
     it('rejects rules that contradict each other', async () => {
         const rules = (await http().get(`${api}/settings`)).body.rules;
         await http()

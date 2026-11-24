@@ -72,6 +72,26 @@ export const appearanceSchema = z.object({
 });
 export type Appearance = z.infer<typeof appearanceSchema>;
 
+export const KPI_IDS = ['revenue', 'units', 'leads', 'conversion', 'avgDays', 'atRisk'] as const;
+
+/**
+ * What the Overview shows and in what order. Widget ids are free text so that saved reports can
+ * join later; the client ignores ids it does not know and appends widgets it has that are missing.
+ */
+export const dashboardSchema = z.object({
+    widgets: z
+        .array(
+            z.object({
+                id: z.string().min(1).max(64),
+                visible: z.boolean(),
+                width: z.enum(['half', 'full']),
+            }),
+        )
+        .max(60),
+    kpis: z.array(z.object({ id: z.enum(KPI_IDS), visible: z.boolean() })).max(KPI_IDS.length),
+});
+export type Dashboard = z.infer<typeof dashboardSchema>;
+
 export const settingsShape = {
     staleDays: z.number().int().min(1).max(90),
     asOf: z
@@ -85,6 +105,7 @@ export const settingsShape = {
     ),
     rules: rulesSchema,
     appearance: appearanceSchema,
+    dashboard: dashboardSchema,
 };
 
 export const settingsSchema = z.object(settingsShape);
@@ -116,6 +137,20 @@ export const SETTING_DEFAULTS: Settings = {
             behind_target: 0,
         },
         fixableLossReasons: [...FIXABLE_LOSS_REASONS],
+    },
+    dashboard: {
+        widgets: [
+            { id: 'headline', visible: true, width: 'full' },
+            { id: 'pace', visible: true, width: 'full' },
+            { id: 'kpis', visible: true, width: 'full' },
+            { id: 'chart', visible: true, width: 'half' },
+            { id: 'actions', visible: true, width: 'half' },
+            { id: 'drivers', visible: true, width: 'half' },
+            { id: 'leaks', visible: true, width: 'half' },
+            { id: 'heatmap', visible: true, width: 'full' },
+            { id: 'briefing', visible: true, width: 'full' },
+        ],
+        kpis: KPI_IDS.map((id) => ({ id, visible: true })),
     },
     appearance: {
         labels: { good: null, warn: null, bad: null, neutral: null },
