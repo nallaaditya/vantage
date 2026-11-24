@@ -8,6 +8,7 @@ import { DatabaseModule } from './core/database/database.module';
 import { AllExceptionsFilter } from './core/http/all-exceptions.filter';
 import { HealthModule } from './modules/health/health.module';
 import { IngestModule } from './modules/ingest/ingest.module';
+import { InsightsModule } from './modules/insights/insights.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
 
 @Module({
@@ -30,6 +31,7 @@ import { MetricsModule } from './modules/metrics/metrics.module';
     HealthModule,
     IngestModule,
     MetricsModule,
+    InsightsModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },

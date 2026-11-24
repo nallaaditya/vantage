@@ -60,12 +60,12 @@ export interface LostRow {
 }
 
 /** Calendar date a lead was created on, in UTC (so results do not depend on the server time zone). */
-const CREATED = `(l.created_at AT TIME ZONE 'UTC')::date`;
-const ACTIVITY = `(l.last_activity_at AT TIME ZONE 'UTC')::date`;
-const OPEN = `l.status NOT IN ('lost', 'delivered')`;
+export const CREATED = `(l.created_at AT TIME ZONE 'UTC')::date`;
+export const ACTIVITY = `(l.last_activity_at AT TIME ZONE 'UTC')::date`;
+export const OPEN = `l.status NOT IN ('lost', 'delivered')`;
 
 /** Builds " AND l.col = $n" fragments for the optional filters, appending values to params. */
-function leadConditions(f: LeadFilters, params: unknown[]): string {
+export function leadConditions(f: LeadFilters, params: unknown[]): string {
   const parts: string[] = [];
   const add = (col: string, value?: string) => {
     if (!value) return;
