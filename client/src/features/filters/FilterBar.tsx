@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Select } from '@/design-system/components/Select';
-import { formatDate, formatMonth } from '@/shared/format';
+import { formatDate, formatMonthYear } from '@/shared/format';
 import { RangePreset, resolveRange } from '@/shared/filters/filters';
 import type { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
 import { useSourceLabel } from '@/shared/labels';
@@ -30,7 +30,7 @@ export function FilterBar({
         {
             value: RangePreset.Month,
             label: t('filters.presetMonth', {
-                month: query.bounds.asOf ? formatMonth(query.bounds.asOf) : '',
+                month: query.bounds.asOf ? formatMonthYear(query.bounds.asOf) : '',
             }),
         },
         { value: RangePreset.Custom, label: t('filters.presetCustom') },
