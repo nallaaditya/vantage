@@ -9,6 +9,7 @@ import { StorageModule } from './core/storage/storage.module';
 import { AllExceptionsFilter } from './core/http/all-exceptions.filter';
 import { FilesModule } from './modules/files/files.module';
 import { HealthModule } from './modules/health/health.module';
+import { ImportsModule } from './modules/imports/imports.module';
 import { IngestModule } from './modules/ingest/ingest.module';
 import { InsightsModule } from './modules/insights/insights.module';
 import { JobsModule } from './modules/jobs/jobs.module';
@@ -35,6 +36,7 @@ import { MetricsModule } from './modules/metrics/metrics.module';
         HealthModule,
         FilesModule,
         JobsModule,
+        ImportsModule,
         IngestModule,
         MetricsModule,
         InsightsModule,
