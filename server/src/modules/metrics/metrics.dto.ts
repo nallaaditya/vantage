@@ -1,0 +1,153 @@
+import { createZodDto } from 'nestjs-zod';
+import { z } from 'zod';
+import { DEFAULT_STALE_DAYS } from '../../shared/constants/metrics.constants';
+
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD');
+
+/** Filters shared by every metrics endpoint. All optional; defaults are the whole dataset up to "as of". */
+export const metricsQuerySchema = z.object({
+  from: date.optional().describe('Start of the period (default: first lead in the data)'),
+  to: date.optional().describe('End of the period (default: asOf)'),
+  asOf: date
+    .optional()
+    .describe('"Today" for stale and pipeline checks (default: latest activity in the data)'),
+  branchId: z.string().min(1).optional(),
+  repId: z.string().min(1).optional(),
+  source: z.string().min(1).optional(),
+  model: z.string().min(1).optional(),
+  staleDays: z.coerce.number().int().min(1).max(90).default(DEFAULT_STALE_DAYS),
+});
+export class MetricsQueryDto extends createZodDto(metricsQuerySchema) {}
+export type MetricsQuery = z.output<typeof metricsQuerySchema>;
+
+const health = z.enum(['good', 'warn', 'bad', 'neutral']);
+const nullableNumber = z.number().nullable();
+
+const metric = z.object({
+  value: nullableNumber,
+  previous: nullableNumber,
+  deltaPct: nullableNumber.describe('Percent change versus the previous period of equal length'),
+  target: nullableNumber.describe('Target for the period, null when not comparable'),
+  attainment: nullableNumber.describe('value / target (0.5 = 50%)'),
+  status: health,
+});
+
+const range = z.object({ from: date, to: date });
+
+const pipeline = z.object({
+  openCount: z.number(),
+  openValue: z.number(),
+  staleCount: z.number(),
+  staleValue: z.number(),
+});
+
+const branchRow = z.object({
+  id: z.string(),
+  name: z.string(),
+  city: z.string(),
+  leads: z.number(),
+  units: z.number(),
+  revenue: z.number(),
+  targetRevenue: nullableNumber,
+  attainment: nullableNumber,
+  conversion: nullableNumber,
+  avgDaysToDeliver: nullableNumber,
+  status: health,
+  ...pipeline.shape,
+});
+
+export class OverviewDto extends createZodDto(
+  z.object({
+    asOf: date,
+    range,
+    previousRange: range,
+    staleDays: z.number(),
+    kpis: z.object({
+      revenue: metric,
+      units: metric,
+      leads: metric,
+      conversion: metric,
+      avgDaysToDeliver: metric,
+    }),
+    pipeline,
+    trend: z.array(
+      z.object({
+        month: date,
+        leads: z.number(),
+        units: z.number(),
+        revenue: z.number(),
+        targetRevenue: nullableNumber,
+      }),
+    ),
+    branches: z.array(branchRow),
+    headline: z.object({
+      key: z.string(),
+      params: z.record(z.string(), z.union([z.string(), z.number()])),
+    }),
+  }),
+) {}
+
+export class RepsDto extends createZodDto(
+  z.object({
+    range,
+    asOf: date,
+    groupConversion: nullableNumber,
+    items: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        branchId: z.string(),
+        branchName: z.string(),
+        leads: z.number(),
+        units: z.number(),
+        revenue: z.number(),
+        conversion: nullableNumber,
+        avgDaysToDeliver: nullableNumber,
+        ...pipeline.shape,
+      }),
+    ),
+  }),
+) {}
+
+export class FunnelDto extends createZodDto(
+  z.object({
+    range,
+    stages: z.array(
+      z.object({
+        status: z.string(),
+        reached: z.number(),
+        shareOfStart: nullableNumber,
+        conversionFromPrevious: nullableNumber,
+        dropped: z.number().describe('Leads that reached the previous stage but not this one'),
+      }),
+    ),
+    lost: z.object({
+      total: z.number(),
+      value: z.number(),
+      fixable: z.object({ count: z.number(), value: z.number() }),
+      byStage: z.array(z.object({ status: z.string(), count: z.number() })),
+      byReason: z.array(
+        z.object({
+          reason: z.string(),
+          count: z.number(),
+          value: z.number(),
+          fixable: z.boolean(),
+        }),
+      ),
+      byStageReason: z.array(
+        z.object({ status: z.string(), reason: z.string(), count: z.number() }),
+      ),
+    }),
+  }),
+) {}
+
+export class MetaDto extends createZodDto(
+  z.object({
+    asOf: date.nullable(),
+    minDate: date.nullable(),
+    branches: z.array(z.object({ id: z.string(), name: z.string(), city: z.string() })),
+    reps: z.array(z.object({ id: z.string(), name: z.string(), branchId: z.string() })),
+    sources: z.array(z.string()),
+    models: z.array(z.string()),
+  }),
+) {}
