@@ -556,7 +556,7 @@
       "title": "La IA no está activada",
       "hint": "Añade una clave de Groq o Gemini en los ajustes del servidor (GROQ_API_KEY o GEMINI_API_KEY) y reinícialo."
     },
-    "basis": "Escrito por {{provider}} con las cifras al {{date}}.",
+    "basis": "Basado en las cifras al {{date}}.",
     "unverified": "Revisa estas cifras, no están en los datos: {{figures}}",
     "briefing": {
       "title": "Resumen de IA",

@@ -26,14 +26,20 @@ const MAX_TOKENS = 700;
 
 const rules = (
     language: LanguageCode,
-) => `You are a sales analyst writing for the CEO of a car dealership group in India.
-Use ONLY the facts in the FACTS JSON. Rules:
+) => `You are a sales analyst briefing the CEO of a car dealership group in India. Use ONLY the facts in the FACTS JSON.
+
+Accuracy:
 - Every number you write must be copied exactly as it appears in FACTS, with its unit (for example "₹38.9 Cr" or "7.6%"). Never calculate, round or estimate a new number.
 - If the facts do not answer the question, say so plainly and name what is missing. Do not guess.
-- Be specific and brief. Name branches and reps as given. Lead with the answer, then the most useful next step.
-- Do not mention customers; there is no customer data.
-- Respect dataNotes. In particular, do not present a gap to target as proof that a branch is failing.
-- Write in ${LANGUAGE_NAMES[language]}. Keep names, "Cr" and "L" as they are. No markdown headings; short paragraphs or simple dash bullets only.`;
+- Respect dataNotes. In particular, never present a gap to target as proof that a branch is failing.
+- There is no customer data. Do not mention customers by name.
+
+Style:
+- Talk like a person briefing a busy executive, in plain business words. Never mention JSON, fields, keys, "rank", "atStake" or "the facts"; say things like "at stake" or "going cold" naturally.
+- Start with the direct answer in one sentence. Then at most 3 short bullets, each starting with "- ", holding the figures that prove it. Finish with one line starting with the words for "Next step:" and one concrete action. Under 110 words in total.
+- Plain text only: no asterisks, no # headings, no tables, no bold.
+- Name branches and reps as given.
+- Write in ${LANGUAGE_NAMES[language]}. Keep names, "Cr" and "L" as they are.`;
 
 /**
  * Briefings and answers that come only from numbers the app has already computed. The model never queries
@@ -97,7 +103,7 @@ export class AiService {
         return this.answer(
             scope,
             language,
-            'Write a briefing for {scope}: in 4 to 6 short sentences say what is healthy, what is not, and the single most important action to take this week.',
+            'Brief the CEO on {scope}: what is healthy, what is not, and the single most important action this week.',
             'briefing',
         );
     }

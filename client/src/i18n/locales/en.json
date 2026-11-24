@@ -556,7 +556,7 @@
       "title": "AI is not switched on",
       "hint": "Add a Groq or Gemini key to the server settings (GROQ_API_KEY or GEMINI_API_KEY) and restart it."
     },
-    "basis": "Written by {{provider}} from the figures as of {{date}}.",
+    "basis": "Based on the figures as of {{date}}.",
     "unverified": "Check these figures, they are not in the data: {{figures}}",
     "briefing": {
       "title": "AI summary",

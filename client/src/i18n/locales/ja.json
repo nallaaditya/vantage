@@ -539,7 +539,7 @@
       "title": "AIは有効になっていません",
       "hint": "サーバー設定にGroqまたはGeminiのキー（GROQ_API_KEYまたはGEMINI_API_KEY）を追加し、再起動してください。"
     },
-    "basis": "{{provider}}が{{date}}時点の数値から作成しました。",
+    "basis": "{{date}}時点の数値にもとづきます。",
     "unverified": "次の数値はデータにありません。ご確認ください：{{figures}}",
     "briefing": {
       "title": "AIサマリー",

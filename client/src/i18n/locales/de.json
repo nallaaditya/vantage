@@ -556,7 +556,7 @@
       "title": "KI ist nicht eingeschaltet",
       "hint": "Tragen Sie in den Servereinstellungen einen Groq- oder Gemini-Schlüssel ein (GROQ_API_KEY oder GEMINI_API_KEY) und starten Sie den Server neu."
     },
-    "basis": "Geschrieben von {{provider}} aus den Zahlen, Stand {{date}}.",
+    "basis": "Basierend auf den Zahlen, Stand {{date}}.",
     "unverified": "Bitte prüfen, diese Zahlen stehen nicht in den Daten: {{figures}}",
     "briefing": {
       "title": "KI-Zusammenfassung",

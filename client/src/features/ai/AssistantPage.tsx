@@ -9,6 +9,7 @@ import { Skeleton } from '@/design-system/components/Skeleton';
 import { useAiStatus, useAsk } from '@/shared/api/hooks';
 import type { AiAnswer } from '@/shared/api/types';
 import { AnswerNote } from './AnswerNote';
+import { RichText } from './RichText';
 import { useAiLanguage } from './useAiLanguage';
 
 interface Message {
@@ -96,7 +97,7 @@ export function AssistantPage() {
                         <Card
                             className={`flex max-w-[90%] flex-col gap-2 ${m.role === 'user' ? 'bg-accent-soft' : ''}`}
                         >
-                            <p className="whitespace-pre-wrap">{m.text}</p>
+                            {m.role === 'user' ? <p>{m.text}</p> : <RichText text={m.text} />}
                             {m.answer && <AnswerNote answer={m.answer} />}
                         </Card>
                     </li>

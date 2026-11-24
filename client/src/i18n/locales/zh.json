@@ -539,7 +539,7 @@
       "title": "AI 未开启",
       "hint": "在服务器设置中添加 Groq 或 Gemini 密钥（GROQ_API_KEY 或 GEMINI_API_KEY），然后重启服务器。"
     },
-    "basis": "由 {{provider}} 根据截至 {{date}} 的数字撰写。",
+    "basis": "基于截至 {{date}} 的数字。",
     "unverified": "请核对，以下数字不在数据中：{{figures}}",
     "briefing": {
       "title": "AI 摘要",

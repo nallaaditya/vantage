@@ -14,12 +14,7 @@ export function AnswerNote({ answer }: { answer: AiAnswer }) {
                     {t('ai.unverified', { figures: answer.unverified.join(', ') })}
                 </p>
             )}
-            <p>
-                {t('ai.basis', {
-                    provider: answer.provider,
-                    date: formatDate(answer.asOf),
-                })}
-            </p>
+            <p>{t('ai.basis', { date: formatDate(answer.asOf) })}</p>
         </div>
     );
 }

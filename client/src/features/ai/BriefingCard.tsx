@@ -5,6 +5,7 @@ import { Card } from '@/design-system/components/Card';
 import { Skeleton } from '@/design-system/components/Skeleton';
 import { useAiStatus, useBriefing } from '@/shared/api/hooks';
 import { AnswerNote } from './AnswerNote';
+import { RichText } from './RichText';
 import { useAiLanguage } from './useAiLanguage';
 
 interface BriefingCardProps {
@@ -48,7 +49,7 @@ export function BriefingCard({ branchId, repId }: BriefingCardProps) {
                 </div>
             ) : briefing.data ? (
                 <>
-                    <p className="whitespace-pre-wrap">{briefing.data.text}</p>
+                    <RichText text={briefing.data.text} />
                     <AnswerNote answer={briefing.data} />
                 </>
             ) : (

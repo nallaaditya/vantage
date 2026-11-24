@@ -539,7 +539,7 @@
       "title": "AI가 켜져 있지 않습니다",
       "hint": "서버 설정에 Groq 또는 Gemini 키(GROQ_API_KEY 또는 GEMINI_API_KEY)를 추가하고 서버를 다시 시작하세요."
     },
-    "basis": "{{provider}}이(가) {{date}} 기준 수치로 작성했습니다.",
+    "basis": "{{date}} 기준 수치를 바탕으로 합니다.",
     "unverified": "다음 수치는 데이터에 없으니 확인하세요: {{figures}}",
     "briefing": {
       "title": "AI 요약",
