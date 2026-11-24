@@ -57,6 +57,23 @@ describe('AI (e2e)', () => {
         expect(res.body.error.code).toBe('AI_NOT_CONFIGURED');
     });
 
+    it("gives the model the money leaks, rankings and repeating patterns, and the account's own going-cold rule", async () => {
+        app = await appWith({ GROQ_API_KEY: 'test-key' });
+        await http().delete(`${api}/ingest/data`).expect(204);
+        await http().post(`${api}/ingest/sample`).expect(200);
+        await http().put(`${api}/settings`).send({ staleDays: 10 }).expect(200);
+        const calls = fakeProviders(() => groqSays('Fine.'));
+
+        await http().post(`${api}/ai/briefing`).send({ language: 'en' }).expect(200);
+        const sent = calls[0].body.messages!.map((m) => m.content).join('\n');
+        expect(sent).toContain('no activity for 10 or more days');
+        expect(sent).toContain('moneyLeaks');
+        expect(sent).toContain('repeatingPatterns');
+        expect(sent).toContain('realisticallyRecoverable');
+        expect(sent).toContain('only 7 months');
+        await http().post(`${api}/settings/reset/staleDays`).expect(201);
+    });
+
     it('sends only computed facts (never customer data), checks the answer and caches it', async () => {
         app = await appWith({ GROQ_API_KEY: 'test-key' });
         await http().delete(`${api}/ingest/data`).expect(204);

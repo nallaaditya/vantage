@@ -52,3 +52,41 @@ export class InsightsDto extends createZodDto(
 export type InsightItem = z.output<typeof InsightsDto.schema>['items'][number];
 /** An alert before its owner and recoverable amount are worked out. */
 export type RawInsight = Omit<InsightItem, 'recoverable' | 'owner'>;
+
+export const PATTERN_TYPES = ['loss_concentration', 'weak_source', 'slow_model'] as const;
+export type PatternType = (typeof PATTERN_TYPES)[number];
+
+export class PatternsDto extends createZodDto(
+    z.object({
+        asOf: date,
+        range: z.object({ from: date, to: date }),
+        notes: z.object({
+            months: z.number().describe('Whole months of history in the data'),
+            seasonalityReliable: z
+                .boolean()
+                .describe('Seasonal patterns need a year or more of history'),
+        }),
+        items: z.array(
+            z.object({
+                id: z.string(),
+                type: z.enum(PATTERN_TYPES),
+                confidence: z
+                    .enum(['high', 'medium', 'low'])
+                    .describe('From how many past deals the pattern rests on'),
+                evidenceCount: z
+                    .number()
+                    .describe('Past leads or deliveries the pattern is seen in'),
+                valueAtStake: z.number(),
+                recoverable: z.number(),
+                owner: z.object({
+                    kind: z.enum(['branch', 'team']),
+                    name: z.string().nullable(),
+                }),
+                steps: z
+                    .array(z.string())
+                    .describe('Ranked mitigation steps, as keys of patterns.steps.<key>'),
+                params: z.record(z.string(), z.union([z.string(), z.number()])),
+            }),
+        ),
+    }),
+) {}

@@ -71,6 +71,24 @@ describe('Insights (e2e)', () => {
         ).toBe(body.items.length);
     });
 
+    it('finds repeating patterns with the evidence behind each and a ranked plan', async () => {
+        const { body } = await get('/insights/patterns').expect(200);
+        expect(body.notes.months).toBeLessThan(12);
+        expect(body.notes.seasonalityReliable).toBe(false);
+        for (const p of body.items) {
+            expect(p.evidenceCount).toBeGreaterThan(0);
+            expect(['high', 'medium', 'low']).toContain(p.confidence);
+            expect(p.steps.length).toBeGreaterThan(0);
+            expect(p.recoverable).toBeLessThanOrEqual(p.valueAtStake);
+        }
+        const rec = body.items.map((p: { recoverable: number }) => p.recoverable);
+        expect(rec).toEqual([...rec].sort((a, b) => b - a));
+        const weak = body.items.find((p: { type: string }) => p.type === 'weak_source');
+        expect(weak.params.source).toBe('social_media');
+        expect(weak.params.leads).toBe(72);
+        expect(weak.confidence).toBe('high');
+    });
+
     it('flags Lakeside as the lagging branch with the sales it missed', async () => {
         const lag = (await items()).find((i) => i.type === 'lagging_branch');
         expect(lag).toBeDefined();
