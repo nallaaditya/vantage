@@ -20,6 +20,8 @@ import type {
     Insights,
     Meta,
     Overview,
+    Rank,
+    Compare,
     Reps,
     WorkspaceStatus,
 } from './types';
@@ -50,6 +52,20 @@ export const useOverview = (p: ApiParams, enabled = true) =>
     useQuery({
         queryKey: keys.overview(p),
         queryFn: () => api.get<Overview>('/metrics/overview', p),
+        enabled,
+    });
+
+export const useRank = (p: Record<string, string | undefined>, enabled = true) =>
+    useQuery({
+        queryKey: ['rank', p],
+        queryFn: () => api.get<Rank>('/metrics/rank', p),
+        enabled,
+    });
+
+export const useCompare = (p: Record<string, string | undefined>, enabled = true) =>
+    useQuery({
+        queryKey: ['compare', p],
+        queryFn: () => api.get<Compare>('/metrics/compare', p),
         enabled,
     });
 

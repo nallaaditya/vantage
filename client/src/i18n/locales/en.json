@@ -20,7 +20,8 @@
     "import": "Import",
     "downloads": "Downloads",
     "settings": "Settings",
-    "main": "Main navigation"
+    "main": "Main navigation",
+    "compare": "Compare"
   },
   "theme": {
     "label": "Theme",
@@ -520,7 +521,9 @@
       "staleBad": "Going cold: act above (% of open leads)",
       "fixable": "Loss reasons we can fix (one per line)",
       "reset": "Reset to defaults",
-      "recovery": "Share of the rupees at stake that acting wins back, by alert type"
+      "recovery": "Share of the rupees at stake that acting wins back, by alert type",
+      "topN": "How many best performers to show",
+      "bottomN": "How many weakest to show"
     }
   },
   "leads": {
@@ -637,5 +640,53 @@
     "fixable_losses": "Fixable losses",
     "delivery_delays": "Delivery delays",
     "behind_target": "Behind target"
+  },
+  "compare": {
+    "title": "Compare periods",
+    "subtitle": "Set any two periods side by side: this month against last month, this year against last year, or your own dates.",
+    "preset": "Compare",
+    "presets": {
+      "monthOnMonth": "This month vs last month",
+      "yearOnYear": "This month vs same month last year",
+      "last30": "Last 30 days vs the 30 before",
+      "custom": "Choose my own dates"
+    },
+    "by": "Compare by",
+    "dimension": {
+      "branch": "Branch",
+      "rep": "Sales officer",
+      "source": "Lead source",
+      "model": "Model"
+    },
+    "aFrom": "This period from",
+    "aTo": "This period to",
+    "bFrom": "Compared with from",
+    "bTo": "Compared with to",
+    "invalid": "A period cannot end before it starts.",
+    "thisPeriod": "This period",
+    "thatPeriod": "Compared with",
+    "change": "Change",
+    "noEarlier": "There is no data in the comparison period, so there is nothing to compare with."
+  },
+  "rank": {
+    "measure": "Measure",
+    "metric": {
+      "revenue": "Revenue",
+      "units": "Cars delivered",
+      "conversion": "Conversion",
+      "avgDays": "Days to deliver"
+    },
+    "branch": {
+      "title": "Best and weakest branches",
+      "sub": "The top {{top}} and the bottom {{bottom}} branches on one measure."
+    },
+    "rep": {
+      "title": "Sales leaderboard",
+      "sub": "The top {{top}} sales officers against the bottom {{bottom}} on one measure."
+    },
+    "best": "Top {{count}}",
+    "weakest": "Bottom {{count}}",
+    "empty": "Nobody has enough activity in this period to be ranked.",
+    "minLeads": "People with fewer than {{count}} leads are left out of the conversion ranking."
   }
 }

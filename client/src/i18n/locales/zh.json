@@ -20,7 +20,8 @@
     "import": "导入",
     "downloads": "下载",
     "settings": "设置",
-    "main": "主导航"
+    "main": "主导航",
+    "compare": "对比"
   },
   "theme": {
     "label": "主题",
@@ -507,7 +508,9 @@
       "staleBad": "变冷:行动线(未结线索的%)",
       "fixable": "我们能改善的流失原因(每行一个)",
       "reset": "恢复默认",
-      "recovery": "各类预警采取行动后可挽回的金额比例"
+      "recovery": "各类预警采取行动后可挽回的金额比例",
+      "topN": "显示前几名",
+      "bottomN": "显示后几名"
     }
   },
   "leads": {
@@ -620,5 +623,53 @@
     "fixable_losses": "可挽回流失",
     "delivery_delays": "交付延迟",
     "behind_target": "落后于目标"
+  },
+  "compare": {
+    "title": "周期对比",
+    "subtitle": "并排对比任意两个周期:本月对上月、今年对去年,或自定义日期。",
+    "preset": "对比方式",
+    "presets": {
+      "monthOnMonth": "本月对上月",
+      "yearOnYear": "本月对去年同月",
+      "last30": "最近30天对之前30天",
+      "custom": "自选日期"
+    },
+    "by": "对比维度",
+    "dimension": {
+      "branch": "分店",
+      "rep": "销售顾问",
+      "source": "线索来源",
+      "model": "车型"
+    },
+    "aFrom": "本期开始",
+    "aTo": "本期结束",
+    "bFrom": "对比期开始",
+    "bTo": "对比期结束",
+    "invalid": "周期的结束不能早于开始。",
+    "thisPeriod": "本期",
+    "thatPeriod": "对比期",
+    "change": "变化",
+    "noEarlier": "对比期内没有数据,因此无法对比。"
+  },
+  "rank": {
+    "measure": "指标",
+    "metric": {
+      "revenue": "收入",
+      "units": "交付车辆",
+      "conversion": "转化率",
+      "avgDays": "交付天数"
+    },
+    "branch": {
+      "title": "最强与最弱分店",
+      "sub": "按一项指标列出前 {{top}} 名与后 {{bottom}} 名分店。"
+    },
+    "rep": {
+      "title": "销售排行榜",
+      "sub": "按一项指标对比前 {{top}} 名与后 {{bottom}} 名销售顾问。"
+    },
+    "best": "前 {{count}} 名",
+    "weakest": "后 {{count}} 名",
+    "empty": "本期内没有足够的数据来排名。",
+    "minLeads": "线索少于 {{count}} 条的人员不计入转化率排名。"
   }
 }

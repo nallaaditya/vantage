@@ -18,6 +18,8 @@ const BASE_ROUTES: Record<string, unknown> = {
             minLeadsRep: 8,
             severity: { high: 10_000_000, medium: 3_000_000 },
             highDelayShare: 0.4,
+            topN: 3,
+            bottomN: 3,
             staleShare: { warn: 0.25, bad: 0.5 },
             recoveryRates: {
                 stale_leads: 0.3,

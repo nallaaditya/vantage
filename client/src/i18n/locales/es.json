@@ -20,7 +20,8 @@
     "import": "Importar",
     "downloads": "Descargas",
     "settings": "Ajustes",
-    "main": "Navegación principal"
+    "main": "Navegación principal",
+    "compare": "Comparar"
   },
   "theme": {
     "label": "Tema",
@@ -520,7 +521,9 @@
       "staleBad": "Enfriándose: actuar desde (% de leads abiertos)",
       "fixable": "Motivos de pérdida que podemos corregir (uno por línea)",
       "reset": "Restablecer valores",
-      "recovery": "Parte de las rupias en juego que se recupera al actuar, por tipo de alerta"
+      "recovery": "Parte de las rupias en juego que se recupera al actuar, por tipo de alerta",
+      "topN": "Cuántos mejores mostrar",
+      "bottomN": "Cuántos más débiles mostrar"
     }
   },
   "leads": {
@@ -637,5 +640,53 @@
     "fixable_losses": "Pérdidas evitables",
     "delivery_delays": "Retrasos de entrega",
     "behind_target": "Por debajo del objetivo"
+  },
+  "compare": {
+    "title": "Comparar periodos",
+    "subtitle": "Pon dos periodos cualquiera lado a lado: este mes y el anterior, este año y el pasado, o tus fechas.",
+    "preset": "Comparación",
+    "presets": {
+      "monthOnMonth": "Este mes y el anterior",
+      "yearOnYear": "Este mes y el mismo mes del año pasado",
+      "last30": "Últimos 30 días y los 30 anteriores",
+      "custom": "Elegir mis fechas"
+    },
+    "by": "Comparar por",
+    "dimension": {
+      "branch": "Sucursal",
+      "rep": "Asesor comercial",
+      "source": "Origen del lead",
+      "model": "Modelo"
+    },
+    "aFrom": "Este periodo desde",
+    "aTo": "Este periodo hasta",
+    "bFrom": "Comparado desde",
+    "bTo": "Comparado hasta",
+    "invalid": "Un periodo no puede terminar antes de empezar.",
+    "thisPeriod": "Este periodo",
+    "thatPeriod": "Comparado con",
+    "change": "Cambio",
+    "noEarlier": "No hay datos en el periodo de comparación, así que no hay con qué comparar."
+  },
+  "rank": {
+    "measure": "Medida",
+    "metric": {
+      "revenue": "Ingresos",
+      "units": "Autos entregados",
+      "conversion": "Conversión",
+      "avgDays": "Días hasta la entrega"
+    },
+    "branch": {
+      "title": "Mejores y más débiles sucursales",
+      "sub": "Las {{top}} primeras y las {{bottom}} últimas sucursales en una medida."
+    },
+    "rep": {
+      "title": "Clasificación de ventas",
+      "sub": "Los {{top}} mejores asesores frente a los {{bottom}} últimos en una medida."
+    },
+    "best": "Top {{count}}",
+    "weakest": "Últimos {{count}}",
+    "empty": "Nadie tiene actividad suficiente en este periodo para clasificarse.",
+    "minLeads": "Quienes tienen menos de {{count}} leads quedan fuera del ranking de conversión."
   }
 }

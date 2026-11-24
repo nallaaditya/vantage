@@ -20,7 +20,8 @@
     "import": "Import",
     "downloads": "Downloads",
     "settings": "Einstellungen",
-    "main": "Hauptnavigation"
+    "main": "Hauptnavigation",
+    "compare": "Vergleich"
   },
   "theme": {
     "label": "Design",
@@ -520,7 +521,9 @@
       "staleBad": "Erkalten: handeln ab (% offener Leads)",
       "fixable": "Verlustgründe, die wir beheben können (einer pro Zeile)",
       "reset": "Auf Standard zurücksetzen",
-      "recovery": "Anteil des Betrags, den Handeln zurückholt, je Alarmtyp"
+      "recovery": "Anteil des Betrags, den Handeln zurückholt, je Alarmtyp",
+      "topN": "Wie viele Beste angezeigt werden",
+      "bottomN": "Wie viele Schwächste angezeigt werden"
     }
   },
   "leads": {
@@ -637,5 +640,53 @@
     "fixable_losses": "Vermeidbare Verluste",
     "delivery_delays": "Lieferverzögerungen",
     "behind_target": "Hinter dem Ziel"
+  },
+  "compare": {
+    "title": "Zeiträume vergleichen",
+    "subtitle": "Stellen Sie beliebige Zeiträume gegenüber: diesen Monat gegen den letzten, dieses Jahr gegen das letzte oder eigene Daten.",
+    "preset": "Vergleich",
+    "presets": {
+      "monthOnMonth": "Dieser Monat gegen Vormonat",
+      "yearOnYear": "Dieser Monat gegen Vorjahresmonat",
+      "last30": "Letzte 30 Tage gegen die 30 davor",
+      "custom": "Eigene Daten wählen"
+    },
+    "by": "Vergleichen nach",
+    "dimension": {
+      "branch": "Filiale",
+      "rep": "Verkaufsberater",
+      "source": "Lead-Quelle",
+      "model": "Modell"
+    },
+    "aFrom": "Dieser Zeitraum ab",
+    "aTo": "Dieser Zeitraum bis",
+    "bFrom": "Vergleichszeitraum ab",
+    "bTo": "Vergleichszeitraum bis",
+    "invalid": "Ein Zeitraum kann nicht vor seinem Beginn enden.",
+    "thisPeriod": "Dieser Zeitraum",
+    "thatPeriod": "Verglichen mit",
+    "change": "Veränderung",
+    "noEarlier": "Im Vergleichszeitraum gibt es keine Daten, daher ist kein Vergleich möglich."
+  },
+  "rank": {
+    "measure": "Kennzahl",
+    "metric": {
+      "revenue": "Umsatz",
+      "units": "Ausgelieferte Fahrzeuge",
+      "conversion": "Conversion",
+      "avgDays": "Tage bis zur Lieferung"
+    },
+    "branch": {
+      "title": "Stärkste und schwächste Filialen",
+      "sub": "Die besten {{top}} und die letzten {{bottom}} Filialen bei einer Kennzahl."
+    },
+    "rep": {
+      "title": "Verkaufs-Rangliste",
+      "sub": "Die besten {{top}} Berater gegen die letzten {{bottom}} bei einer Kennzahl."
+    },
+    "best": "Top {{count}}",
+    "weakest": "Letzte {{count}}",
+    "empty": "In diesem Zeitraum hat niemand genug Aktivität für eine Rangfolge.",
+    "minLeads": "Personen mit weniger als {{count}} Leads fehlen in der Conversion-Rangliste."
   }
 }

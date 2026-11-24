@@ -20,7 +20,8 @@
     "import": "インポート",
     "downloads": "ダウンロード",
     "settings": "設定",
-    "main": "メインナビゲーション"
+    "main": "メインナビゲーション",
+    "compare": "比較"
   },
   "theme": {
     "label": "テーマ",
@@ -507,7 +508,9 @@
       "staleBad": "失注リスク: 要対応(進行中リード比%)",
       "fixable": "対処できる失注理由(1行に1つ)",
       "reset": "初期値に戻す",
-      "recovery": "アラート種別ごとの、対応で取り戻せる金額の割合"
+      "recovery": "アラート種別ごとの、対応で取り戻せる金額の割合",
+      "topN": "表示する上位の数",
+      "bottomN": "表示する下位の数"
     }
   },
   "leads": {
@@ -620,5 +623,53 @@
     "fixable_losses": "防げた失注",
     "delivery_delays": "納車遅延",
     "behind_target": "目標未達"
+  },
+  "compare": {
+    "title": "期間を比較",
+    "subtitle": "任意の2つの期間を並べて比較: 今月と先月、今年と昨年、または自由な日付。",
+    "preset": "比較の種類",
+    "presets": {
+      "monthOnMonth": "今月と先月",
+      "yearOnYear": "今月と昨年同月",
+      "last30": "直近30日とその前の30日",
+      "custom": "日付を指定"
+    },
+    "by": "比較の単位",
+    "dimension": {
+      "branch": "支店",
+      "rep": "営業担当",
+      "source": "リード獲得元",
+      "model": "モデル"
+    },
+    "aFrom": "今回の開始日",
+    "aTo": "今回の終了日",
+    "bFrom": "比較対象の開始日",
+    "bTo": "比較対象の終了日",
+    "invalid": "終了日は開始日より前にできません。",
+    "thisPeriod": "今回の期間",
+    "thatPeriod": "比較対象",
+    "change": "変化",
+    "noEarlier": "比較期間にデータがないため、比較できません。"
+  },
+  "rank": {
+    "measure": "指標",
+    "metric": {
+      "revenue": "売上",
+      "units": "納車台数",
+      "conversion": "成約率",
+      "avgDays": "納車までの日数"
+    },
+    "branch": {
+      "title": "好調な支店と不調な支店",
+      "sub": "1つの指標での上位{{top}}支店と下位{{bottom}}支店。"
+    },
+    "rep": {
+      "title": "営業ランキング",
+      "sub": "1つの指標での上位{{top}}名と下位{{bottom}}名の比較。"
+    },
+    "best": "上位{{count}}",
+    "weakest": "下位{{count}}",
+    "empty": "この期間は順位を付けるのに十分な実績がありません。",
+    "minLeads": "リードが{{count}}件未満の担当は成約率の順位に含めません。"
   }
 }

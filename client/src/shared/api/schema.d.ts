@@ -519,6 +519,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/metrics/rank': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Branches, reps, sources or models ranked on one measure, best first
+         * @description Powers leaderboards and top / bottom performer views.
+         */
+        get: operations['MetricsController_rank'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/metrics/compare': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One measure for two periods side by side
+         * @description Any two periods: this month against last month, this year against last year. Periods with no data come back as null.
+         */
+        get: operations['MetricsController_compare'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/insights': {
         parameters: {
             query?: never;
@@ -867,6 +907,8 @@ export interface components {
                     delivery_delays: number;
                     behind_target: number;
                 };
+                topN: number;
+                bottomN: number;
                 fixableLossReasons: string[];
             };
             appearance: {
@@ -917,6 +959,8 @@ export interface components {
                     delivery_delays: number;
                     behind_target: number;
                 };
+                topN: number;
+                bottomN: number;
                 fixableLossReasons: string[];
             };
             appearance?: {
@@ -1261,6 +1305,57 @@ export interface components {
                     count: number;
                 }[];
             };
+        };
+        RankDto_Output: {
+            /** @enum {string} */
+            dimension: 'branch' | 'rep' | 'source' | 'model';
+            /** @enum {string} */
+            metric: 'revenue' | 'units' | 'conversion' | 'avgDays';
+            range: {
+                from: string;
+                to: string;
+            };
+            /** @description The same measure for everyone together */
+            groupValue: number | null;
+            /** @description Best first. Ineligible rows come last. */
+            rows: {
+                key: string;
+                label: string;
+                value: number | null;
+                leads: number;
+                units: number;
+                revenue: number;
+                conversion: number | null;
+                avgDaysToDeliver: number | null;
+                /** @description False when there are too few leads to rank on this measure */
+                eligible: boolean;
+            }[];
+        };
+        CompareDto_Output: {
+            /** @enum {string} */
+            dimension: 'branch' | 'rep' | 'source' | 'model';
+            /** @enum {string} */
+            metric: 'revenue' | 'units' | 'conversion' | 'avgDays';
+            a: {
+                from: string;
+                to: string;
+            };
+            b: {
+                from: string;
+                to: string;
+            };
+            totals: {
+                a: number | null;
+                b: number | null;
+                deltaPct: number | null;
+            };
+            rows: {
+                a: number | null;
+                b: number | null;
+                deltaPct: number | null;
+                key: string;
+                label: string;
+            }[];
         };
         InsightsDto_Output: {
             asOf: string;
@@ -2041,6 +2136,72 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['FunnelDto_Output'];
+                };
+            };
+        };
+    };
+    MetricsController_rank: {
+        parameters: {
+            query?: {
+                /** @description Start of the period (default: first lead in the data) */
+                from?: string;
+                /** @description End of the period (default: asOf) */
+                to?: string;
+                /** @description "Today" for stale and pipeline checks (default: latest activity in the data) */
+                asOf?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                staleDays?: number;
+                dimension?: 'branch' | 'rep' | 'source' | 'model';
+                metric?: 'revenue' | 'units' | 'conversion' | 'avgDays';
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['RankDto_Output'];
+                };
+            };
+        };
+    };
+    MetricsController_compare: {
+        parameters: {
+            query: {
+                /** @description "Today" for stale and pipeline checks (default: latest activity in the data) */
+                asOf?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                staleDays?: number;
+                dimension?: 'branch' | 'rep' | 'source' | 'model';
+                metric?: 'revenue' | 'units' | 'conversion' | 'avgDays';
+                aFrom: string;
+                aTo: string;
+                bFrom: string;
+                bTo: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CompareDto_Output'];
                 };
             };
         };

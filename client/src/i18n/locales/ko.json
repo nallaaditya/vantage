@@ -20,7 +20,8 @@
     "import": "가져오기",
     "downloads": "다운로드",
     "settings": "설정",
-    "main": "주 메뉴"
+    "main": "주 메뉴",
+    "compare": "비교"
   },
   "theme": {
     "label": "테마",
@@ -507,7 +508,9 @@
       "staleBad": "식어가는 리드: 조치(진행 중 리드의 %)",
       "fixable": "개선할 수 있는 실주 사유(한 줄에 하나)",
       "reset": "기본값으로 되돌리기",
-      "recovery": "경보 유형별로 조치해 되찾을 수 있는 금액 비율"
+      "recovery": "경보 유형별로 조치해 되찾을 수 있는 금액 비율",
+      "topN": "표시할 상위 수",
+      "bottomN": "표시할 하위 수"
     }
   },
   "leads": {
@@ -620,5 +623,53 @@
     "fixable_losses": "막을 수 있던 실주",
     "delivery_delays": "인도 지연",
     "behind_target": "목표 미달"
+  },
+  "compare": {
+    "title": "기간 비교",
+    "subtitle": "임의의 두 기간을 나란히 비교합니다: 이번 달과 지난달, 올해와 작년, 또는 직접 정한 날짜.",
+    "preset": "비교 방식",
+    "presets": {
+      "monthOnMonth": "이번 달과 지난달",
+      "yearOnYear": "이번 달과 작년 같은 달",
+      "last30": "최근 30일과 그 이전 30일",
+      "custom": "날짜 직접 선택"
+    },
+    "by": "비교 기준",
+    "dimension": {
+      "branch": "지점",
+      "rep": "영업 담당",
+      "source": "리드 출처",
+      "model": "모델"
+    },
+    "aFrom": "이번 기간 시작",
+    "aTo": "이번 기간 종료",
+    "bFrom": "비교 기간 시작",
+    "bTo": "비교 기간 종료",
+    "invalid": "기간의 종료일은 시작일보다 앞설 수 없습니다.",
+    "thisPeriod": "이번 기간",
+    "thatPeriod": "비교 대상",
+    "change": "변화",
+    "noEarlier": "비교 기간에 데이터가 없어 비교할 수 없습니다."
+  },
+  "rank": {
+    "measure": "지표",
+    "metric": {
+      "revenue": "매출",
+      "units": "인도 대수",
+      "conversion": "전환율",
+      "avgDays": "인도까지 일수"
+    },
+    "branch": {
+      "title": "상위·하위 지점",
+      "sub": "한 지표 기준 상위 {{top}}개와 하위 {{bottom}}개 지점."
+    },
+    "rep": {
+      "title": "영업 순위",
+      "sub": "한 지표 기준 상위 {{top}}명과 하위 {{bottom}}명의 비교."
+    },
+    "best": "상위 {{count}}",
+    "weakest": "하위 {{count}}",
+    "empty": "이 기간에는 순위를 매길 만큼 활동이 충분하지 않습니다.",
+    "minLeads": "리드가 {{count}}건 미만인 사람은 전환율 순위에서 제외됩니다."
   }
 }

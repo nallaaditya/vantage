@@ -20,7 +20,8 @@
     "import": "Import",
     "downloads": "Téléchargements",
     "settings": "Paramètres",
-    "main": "Navigation principale"
+    "main": "Navigation principale",
+    "compare": "Comparer"
   },
   "theme": {
     "label": "Thème",
@@ -520,7 +521,9 @@
       "staleBad": "Leads qui refroidissent : agir dès (% des leads ouverts)",
       "fixable": "Motifs de perte que nous pouvons corriger (un par ligne)",
       "reset": "Rétablir les valeurs par défaut",
-      "recovery": "Part des roupies en jeu récupérée en agissant, par type d'alerte"
+      "recovery": "Part des roupies en jeu récupérée en agissant, par type d'alerte",
+      "topN": "Nombre de meilleurs à afficher",
+      "bottomN": "Nombre de plus faibles à afficher"
     }
   },
   "leads": {
@@ -637,5 +640,53 @@
     "fixable_losses": "Pertes évitables",
     "delivery_delays": "Retards de livraison",
     "behind_target": "En retard sur l'objectif"
+  },
+  "compare": {
+    "title": "Comparer des périodes",
+    "subtitle": "Comparez deux périodes au choix : ce mois et le mois dernier, cette année et la précédente, ou vos dates.",
+    "preset": "Comparaison",
+    "presets": {
+      "monthOnMonth": "Ce mois et le mois dernier",
+      "yearOnYear": "Ce mois et le même mois l'an dernier",
+      "last30": "30 derniers jours et les 30 précédents",
+      "custom": "Choisir mes dates"
+    },
+    "by": "Comparer par",
+    "dimension": {
+      "branch": "Succursale",
+      "rep": "Conseiller commercial",
+      "source": "Source du lead",
+      "model": "Modèle"
+    },
+    "aFrom": "Cette période du",
+    "aTo": "Cette période au",
+    "bFrom": "Période comparée du",
+    "bTo": "Période comparée au",
+    "invalid": "Une période ne peut pas se terminer avant de commencer.",
+    "thisPeriod": "Cette période",
+    "thatPeriod": "Comparée à",
+    "change": "Variation",
+    "noEarlier": "Aucune donnée sur la période comparée : rien à comparer."
+  },
+  "rank": {
+    "measure": "Mesure",
+    "metric": {
+      "revenue": "Chiffre d'affaires",
+      "units": "Voitures livrées",
+      "conversion": "Conversion",
+      "avgDays": "Jours avant livraison"
+    },
+    "branch": {
+      "title": "Meilleures et plus faibles succursales",
+      "sub": "Les {{top}} premières et {{bottom}} dernières succursales sur une mesure."
+    },
+    "rep": {
+      "title": "Classement des ventes",
+      "sub": "Les {{top}} meilleurs conseillers face aux {{bottom}} derniers sur une mesure."
+    },
+    "best": "Top {{count}}",
+    "weakest": "{{count}} derniers",
+    "empty": "Personne n'a assez d'activité sur cette période pour être classé.",
+    "minLeads": "Les personnes avec moins de {{count}} leads sont exclues du classement par conversion."
   }
 }

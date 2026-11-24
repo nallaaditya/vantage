@@ -57,6 +57,8 @@ export function RulesSection({ settings }: { settings: Settings }) {
         delay: toPct(r.highDelayShare),
         staleWarn: toPct(r.staleShare.warn),
         staleBad: toPct(r.staleShare.bad),
+        topN: String(r.topN),
+        bottomN: String(r.bottomN),
         reasons: r.fixableLossReasons.join('\n'),
     });
     const [rec, setRec] = useState(
@@ -75,6 +77,8 @@ export function RulesSection({ settings }: { settings: Settings }) {
         severity: { high: Number(f.high), medium: Number(f.medium) },
         highDelayShare: fromPct(f.delay),
         staleShare: { warn: fromPct(f.staleWarn), bad: fromPct(f.staleBad) },
+        topN: Number(f.topN),
+        bottomN: Number(f.bottomN),
         recoveryRates: Object.fromEntries(
             Object.entries(rec).map(([k, v]) => [k, fromPct(v)]),
         ) as Settings['rules']['recoveryRates'],
@@ -100,6 +104,12 @@ export function RulesSection({ settings }: { settings: Settings }) {
         next.staleShare.warn >= 0.01 &&
         next.staleShare.warn <= next.staleShare.bad &&
         next.staleShare.bad <= 1 &&
+        Number.isInteger(next.topN) &&
+        next.topN >= 1 &&
+        next.topN <= 10 &&
+        Number.isInteger(next.bottomN) &&
+        next.bottomN >= 1 &&
+        next.bottomN <= 10 &&
         Object.values(next.recoveryRates).every((v) => v >= 0 && v <= 1);
     const dirty = JSON.stringify(next) !== JSON.stringify(r);
 
@@ -160,6 +170,12 @@ export function RulesSection({ settings }: { settings: Settings }) {
                     value={f.delay}
                     onChange={set('delay')}
                     suffix="%"
+                />
+                <Field label={t('settings.rules.topN')} value={f.topN} onChange={set('topN')} />
+                <Field
+                    label={t('settings.rules.bottomN')}
+                    value={f.bottomN}
+                    onChange={set('bottomN')}
                 />
                 <Field
                     label={t('settings.rules.staleWarn')}
