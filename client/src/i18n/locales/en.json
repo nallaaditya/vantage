@@ -417,9 +417,12 @@
       "account": "Everyone"
     },
     "appearance": {
-      "title": "Appearance",
-      "hint": "Theme and language are remembered on this device only.",
-      "language": "Language"
+      "title": "Status names and colours",
+      "hint": "Rename the statuses and pick colours that suit you. Leave a field empty to keep the default.",
+      "language": "Language",
+      "name": "Name",
+      "colour": "Colour",
+      "useTheme": "Use theme colour"
     },
     "currency": {
       "title": "Currency",
@@ -457,6 +460,25 @@
       "confirm": "This deletes every lead, branch and rep. It cannot be undone.",
       "yes": "Yes, delete everything",
       "cancel": "Cancel"
+    },
+    "rules": {
+      "title": "Rules",
+      "hint": "Decide when a number is healthy, needs watching or needs action. Changes apply to every screen.",
+      "mode": "Judge branches",
+      "modeTarget": "Against their targets",
+      "modeRelative": "Against each other",
+      "good": "Healthy from (% of target)",
+      "warn": "Watch from (% of target)",
+      "lagging": "Lagging below (% of group conversion)",
+      "minBranch": "Fewest leads to compare a branch",
+      "minRep": "Fewest leads to compare a rep",
+      "high": "High alert from (₹ at stake)",
+      "medium": "Medium alert from (₹ at stake)",
+      "delay": "Late deliveries that count as a problem (%)",
+      "staleWarn": "Going cold: watch above (% of open leads)",
+      "staleBad": "Going cold: act above (% of open leads)",
+      "fixable": "Loss reasons we can fix (one per line)",
+      "reset": "Reset to defaults"
     }
   },
   "leads": {

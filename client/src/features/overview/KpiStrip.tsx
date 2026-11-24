@@ -1,9 +1,11 @@
+import { useRules } from '@/shared/settings/rules';
 import { useTranslation } from 'react-i18next';
 import { KpiTile, KpiTileSkeleton } from '@/design-system/components/KpiTile';
 import type { Overview } from '@/shared/api/types';
 import { formatDays, formatMoney, formatNumber, formatPercent } from '@/shared/format';
 
 export function KpiStrip({ overview }: { overview: Overview | undefined }) {
+    const rules = useRules();
     const { t } = useTranslation();
     if (!overview) {
         return (
@@ -74,7 +76,13 @@ export function KpiStrip({ overview }: { overview: Overview | undefined }) {
             <KpiTile
                 label={t('kpi.atRisk')}
                 value={formatNumber(pipeline.staleCount)}
-                status={staleShare > 0.5 ? 'bad' : staleShare > 0.25 ? 'warn' : 'good'}
+                status={
+                    staleShare > rules.staleShare.bad
+                        ? 'bad'
+                        : staleShare > rules.staleShare.warn
+                          ? 'warn'
+                          : 'good'
+                }
                 hint={`${formatMoney(pipeline.staleValue)} · ${t('kpi.quietFor', { days: staleDays })}`}
             />
         </div>

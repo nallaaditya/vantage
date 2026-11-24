@@ -204,6 +204,18 @@ export function useUpdateSettings() {
     });
 }
 
+/** Puts one account setting back to its default. */
+export function useResetSetting() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (key: keyof Settings) => api.post<Settings>(`/settings/reset/${key}`),
+        onSuccess: () => {
+            toast.success('settings.saved');
+            return qc.invalidateQueries();
+        },
+    });
+}
+
 export const useRates = () =>
     useQuery({
         queryKey: ['rates'],

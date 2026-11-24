@@ -6,7 +6,26 @@ import { vi } from 'vitest';
 
 /** Answers fetch calls by path. Keys are matched against the request path (after /api/v1). */
 const BASE_ROUTES: Record<string, unknown> = {
-    'GET /settings': { staleDays: 7, asOf: null, currencyOverrides: {} },
+    'GET /settings': {
+        staleDays: 7,
+        asOf: null,
+        currencyOverrides: {},
+        rules: {
+            health: { good: 0.9, warn: 0.6 },
+            healthMode: 'target',
+            laggingRatio: 0.5,
+            minLeadsBranch: 20,
+            minLeadsRep: 8,
+            severity: { high: 10_000_000, medium: 3_000_000 },
+            highDelayShare: 0.4,
+            staleShare: { warn: 0.25, bad: 0.5 },
+            fixableLossReasons: ['Financing not approved'],
+        },
+        appearance: {
+            labels: { good: null, warn: null, bad: null, neutral: null },
+            colors: { good: null, warn: null, bad: null },
+        },
+    },
     'GET /currency/rates': {
         base: 'INR',
         date: null,

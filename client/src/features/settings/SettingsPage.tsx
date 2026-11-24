@@ -1,8 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/design-system/components/Badge';
 import { Button } from '@/design-system/components/Button';
-import { Card, CardHeader } from '@/design-system/components/Card';
 import { ErrorState } from '@/design-system/components/ErrorState';
 import { Select } from '@/design-system/components/Select';
 import { Skeleton } from '@/design-system/components/Skeleton';
@@ -11,39 +10,9 @@ import { CURRENCY_CODES, LANGUAGES, isLanguage, type CurrencyCode } from '@/conf
 import { useRates, useResetData, useSettings, useUpdateSettings } from '@/shared/api/hooks';
 import type { Settings } from '@/shared/api/types';
 import { formatDate, formatNumber } from '@/shared/format';
+import { AppearanceSection, RulesSection } from './RulesSections';
+import { Section, inputClass } from './SettingsSection';
 import { useDeviceSettings } from '@/shared/settings/device-settings';
-
-type Scope = 'device' | 'account';
-
-function Section({
-    title,
-    hint,
-    scope,
-    children,
-}: {
-    title: string;
-    hint: string;
-    scope: Scope;
-    children: ReactNode;
-}) {
-    const { t } = useTranslation();
-    return (
-        <Card>
-            <CardHeader
-                title={title}
-                subtitle={hint}
-                action={
-                    <Badge tone={scope === 'device' ? 'neutral' : 'accent'}>
-                        {t(`settings.scope.${scope}`)}
-                    </Badge>
-                }
-            />
-            <div className="flex flex-col gap-4">{children}</div>
-        </Card>
-    );
-}
-
-const inputClass = 'h-9 w-32 rounded-md border border-line bg-surface px-2 text-sm text-fg';
 
 function CurrencyRate({ settings, code }: { settings: Settings; code: CurrencyCode }) {
     const { t } = useTranslation();
@@ -245,6 +214,14 @@ export function SettingsPage() {
                     </Section>
                     <AnalysisSection
                         key={`${settings.data.staleDays}-${settings.data.asOf}`}
+                        settings={settings.data}
+                    />
+                    <RulesSection
+                        key={JSON.stringify(settings.data.rules)}
+                        settings={settings.data}
+                    />
+                    <AppearanceSection
+                        key={JSON.stringify(settings.data.appearance)}
                         settings={settings.data}
                     />
                     <DataSection />

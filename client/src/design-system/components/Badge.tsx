@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Health } from '@/shared/api/types';
+import { useStatusLabel } from '@/shared/settings/rules';
 
 export type Tone = 'good' | 'warn' | 'bad' | 'info' | 'accent' | 'neutral';
 
@@ -26,5 +27,6 @@ export function Badge({ tone = 'neutral', children }: { tone?: Tone; children: R
 /** On track / Watch / Act now. Color is never the only signal: the label always shows. */
 export function HealthBadge({ status }: { status: Health }) {
     const { t } = useTranslation();
-    return <Badge tone={status}>{t(`health.${status}`)}</Badge>;
+    const custom = useStatusLabel(status);
+    return <Badge tone={status}>{custom ?? t(`health.${status}`)}</Badge>;
 }

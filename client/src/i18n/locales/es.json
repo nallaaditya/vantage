@@ -417,9 +417,12 @@
       "account": "Todos"
     },
     "appearance": {
-      "title": "Apariencia",
-      "hint": "El tema y el idioma se recuerdan solo en este dispositivo.",
-      "language": "Idioma"
+      "language": "Idioma",
+      "title": "Nombres y colores de estado",
+      "hint": "Renombra los estados y elige colores. Déjalo vacío para mantener el valor por defecto.",
+      "name": "Nombre",
+      "colour": "Color",
+      "useTheme": "Color del tema"
     },
     "currency": {
       "title": "Moneda",
@@ -457,6 +460,25 @@
       "confirm": "Esto borra todos los leads, sucursales y vendedores. No se puede deshacer.",
       "yes": "Sí, borrar todo",
       "cancel": "Cancelar"
+    },
+    "rules": {
+      "title": "Reglas",
+      "hint": "Define cuándo una cifra está bien, requiere vigilancia o exige actuar. Los cambios se aplican en todas las pantallas.",
+      "mode": "Evaluar sucursales",
+      "modeTarget": "Frente a sus objetivos",
+      "modeRelative": "Entre ellas",
+      "good": "Bien desde (% del objetivo)",
+      "warn": "Vigilar desde (% del objetivo)",
+      "lagging": "Rezagado por debajo de (% de la conversión del grupo)",
+      "minBranch": "Mínimo de leads para comparar una sucursal",
+      "minRep": "Mínimo de leads para comparar a un asesor",
+      "high": "Alerta alta desde (₹ en juego)",
+      "medium": "Alerta media desde (₹ en juego)",
+      "delay": "Entregas tardías que cuentan como problema (%)",
+      "staleWarn": "Enfriándose: vigilar desde (% de leads abiertos)",
+      "staleBad": "Enfriándose: actuar desde (% de leads abiertos)",
+      "fixable": "Motivos de pérdida que podemos corregir (uno por línea)",
+      "reset": "Restablecer valores"
     }
   },
   "leads": {

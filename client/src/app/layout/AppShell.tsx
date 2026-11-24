@@ -7,6 +7,7 @@ import { NAV_GROUP_ORDER, NAV_ITEMS, type NavItem } from '@/config/routes';
 import { ThemeSwitch } from '@/design-system/components/ThemeSwitch';
 import { isJobActive, useJobs, useRates } from '@/shared/api/hooks';
 import { useCurrencyStore } from '@/shared/currency';
+import { useApplyAppearance } from '@/shared/settings/rules';
 import { useDeviceSettings } from '@/shared/settings/device-settings';
 import { ToastHost } from '@/design-system/components/ToastHost';
 
@@ -71,6 +72,7 @@ function useCurrencySync(): string {
 export function AppShell() {
     const { t } = useTranslation();
     const currencyKey = useCurrencySync();
+    useApplyAppearance();
     const primary = NAV_ITEMS.filter((i) => i.primary);
 
     return (

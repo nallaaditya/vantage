@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useRules } from '@/shared/settings/rules';
 import { HealthBadge } from '@/design-system/components/Badge';
 import { Card, CardHeader } from '@/design-system/components/Card';
 import { Skeleton } from '@/design-system/components/Skeleton';
@@ -11,16 +12,21 @@ interface BranchLeagueProps {
     groupConversion: number | null;
 }
 
-/** Conversion bar colour: far below the group is red, below is amber, otherwise green. */
-function conversionTone(conversion: number | null, group: number | null): string {
+/** Conversion bar colour: lagging is red, below the group is amber, otherwise green. */
+function conversionTone(
+    conversion: number | null,
+    group: number | null,
+    laggingRatio: number,
+): string {
     if (conversion === null || group === null) return 'bg-line';
-    if (conversion < group * 0.5) return 'bg-bad';
+    if (conversion < group * laggingRatio) return 'bg-bad';
     if (conversion < group) return 'bg-warn';
     return 'bg-good';
 }
 
 export function BranchLeague({ branches, groupConversion }: BranchLeagueProps) {
     const { t } = useTranslation();
+    const rules = useRules();
     const { search } = useLocation();
     const navigate = useNavigate();
 
@@ -95,7 +101,7 @@ export function BranchLeague({ branches, groupConversion }: BranchLeagueProps) {
                                             </span>
                                             <div className="h-2 w-20 overflow-hidden rounded-full bg-surface-2">
                                                 <div
-                                                    className={`h-full ${conversionTone(b.conversion, groupConversion)}`}
+                                                    className={`h-full ${conversionTone(b.conversion, groupConversion, rules.laggingRatio)}`}
                                                     style={{
                                                         width: `${Math.min((b.conversion ?? 0) * 100, 100)}%`,
                                                     }}

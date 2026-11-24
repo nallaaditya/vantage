@@ -417,9 +417,12 @@
       "account": "Alle"
     },
     "appearance": {
-      "title": "Darstellung",
-      "hint": "Design und Sprache werden nur auf diesem Gerät gespeichert.",
-      "language": "Sprache"
+      "language": "Sprache",
+      "title": "Statusnamen und Farben",
+      "hint": "Benennen Sie Status um und wählen Sie Farben. Leer lassen behält den Standard.",
+      "name": "Name",
+      "colour": "Farbe",
+      "useTheme": "Themenfarbe"
     },
     "currency": {
       "title": "Währung",
@@ -457,6 +460,25 @@
       "confirm": "Dies löscht jeden Lead, jede Filiale und jeden Verkäufer. Das lässt sich nicht rückgängig machen.",
       "yes": "Ja, alles löschen",
       "cancel": "Abbrechen"
+    },
+    "rules": {
+      "title": "Regeln",
+      "hint": "Legen Sie fest, wann eine Zahl gesund ist, beobachtet werden muss oder Handeln verlangt. Änderungen gelten auf allen Seiten.",
+      "mode": "Filialen bewerten",
+      "modeTarget": "Gegen ihre Ziele",
+      "modeRelative": "Untereinander",
+      "good": "Gesund ab (% vom Ziel)",
+      "warn": "Beobachten ab (% vom Ziel)",
+      "lagging": "Rückstand unter (% der Gruppen-Conversion)",
+      "minBranch": "Mindestzahl Leads für Filialvergleich",
+      "minRep": "Mindestzahl Leads für Beratervergleich",
+      "high": "Hoher Alarm ab (₹ auf dem Spiel)",
+      "medium": "Mittlerer Alarm ab (₹ auf dem Spiel)",
+      "delay": "Verspätete Auslieferungen, die als Problem gelten (%)",
+      "staleWarn": "Erkalten: beobachten ab (% offener Leads)",
+      "staleBad": "Erkalten: handeln ab (% offener Leads)",
+      "fixable": "Verlustgründe, die wir beheben können (einer pro Zeile)",
+      "reset": "Auf Standard zurücksetzen"
     }
   },
   "leads": {

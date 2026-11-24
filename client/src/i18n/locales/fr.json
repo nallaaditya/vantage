@@ -417,9 +417,12 @@
       "account": "Tout le monde"
     },
     "appearance": {
-      "title": "Apparence",
-      "hint": "Le thème et la langue sont mémorisés uniquement sur cet appareil.",
-      "language": "Langue"
+      "language": "Langue",
+      "title": "Noms et couleurs des statuts",
+      "hint": "Renommez les statuts et choisissez vos couleurs. Laissez vide pour garder la valeur par défaut.",
+      "name": "Nom",
+      "colour": "Couleur",
+      "useTheme": "Couleur du thème"
     },
     "currency": {
       "title": "Devise",
@@ -457,6 +460,25 @@
       "confirm": "Cela supprime tous les prospects, agences et commerciaux. Impossible d’annuler.",
       "yes": "Oui, tout supprimer",
       "cancel": "Annuler"
+    },
+    "rules": {
+      "title": "Règles",
+      "hint": "Définissez quand un chiffre est sain, à surveiller ou à traiter. Les changements s'appliquent à tous les écrans.",
+      "mode": "Évaluer les succursales",
+      "modeTarget": "Par rapport à leurs objectifs",
+      "modeRelative": "Les unes par rapport aux autres",
+      "good": "Sain à partir de (% de l'objectif)",
+      "warn": "À surveiller dès (% de l'objectif)",
+      "lagging": "En retard sous (% de la conversion du groupe)",
+      "minBranch": "Minimum de leads pour comparer une succursale",
+      "minRep": "Minimum de leads pour comparer un conseiller",
+      "high": "Alerte haute dès (₹ en jeu)",
+      "medium": "Alerte moyenne dès (₹ en jeu)",
+      "delay": "Livraisons en retard jugées problématiques (%)",
+      "staleWarn": "Leads qui refroidissent : surveiller dès (% des leads ouverts)",
+      "staleBad": "Leads qui refroidissent : agir dès (% des leads ouverts)",
+      "fixable": "Motifs de perte que nous pouvons corriger (un par ligne)",
+      "reset": "Rétablir les valeurs par défaut"
     }
   },
   "leads": {
