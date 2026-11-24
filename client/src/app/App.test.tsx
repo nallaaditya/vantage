@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { insights, meta, overview, status } from '@/test/fixtures';
 import { mockApi, renderApp } from '@/test/utils';
 import { App } from './App';
@@ -67,5 +67,23 @@ describe('App', () => {
         renderApp(<App />);
         expect(await screen.findByText('Analytics')).toBeInTheDocument();
         expect(screen.getByRole('radiogroup', { name: 'Theme' })).toBeInTheDocument();
+    });
+
+    it('offers every screen on a phone through the More menu', async () => {
+        mockApi(dataRoutes);
+        renderApp(<App />, '/');
+        fireEvent.click(await screen.findByRole('button', { name: 'More' }));
+        for (const name of [
+            'Reps',
+            'Funnel',
+            'Compare',
+            'Forecast',
+            'Reports',
+            'Leads',
+            'Import',
+            'Downloads',
+        ]) {
+            expect(screen.getAllByRole('link', { name }).length).toBeGreaterThan(0);
+        }
     });
 });

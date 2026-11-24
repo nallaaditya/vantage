@@ -22,7 +22,9 @@
     "settings": "सेटिंग्स",
     "main": "मुख्य नेविगेशन",
     "compare": "तुलना",
-    "reports": "रिपोर्ट"
+    "reports": "रिपोर्ट",
+    "more": "और",
+    "closeMore": "मेनू बंद करें"
   },
   "theme": {
     "label": "थीम",

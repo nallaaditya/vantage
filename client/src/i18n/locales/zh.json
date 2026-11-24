@@ -22,7 +22,9 @@
     "settings": "设置",
     "main": "主导航",
     "compare": "对比",
-    "reports": "报表"
+    "reports": "报表",
+    "more": "更多",
+    "closeMore": "关闭菜单"
   },
   "theme": {
     "label": "主题",

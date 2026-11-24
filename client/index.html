@@ -7,11 +7,14 @@
         <title>Vantage</title>
         <script>
             // Apply the saved theme before first paint so there is no light/dark flash.
+            // Light is the default; only a saved "dark" (or "auto", which follows the system) changes it.
             try {
                 var m = localStorage.getItem('vantage-theme');
-                if (m === 'light' || m === 'dark')
-                    document.documentElement.setAttribute('data-theme', m);
-            } catch (e) {}
+                if (m === 'light' || m === 'dark' || !m)
+                    document.documentElement.setAttribute('data-theme', m || 'light');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
         </script>
     </head>
     <body>

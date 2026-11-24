@@ -1,6 +1,6 @@
-import { Download } from 'lucide-react';
-import { useEffect } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Download, Menu } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BRAND } from '@/config/brand';
 import { NAV_GROUP_ORDER, NAV_ITEMS, type NavItem } from '@/config/routes';
@@ -69,14 +69,96 @@ function useCurrencySync(): string {
     return useCurrencyStore((s) => `${s.code}:${s.rate}`);
 }
 
+/** Phone navigation: the four main screens, and "More" for everything else. */
+function MobileNav() {
+    const { t } = useTranslation();
+    const [open, setOpen] = useState(false);
+    const { pathname } = useLocation();
+    const primary = NAV_ITEMS.filter((i) => i.primary);
+    const inMore = !primary.some((i) =>
+        i.path === '/' ? pathname === '/' : pathname.startsWith(i.path),
+    );
+
+    return (
+        <div className="relative shrink-0 md:hidden">
+            {open && (
+                <>
+                    <button
+                        type="button"
+                        aria-label={t('nav.closeMore')}
+                        className="fixed inset-0 z-10 bg-fg/30"
+                        onClick={() => setOpen(false)}
+                    />
+                    <div className="absolute inset-x-0 bottom-full z-20 max-h-[70dvh] overflow-y-auto rounded-t-lg border border-line bg-surface p-3 shadow-lg">
+                        {NAV_GROUP_ORDER.map((group) => (
+                            <div key={group} className="mb-3 flex flex-col gap-1">
+                                <p className="px-2 text-xs font-semibold uppercase tracking-wider text-muted">
+                                    {t(`nav.group.${group}`)}
+                                </p>
+                                {NAV_ITEMS.filter((i) => i.group === group).map((item) => {
+                                    const Icon = item.icon;
+                                    return (
+                                        <NavLink
+                                            key={item.path}
+                                            to={item.path}
+                                            end={item.path === '/'}
+                                            onClick={() => setOpen(false)}
+                                            className={({ isActive }) =>
+                                                `flex items-center gap-3 rounded-md px-3 py-2.5 ${isActive ? 'bg-accent-soft font-medium text-accent' : 'text-fg'}`
+                                            }
+                                        >
+                                            <Icon size={18} aria-hidden />
+                                            {t(item.labelKey)}
+                                        </NavLink>
+                                    );
+                                })}
+                            </div>
+                        ))}
+                    </div>
+                </>
+            )}
+            <nav
+                aria-label={t('nav.main')}
+                className="relative z-20 grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
+            >
+                {primary.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                        <NavLink
+                            key={item.path}
+                            to={item.path}
+                            end={item.path === '/'}
+                            onClick={() => setOpen(false)}
+                            className={({ isActive }) =>
+                                `flex flex-col items-center gap-0.5 py-2 text-xs ${isActive ? 'text-accent' : 'text-muted'}`
+                            }
+                        >
+                            <Icon size={20} aria-hidden />
+                            {t(item.labelKey)}
+                        </NavLink>
+                    );
+                })}
+                <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setOpen(!open)}
+                    className={`flex flex-col items-center gap-0.5 py-2 text-xs ${open || inMore ? 'text-accent' : 'text-muted'}`}
+                >
+                    <Menu size={20} aria-hidden />
+                    {t('nav.more')}
+                </button>
+            </nav>
+        </div>
+    );
+}
+
 export function AppShell() {
     const { t } = useTranslation();
     const currencyKey = useCurrencySync();
     useApplyAppearance();
-    const primary = NAV_ITEMS.filter((i) => i.primary);
 
     return (
-        <div className="flex h-full flex-col md:flex-row">
+        <div className="flex h-dvh flex-col md:flex-row">
             <aside className="hidden shrink-0 flex-col gap-4 border-r border-line bg-surface p-3 md:flex md:w-16 lg:w-60">
                 <div className="flex items-center gap-2 px-2 py-1 md:justify-center lg:justify-start">
                     <div className="grid h-8 w-8 place-items-center rounded-md bg-brand text-sm font-bold text-bg">
@@ -103,7 +185,7 @@ export function AppShell() {
                 </nav>
             </aside>
 
-            <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
                 <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-line bg-surface px-4">
                     <div className="flex items-center gap-2 md:hidden">
                         <div className="grid h-7 w-7 place-items-center rounded-md bg-brand text-xs font-bold text-bg">
@@ -120,27 +202,7 @@ export function AppShell() {
                 <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
                     <Outlet key={currencyKey} />
                 </main>
-                <nav
-                    aria-label={t('nav.main')}
-                    className="grid shrink-0 grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
-                >
-                    {primary.map((item) => {
-                        const Icon = item.icon;
-                        return (
-                            <NavLink
-                                key={item.path}
-                                to={item.path}
-                                end={item.path === '/'}
-                                className={({ isActive }) =>
-                                    `flex flex-col items-center gap-0.5 py-2 text-xs ${isActive ? 'text-accent' : 'text-muted'}`
-                                }
-                            >
-                                <Icon size={20} aria-hidden />
-                                {t(item.labelKey)}
-                            </NavLink>
-                        );
-                    })}
-                </nav>
+                <MobileNav />
             </div>
             <ToastHost />
         </div>

@@ -22,7 +22,9 @@
     "settings": "Paramètres",
     "main": "Navigation principale",
     "compare": "Comparer",
-    "reports": "Rapports"
+    "reports": "Rapports",
+    "more": "Plus",
+    "closeMore": "Fermer le menu"
   },
   "theme": {
     "label": "Thème",

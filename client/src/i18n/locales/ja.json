@@ -22,7 +22,9 @@
     "settings": "設定",
     "main": "メインナビゲーション",
     "compare": "比較",
-    "reports": "レポート"
+    "reports": "レポート",
+    "more": "その他",
+    "closeMore": "メニューを閉じる"
   },
   "theme": {
     "label": "テーマ",

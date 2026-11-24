@@ -22,7 +22,9 @@
     "settings": "Settings",
     "main": "Main navigation",
     "compare": "Compare",
-    "reports": "Reports"
+    "reports": "Reports",
+    "more": "More",
+    "closeMore": "Close the menu"
   },
   "theme": {
     "label": "Theme",

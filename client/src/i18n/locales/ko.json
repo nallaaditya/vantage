@@ -22,7 +22,9 @@
     "settings": "설정",
     "main": "주 메뉴",
     "compare": "비교",
-    "reports": "리포트"
+    "reports": "리포트",
+    "more": "더보기",
+    "closeMore": "메뉴 닫기"
   },
   "theme": {
     "label": "테마",
