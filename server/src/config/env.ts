@@ -24,6 +24,10 @@ export const envSchema = z.object({
     .enum(['true', 'false'])
     .default('true')
     .transform((v) => v === 'true'),
+  ALLOW_DATA_RESET: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((v) => v === 'true'),
   RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(300),
   AWS_REGION: z.string().default('ap-south-1'),
   S3_BUCKET: z.string().optional(),

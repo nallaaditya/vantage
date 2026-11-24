@@ -3,6 +3,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import compress from '@fastify/compress';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
+import { cleanupOpenApiDoc } from 'nestjs-zod';
 import { Logger } from 'nestjs-pino';
 import { AppEnv } from './config/env';
 
@@ -25,7 +26,7 @@ export async function configureApp(app: NestFastifyApplication, env: AppEnv): Pr
     .setDescription('Dealership performance analytics: metrics, insights, import and export.')
     .setVersion('0.1.0')
     .build();
-  SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, config), {
+  SwaggerModule.setup('docs', app, cleanupOpenApiDoc(SwaggerModule.createDocument(app, config)), {
     jsonDocumentUrl: 'docs-json',
   });
 }
