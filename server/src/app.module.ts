@@ -10,6 +10,7 @@ import { AllExceptionsFilter } from './core/http/all-exceptions.filter';
 import { CurrencyModule } from './modules/currency/currency.module';
 import { ExportsModule } from './modules/exports/exports.module';
 import { FilesModule } from './modules/files/files.module';
+import { ForecastModule } from './modules/forecast/forecast.module';
 import { HealthModule } from './modules/health/health.module';
 import { ImportsModule } from './modules/imports/imports.module';
 import { IngestModule } from './modules/ingest/ingest.module';
@@ -45,6 +46,7 @@ import { SettingsModule } from './modules/settings/settings.module';
         ExportsModule,
         SettingsModule,
         CurrencyModule,
+        ForecastModule,
         IngestModule,
         MetricsModule,
         InsightsModule,
