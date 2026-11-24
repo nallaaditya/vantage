@@ -38,6 +38,10 @@ export const rulesSchema = z.object({
         .refine((s) => s.medium <= s.high, { message: 'medium must not exceed high' }),
     /** Share of deliveries running late above which delays are a high-severity problem. */
     highDelayShare: z.number().min(0.05).max(1),
+    /** Share of open leads gone quiet at which "going cold" needs watching / action. */
+    staleShare: z
+        .object({ warn: z.number().min(0.01).max(1), bad: z.number().min(0.01).max(1) })
+        .refine((s) => s.warn <= s.bad, { message: 'warn must not exceed bad' }),
     /** Loss reasons the dealership can influence. */
     fixableLossReasons: z.array(z.string().trim().min(1).max(80)).max(30),
 });
@@ -86,6 +90,7 @@ export const SETTING_DEFAULTS: Settings = {
         minLeadsRep: MIN_LEADS_FOR_REP_COMPARISON,
         severity: { high: 10_000_000, medium: 3_000_000 },
         highDelayShare: 0.4,
+        staleShare: { warn: 0.25, bad: 0.5 },
         fixableLossReasons: [...FIXABLE_LOSS_REASONS],
     },
     appearance: {

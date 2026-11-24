@@ -329,6 +329,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/settings/reset/{key}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Put one setting back to its default */
+        post: operations['SettingsController_reset'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/currency/rates': {
         parameters: {
             query?: never;
@@ -372,6 +389,23 @@ export interface paths {
         };
         /** Is an AI provider configured? */
         get: operations['AiController_status'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/ai/models': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Models each configured key can use (to fix a wrong model name) */
+        get: operations['AiController_models'];
         put?: never;
         post?: never;
         delete?: never;
@@ -805,12 +839,80 @@ export interface components {
             currencyOverrides: {
                 [key: string]: number;
             };
+            rules: {
+                health: {
+                    good: number;
+                    warn: number;
+                };
+                /** @enum {string} */
+                healthMode: 'target' | 'relative';
+                laggingRatio: number;
+                minLeadsBranch: number;
+                minLeadsRep: number;
+                severity: {
+                    high: number;
+                    medium: number;
+                };
+                highDelayShare: number;
+                staleShare: {
+                    warn: number;
+                    bad: number;
+                };
+                fixableLossReasons: string[];
+            };
+            appearance: {
+                labels: {
+                    good: string | null;
+                    warn: string | null;
+                    bad: string | null;
+                    neutral: string | null;
+                };
+                colors: {
+                    good: string | null;
+                    warn: string | null;
+                    bad: string | null;
+                };
+            };
         };
         SettingsPatchDto: {
             staleDays?: number;
             asOf?: string | null;
             currencyOverrides?: {
                 [key: string]: number;
+            };
+            rules?: {
+                health: {
+                    good: number;
+                    warn: number;
+                };
+                /** @enum {string} */
+                healthMode: 'target' | 'relative';
+                laggingRatio: number;
+                minLeadsBranch: number;
+                minLeadsRep: number;
+                severity: {
+                    high: number;
+                    medium: number;
+                };
+                highDelayShare: number;
+                staleShare: {
+                    warn: number;
+                    bad: number;
+                };
+                fixableLossReasons: string[];
+            };
+            appearance?: {
+                labels: {
+                    good: string | null;
+                    warn: string | null;
+                    bad: string | null;
+                    neutral: string | null;
+                };
+                colors: {
+                    good: string | null;
+                    warn: string | null;
+                    bad: string | null;
+                };
             };
         };
         RatesDto_Output: {
@@ -1621,6 +1723,27 @@ export interface operations {
             };
         };
     };
+    SettingsController_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: 'staleDays' | 'asOf' | 'currencyOverrides' | 'rules' | 'appearance';
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['SettingsDto_Output'];
+                };
+            };
+        };
+    };
     CurrencyController_rates: {
         parameters: {
             query?: never;
@@ -1677,6 +1800,23 @@ export interface operations {
                 content: {
                     'application/json': components['schemas']['AiStatusDto_Output'];
                 };
+            };
+        };
+    };
+    AiController_models: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
