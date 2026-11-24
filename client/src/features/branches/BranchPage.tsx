@@ -40,12 +40,7 @@ export function BranchPage() {
                 {branch && <p className="text-muted">{branch.city}</p>}
             </div>
 
-            <OverviewBody
-                query={query}
-                showLeague={false}
-                hideBranchFilter
-                scope={{ branchId: id }}
-            />
+            <OverviewBody query={query} showLeague={false} hideBranchFilter />
 
             <section className="flex flex-col gap-2">
                 <CardHeader title={t('branches.reps')} subtitle={t('branches.repsSub')} />

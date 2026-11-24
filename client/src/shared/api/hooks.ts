@@ -333,16 +333,6 @@ export const useAiStatus = () =>
         staleTime: 5 * 60 * 1000,
     });
 
-export interface BriefingRequest {
-    branchId?: string;
-    repId?: string;
-    language: string;
-}
-
-/** A written summary, made only when asked for: each one uses the shared free-tier quota. */
-export const useBriefing = () =>
-    useMutation({ mutationFn: (r: BriefingRequest) => api.post<AiAnswer>('/ai/briefing', r) });
-
 export interface AskRequest {
     question: string;
     history: Array<{ role: 'user' | 'assistant'; text: string }>;
