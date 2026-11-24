@@ -93,7 +93,6 @@
     "presetAll": "Todo el tiempo",
     "preset30d": "Últimos 30 días",
     "preset90d": "Últimos 90 días",
-    "presetMonth": "Este mes",
     "presetCustom": "Personalizado",
     "from": "Desde",
     "to": "Hasta",
@@ -103,7 +102,9 @@
     "allSources": "Todos los orígenes",
     "model": "Modelo",
     "allModels": "Todos los modelos",
-    "asOf": "Datos al {{date}}"
+    "asOf": "Datos al {{date}}",
+    "presetMonth": "Último mes ({{month}})",
+    "showing": "Mostrando del {{from}} al {{to}}"
   },
   "source": {
     "walk_in": "Visita en tienda",

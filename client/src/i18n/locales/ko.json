@@ -91,7 +91,6 @@
     "presetAll": "전체 기간",
     "preset30d": "최근 30일",
     "preset90d": "최근 90일",
-    "presetMonth": "이번 달",
     "presetCustom": "직접 지정",
     "from": "시작",
     "to": "종료",
@@ -101,7 +100,9 @@
     "allSources": "모든 유입 경로",
     "model": "모델",
     "allModels": "모든 모델",
-    "asOf": "데이터 기준일 {{date}}"
+    "asOf": "데이터 기준일 {{date}}",
+    "presetMonth": "최근 월({{month}})",
+    "showing": "표시 기간: {{from}} ~ {{to}}"
   },
   "source": {
     "walk_in": "방문",

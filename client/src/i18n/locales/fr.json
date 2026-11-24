@@ -93,7 +93,6 @@
     "presetAll": "Tout",
     "preset30d": "30 derniers jours",
     "preset90d": "90 derniers jours",
-    "presetMonth": "Ce mois-ci",
     "presetCustom": "Personnalisée",
     "from": "Du",
     "to": "Au",
@@ -103,7 +102,9 @@
     "allSources": "Toutes les sources",
     "model": "Modèle",
     "allModels": "Tous les modèles",
-    "asOf": "Données au {{date}}"
+    "asOf": "Données au {{date}}",
+    "presetMonth": "Dernier mois ({{month}})",
+    "showing": "Période affichée : du {{from}} au {{to}}"
   },
   "source": {
     "walk_in": "Visite en agence",

@@ -93,7 +93,7 @@
     "presetAll": "All time",
     "preset30d": "Last 30 days",
     "preset90d": "Last 90 days",
-    "presetMonth": "This month",
+    "presetMonth": "Latest month ({{month}})",
     "presetCustom": "Custom",
     "from": "From",
     "to": "To",
@@ -103,7 +103,8 @@
     "allSources": "All sources",
     "model": "Model",
     "allModels": "All models",
-    "asOf": "Data as of {{date}}"
+    "asOf": "Data as of {{date}}",
+    "showing": "Showing {{from}} to {{to}}"
   },
   "source": {
     "walk_in": "Walk-in",

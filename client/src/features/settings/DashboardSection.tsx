@@ -131,7 +131,7 @@ export function DashboardSection({
                                         width: e.target.value as WidgetLayout['width'],
                                     })
                                 }
-                                className="h-8 rounded-md border border-line bg-surface px-2 text-sm"
+                                className="h-8 rounded-md border border-line bg-surface px-2 text-sm font-normal text-fg"
                             >
                                 <option value="half">{t('settings.dashboard.half')}</option>
                                 <option value="full">{t('settings.dashboard.full')}</option>

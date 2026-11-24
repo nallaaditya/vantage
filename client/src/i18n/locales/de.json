@@ -93,7 +93,6 @@
     "presetAll": "Gesamte Zeit",
     "preset30d": "Letzte 30 Tage",
     "preset90d": "Letzte 90 Tage",
-    "presetMonth": "Dieser Monat",
     "presetCustom": "Benutzerdefiniert",
     "from": "Von",
     "to": "Bis",
@@ -103,7 +102,9 @@
     "allSources": "Alle Quellen",
     "model": "Modell",
     "allModels": "Alle Modelle",
-    "asOf": "Daten Stand {{date}}"
+    "asOf": "Daten Stand {{date}}",
+    "presetMonth": "Letzter Monat ({{month}})",
+    "showing": "Zeitraum: {{from}} bis {{to}}"
   },
   "source": {
     "walk_in": "Laufkundschaft",

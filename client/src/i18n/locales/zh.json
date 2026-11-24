@@ -91,7 +91,6 @@
     "presetAll": "全部时间",
     "preset30d": "最近 30 天",
     "preset90d": "最近 90 天",
-    "presetMonth": "本月",
     "presetCustom": "自定义",
     "from": "起",
     "to": "止",
@@ -101,7 +100,9 @@
     "allSources": "所有来源",
     "model": "车型",
     "allModels": "所有车型",
-    "asOf": "数据截至 {{date}}"
+    "asOf": "数据截至 {{date}}",
+    "presetMonth": "最近一个月({{month}})",
+    "showing": "显示范围:{{from}} 至 {{to}}"
   },
   "source": {
     "walk_in": "到店",

@@ -109,8 +109,7 @@ export function LeadsPage() {
                 <p className="text-muted">{t('leads.subtitle')}</p>
             </div>
 
-            <div className="flex flex-wrap items-end gap-3">
-                <FilterBar query={query} />
+            <FilterBar query={query}>
                 <div className="w-44">
                     <Select
                         label={t('leads.col.status')}
@@ -136,7 +135,7 @@ export function LeadsPage() {
                         className="h-9 rounded-md border border-line bg-surface pl-8 pr-2 text-sm font-normal text-fg"
                     />
                 </label>
-            </div>
+            </FilterBar>
 
             {leads.isError ? (
                 <ErrorState error={leads.error} onRetry={() => leads.refetch()} />

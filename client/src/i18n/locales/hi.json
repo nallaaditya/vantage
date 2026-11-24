@@ -93,7 +93,6 @@
     "presetAll": "पूरा समय",
     "preset30d": "पिछले 30 दिन",
     "preset90d": "पिछले 90 दिन",
-    "presetMonth": "इस महीने",
     "presetCustom": "कस्टम",
     "from": "से",
     "to": "तक",
@@ -103,7 +102,9 @@
     "allSources": "सभी स्रोत",
     "model": "मॉडल",
     "allModels": "सभी मॉडल",
-    "asOf": "डेटा {{date}} तक का"
+    "asOf": "डेटा {{date}} तक का",
+    "presetMonth": "नवीनतम महीना ({{month}})",
+    "showing": "{{from}} से {{to}} तक"
   },
   "source": {
     "walk_in": "वॉक-इन",

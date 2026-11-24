@@ -91,7 +91,6 @@
     "presetAll": "全期間",
     "preset30d": "過去30日",
     "preset90d": "過去90日",
-    "presetMonth": "今月",
     "presetCustom": "カスタム",
     "from": "開始",
     "to": "終了",
@@ -101,7 +100,9 @@
     "allSources": "すべての流入元",
     "model": "モデル",
     "allModels": "すべてのモデル",
-    "asOf": "データ基準日 {{date}}"
+    "asOf": "データ基準日 {{date}}",
+    "presetMonth": "直近の月({{month}})",
+    "showing": "表示期間: {{from}}〜{{to}}"
   },
   "source": {
     "walk_in": "来店",
