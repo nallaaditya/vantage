@@ -53,5 +53,140 @@
     "retry": "Try again",
     "requestId": "Request id",
     "loading": "Loading"
+  },
+  "headline": {
+    "branchLagging": "{{branch}} converts {{conversion}}% of its leads against {{groupConversion}}% for the group: {{units}} cars from {{leads}} leads.",
+    "behindTarget": "Revenue is at {{attainment}}% of target for this period.",
+    "staleLeads": "{{count}} open leads have gone quiet and need a follow-up.",
+    "onTrack": "The business is on track. No urgent issues in this period."
+  },
+  "kpi": {
+    "revenue": "Revenue",
+    "units": "Cars delivered",
+    "leads": "New leads",
+    "conversion": "Conversion",
+    "avgDays": "Days to deliver",
+    "pipeline": "Open pipeline",
+    "atRisk": "Going cold",
+    "ofTarget": "{{pct}} of {{target}} target",
+    "leadsCount": "{{count}} leads",
+    "quietFor": "no contact in {{days}}+ days",
+    "vsPrevious": "vs previous period",
+    "leadsWon": "of new leads delivered"
+  },
+  "filters": {
+    "period": "Period",
+    "presetAll": "All time",
+    "preset30d": "Last 30 days",
+    "preset90d": "Last 90 days",
+    "presetMonth": "This month",
+    "presetCustom": "Custom",
+    "from": "From",
+    "to": "To",
+    "branch": "Branch",
+    "allBranches": "All branches",
+    "source": "Source",
+    "allSources": "All sources",
+    "model": "Model",
+    "allModels": "All models",
+    "asOf": "Data as of {{date}}"
+  },
+  "source": {
+    "walk_in": "Walk-in",
+    "website": "Website",
+    "referral": "Referral",
+    "social_media": "Social media",
+    "phone_enquiry": "Phone enquiry",
+    "auto_expo": "Auto expo"
+  },
+  "onboarding": {
+    "title": "Welcome to {{brand}}",
+    "subtitle": "Three steps from raw dealership data to decisions.",
+    "data": {
+      "title": "Data",
+      "body": "Connect a source. Today we load the dealership export supplied with the assignment: 5 branches, 30 sales reps and 510 leads."
+    },
+    "analytics": {
+      "title": "Analytics",
+      "body": "See revenue, conversion and pipeline for the whole group, each branch and each salesperson."
+    },
+    "intelligence": {
+      "title": "Intelligence",
+      "body": "Get a ranked list of what to fix, with the rupees at stake."
+    },
+    "cta": "Load the dealership data",
+    "loading": "Loading data…",
+    "hint": "Safe to repeat: loading again updates the same records."
+  },
+  "overview": {
+    "title": "Overview",
+    "comparing": "Compared with {{from}} to {{to}}",
+    "trend": "Revenue by month",
+    "trendSub": "Delivered revenue against target",
+    "league": "Branches",
+    "leagueSub": "Select a branch to see its reps, funnel and actions",
+    "actions": "What needs attention",
+    "actionsAll": "See all actions",
+    "noActions": "Nothing needs attention right now.",
+    "revenue": "Revenue",
+    "target": "Target",
+    "empty": "No data for this period.",
+    "table": {
+      "branch": "Branch",
+      "revenue": "Revenue",
+      "vsTarget": "vs target",
+      "cars": "Cars",
+      "conversion": "Conversion",
+      "days": "Days",
+      "stale": "Going cold"
+    }
+  },
+  "severity": {
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "insightCard": {
+    "atStake": "at stake",
+    "viewBranch": "Open branch",
+    "viewRep": "Open rep",
+    "nextStep": "Next step"
+  },
+  "insights": {
+    "stale_leads": {
+      "title": "{{count}} leads going cold with {{rep}}",
+      "summary": "No activity for {{days}}+ days in {{branch}}. The oldest has been quiet for {{oldestDays}} days.",
+      "action": "Ask {{rep}} to contact these customers today."
+    },
+    "overdue_deals": {
+      "title": "{{count}} deals past their expected close in {{branch}}",
+      "summary": "Still not delivered, up to {{maxOverdueDays}} days overdue.",
+      "action": "Review each deal with the branch manager and set a new close date."
+    },
+    "lagging_branch": {
+      "title": "{{branch}} converts {{conversion}}% against {{groupConversion}}%",
+      "summary": "{{units}} cars from {{leads}} leads. At the group rate it would have sold about {{missedUnits}} more.",
+      "action": "Review lead follow-up and finance approvals with the branch manager this week."
+    },
+    "lagging_rep": {
+      "title": "{{rep}} converts {{conversion}}% of leads",
+      "summary": "{{branch}}: {{units}} cars from {{leads}} leads, against {{groupConversion}}% for the group.",
+      "action": "Pair with a top performer and review the lost deals together."
+    },
+    "behind_target": {
+      "title": "Revenue is at {{attainment}}% of target",
+      "summary": "{{revenue}} delivered against a target of {{target}}.",
+      "action": "Check that targets match current capacity before acting on this gap."
+    },
+    "fixable_losses": {
+      "title": "{{count}} deals lost in {{branch}} for reasons we can fix",
+      "summary": "Most common: {{topReason}}.",
+      "action": "Agree a fix with the branch: faster finance approval and a rule for follow-up."
+    },
+    "delivery_delays": {
+      "title": "{{count}} of {{total}} deliveries ran late ({{share}}%)",
+      "summary": "Main cause: {{topReason}} ({{topReasonCount}} cases).",
+      "action": "Confirm delivery dates with customers at order time and clear accessory and logistics backlogs."
+    }
   }
 }
