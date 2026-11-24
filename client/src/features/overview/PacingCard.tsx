@@ -1,11 +1,18 @@
 import { useTranslation } from 'react-i18next';
 import { Card, CardHeader } from '@/design-system/components/Card';
 import type { Overview } from '@/shared/api/types';
-import { formatMoney, formatPercent } from '@/shared/format';
+import { formatMoney, formatMonthYear, formatPercent } from '@/shared/format';
 import { useRules } from '@/shared/settings/rules';
 
 /** "Day 24 of 30: you should be at 80% of target and you are at 62%", with where the month will land. */
-export function PacingCard({ pacing }: { pacing: Overview['pacing'] }) {
+export function PacingCard({
+    pacing,
+    month,
+}: {
+    pacing: Overview['pacing'];
+    /** A date inside the month being paced, shown so the card names its period */
+    month: string;
+}) {
     const { t } = useTranslation();
     const rules = useRules();
     if (!pacing) return null;
@@ -25,7 +32,7 @@ export function PacingCard({ pacing }: { pacing: Overview['pacing'] }) {
         <Card className="flex flex-col gap-3">
             <CardHeader
                 title={t('overview.pace.title')}
-                subtitle={t('overview.pace.day', { elapsed: elapsedDays, total: totalDays })}
+                subtitle={`${formatMonthYear(month)} · ${t('overview.pace.day', { elapsed: elapsedDays, total: totalDays })}`}
             />
             {actualShare !== null && (
                 <>

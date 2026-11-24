@@ -83,6 +83,15 @@ export function formatMonth(iso: string): string {
     );
 }
 
+/** '2025-12-31' -> "Dec 2025" (a month named with its year, for labels outside a chart) */
+export function formatMonthYear(iso: string): string {
+    return new Intl.DateTimeFormat(locale(), {
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).format(new Date(`${iso}T00:00:00Z`));
+}
+
 /** '2025-12-31T10:30:00Z' -> "31 Dec 2025, 4:00 pm" in the viewer's own time zone */
 export function formatDateTime(iso: string | null | undefined): string {
     if (!iso) return '—';

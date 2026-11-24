@@ -3,6 +3,7 @@ import {
     formatDelta,
     formatMoney,
     formatMonth,
+    formatMonthYear,
     formatNumber,
     formatPercent,
 } from './format';
@@ -36,6 +37,7 @@ describe('format', () => {
     it('formats dates without shifting the day', () => {
         expect(formatDate('2025-12-31')).toBe('31 Dec 2025');
         expect(formatMonth('2025-06-01')).toBe('Jun');
+        expect(formatMonthYear('2025-12-31')).toBe('Dec 2025');
     });
 });
 
