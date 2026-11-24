@@ -7,11 +7,11 @@ import { SettingsPage } from './SettingsPage';
 describe('overview layout settings', () => {
     it('saves a hidden card and a moved card as the new layout', async () => {
         const fetchMock = mockApi({ 'PUT /settings': {} });
-        renderApp(<SettingsPage />);
+        renderApp(<SettingsPage />, '/settings#layout');
 
         fireEvent.click(await screen.findByLabelText('Move down: Headline'));
         fireEvent.click(screen.getAllByRole('checkbox', { name: 'Where money is leaking' })[0]);
-        const save = screen.getAllByRole('button', { name: /^save$/i })[3];
+        const save = screen.getAllByRole('button', { name: /^save$/i })[0];
         await waitFor(() => expect(save).toBeEnabled());
         fireEvent.click(save);
 

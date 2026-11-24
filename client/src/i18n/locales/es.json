@@ -564,7 +564,16 @@
       "extraHint": "Por ejemplo: «Empieza siempre por la sala más débil» o «Frases cortas». No pueden anular las reglas de exactitud.",
       "hint": "Definir la respuesta más larga, lo que pide un resumen y un estilo propio. La IA usa únicamente cifras calculadas por la aplicación, sea cual sea el texto introducido."
     },
-    "subtitle": "Preferencias de este dispositivo y reglas de todo el espacio de trabajo."
+    "subtitle": "Preferencias de este dispositivo y reglas de todo el espacio de trabajo.",
+    "groups": "Secciones de ajustes",
+    "groupNames": {
+      "general": "General",
+      "analysis": "Análisis y reglas",
+      "statuses": "Nombres y colores de estado",
+      "layout": "Diseño del resumen",
+      "ai": "Redacción de la IA",
+      "data": "Datos"
+    }
   },
   "leads": {
     "title": "Leads",

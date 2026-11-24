@@ -201,11 +201,11 @@ function HistoryTab() {
     );
 }
 
-const TABS = ['upload', 'connectors', 'history'] as const;
+const TABS = ['connectors', 'upload', 'history'] as const;
 
 export function ImportPage() {
     const { t } = useTranslation();
-    const [tab, setTab] = useState<(typeof TABS)[number]>('upload');
+    const [tab, setTab] = useState<(typeof TABS)[number]>('connectors');
     return (
         <div className="flex flex-col gap-4">
             <div>

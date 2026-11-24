@@ -7,7 +7,7 @@ import { SettingsPage } from './SettingsPage';
 describe('AI writing settings', () => {
     it('saves the word limit and house style as one object', async () => {
         const fetchMock = mockApi({ 'PUT /settings': {} });
-        renderApp(<SettingsPage />);
+        renderApp(<SettingsPage />, '/settings#ai');
 
         fireEvent.change(await screen.findByLabelText(/longest answer/i), {
             target: { value: '600' },
@@ -31,10 +31,33 @@ describe('AI writing settings', () => {
 
     it('will not save a limit outside 100 to 1500', async () => {
         mockApi({});
-        renderApp(<SettingsPage />);
+        renderApp(<SettingsPage />, '/settings#ai');
         fireEvent.change(await screen.findByLabelText(/longest answer/i), {
             target: { value: '50' },
         });
         expect(screen.getAllByRole('button', { name: /^save$/i }).at(-1)).toBeDisabled();
+    });
+});
+
+describe('settings sections', () => {
+    it('shows one group at a time and follows the address', async () => {
+        mockApi({});
+        renderApp(<SettingsPage />, '/settings#ai');
+        expect(await screen.findByLabelText(/longest answer/i)).toBeInTheDocument();
+        expect(screen.queryByLabelText(/lagging below/i)).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Analysis and rules' }));
+        expect(await screen.findByLabelText(/lagging below/i)).toBeInTheDocument();
+        expect(screen.queryByLabelText(/longest answer/i)).not.toBeInTheDocument();
+    });
+
+    it('opens on General, with the theme and language', async () => {
+        mockApi({});
+        renderApp(<SettingsPage />, '/settings');
+        expect(await screen.findByText('Appearance')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'General' })).toHaveAttribute(
+            'aria-current',
+            'page',
+        );
     });
 });

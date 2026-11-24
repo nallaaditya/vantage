@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Badge } from '@/design-system/components/Badge';
 import { Button } from '@/design-system/components/Button';
 import { ErrorState } from '@/design-system/components/ErrorState';
@@ -167,76 +168,137 @@ function DataSection() {
     );
 }
 
+const GROUPS = ['general', 'analysis', 'statuses', 'layout', 'ai', 'data'] as const;
+type Group = (typeof GROUPS)[number];
+
 export function SettingsPage() {
     const { t } = useTranslation();
     const settings = useSettings();
     const device = useDeviceSettings();
+    const { hash } = useLocation();
+    const navigate = useNavigate();
+    const requested = hash.replace('#', '');
+    const group: Group = (GROUPS as readonly string[]).includes(requested)
+        ? (requested as Group)
+        : 'general';
 
     return (
-        <div className="flex max-w-3xl flex-col gap-4">
+        <div className="flex flex-col gap-4">
             <div>
                 <h1 className="text-xl font-semibold">{t('settings.title')}</h1>
                 <p className="text-muted">{t('settings.subtitle')}</p>
             </div>
 
-            <Section
-                title={t('settings.appearance.title')}
-                hint={t('settings.appearance.hint')}
-                scope="device"
-            >
-                <div className="flex flex-wrap items-end gap-6">
-                    <div className="flex flex-col gap-1">
-                        <span className="text-xs font-medium text-muted">{t('theme.label')}</span>
-                        <ThemeSwitch />
-                    </div>
-                    <Select
-                        label={t('settings.appearance.language')}
-                        value={device.language}
-                        options={LANGUAGES.map((l) => ({ value: l.code, label: l.label }))}
-                        onChange={(v) => isLanguage(v) && device.setLanguage(v)}
-                    />
-                </div>
-            </Section>
+            <div className="grid gap-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
+                <nav
+                    aria-label={t('settings.groups')}
+                    className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:sticky lg:top-0 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
+                >
+                    {GROUPS.map((g) => (
+                        <button
+                            key={g}
+                            type="button"
+                            aria-current={g === group ? 'page' : undefined}
+                            onClick={() => navigate({ hash: g }, { replace: true })}
+                            className={`shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-left text-sm transition-colors ${
+                                g === group
+                                    ? 'bg-accent-soft font-medium text-accent'
+                                    : 'text-muted hover:bg-surface-2 hover:text-fg'
+                            }`}
+                        >
+                            {t(`settings.groupNames.${g}`)}
+                        </button>
+                    ))}
+                </nav>
 
-            {settings.isError ? (
-                <ErrorState error={settings.error} onRetry={() => settings.refetch()} />
-            ) : !settings.data ? (
-                <Skeleton className="h-64 w-full" />
-            ) : (
-                <>
-                    <Section
-                        title={t('settings.currency.title')}
-                        hint={t('settings.currency.hint')}
-                        scope="device"
-                    >
-                        <Select
-                            label={t('settings.currency.show')}
-                            value={device.currency}
-                            options={CURRENCY_CODES.map((c) => ({
-                                value: c,
-                                label: `${c} · ${t(`settings.currency.names.${c}`)}`,
-                            }))}
-                            onChange={(v) => device.setCurrency(v as CurrencyCode)}
-                        />
-                        <CurrencyRate settings={settings.data} code={device.currency} />
-                    </Section>
-                    <AnalysisSection
-                        key={`${settings.data.staleDays}-${settings.data.asOf}`}
-                        settings={settings.data}
-                    />
-                    <RulesSection
-                        key={JSON.stringify(settings.data.rules)}
-                        settings={settings.data}
-                    />
-                    <AppearanceSection
-                        key={JSON.stringify(settings.data.appearance)}
-                        settings={settings.data}
-                    />
-                    <DashboardSettings settings={settings.data} />
-                    <AiSection key={JSON.stringify(settings.data.ai)} settings={settings.data} />
-                    <DataSection />
-                </>
-            )}
+                <div className="flex min-w-0 max-w-3xl flex-col gap-4">
+                    {group === 'general' && (
+                        <>
+                            <Section
+                                title={t('settings.appearance.title')}
+                                hint={t('settings.appearance.hint')}
+                                scope="device"
+                            >
+                                <div className="flex flex-wrap items-end gap-6">
+                                    <div className="flex flex-col gap-1">
+                                        <span className="text-xs font-medium text-muted">
+                                            {t('theme.label')}
+                                        </span>
+                                        <ThemeSwitch />
+                                    </div>
+                                    <Select
+                                        label={t('settings.appearance.language')}
+                                        value={device.language}
+                                        options={LANGUAGES.map((l) => ({
+                                            value: l.code,
+                                            label: l.label,
+                                        }))}
+                                        onChange={(v) => isLanguage(v) && device.setLanguage(v)}
+                                    />
+                                </div>
+                            </Section>
+                            <Section
+                                title={t('settings.currency.title')}
+                                hint={t('settings.currency.hint')}
+                                scope="device"
+                            >
+                                <Select
+                                    label={t('settings.currency.show')}
+                                    value={device.currency}
+                                    options={CURRENCY_CODES.map((c) => ({
+                                        value: c,
+                                        label: `${c} · ${t(`settings.currency.names.${c}`)}`,
+                                    }))}
+                                    onChange={(v) => device.setCurrency(v as CurrencyCode)}
+                                />
+                                {settings.data && (
+                                    <CurrencyRate settings={settings.data} code={device.currency} />
+                                )}
+                            </Section>
+                        </>
+                    )}
+
+                    {group === 'data' && <DataSection />}
+
+                    {group !== 'general' &&
+                        group !== 'data' &&
+                        (settings.isError ? (
+                            <ErrorState error={settings.error} onRetry={() => settings.refetch()} />
+                        ) : !settings.data ? (
+                            <Skeleton className="h-64 w-full" />
+                        ) : (
+                            <>
+                                {group === 'analysis' && (
+                                    <>
+                                        <AnalysisSection
+                                            key={`${settings.data.staleDays}-${settings.data.asOf}`}
+                                            settings={settings.data}
+                                        />
+                                        <RulesSection
+                                            key={JSON.stringify(settings.data.rules)}
+                                            settings={settings.data}
+                                        />
+                                    </>
+                                )}
+                                {group === 'statuses' && (
+                                    <AppearanceSection
+                                        key={JSON.stringify(settings.data.appearance)}
+                                        settings={settings.data}
+                                    />
+                                )}
+                                {group === 'layout' && (
+                                    <DashboardSettings settings={settings.data} />
+                                )}
+                                {group === 'ai' && (
+                                    <AiSection
+                                        key={JSON.stringify(settings.data.ai)}
+                                        settings={settings.data}
+                                    />
+                                )}
+                            </>
+                        ))}
+                </div>
+            </div>
         </div>
     );
 }

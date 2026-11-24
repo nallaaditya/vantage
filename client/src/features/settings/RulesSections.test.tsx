@@ -8,7 +8,7 @@ import { SettingsPage } from './SettingsPage';
 describe('rules and appearance settings', () => {
     it('saves a changed rule as one rules object', async () => {
         const fetchMock = mockApi({ 'PUT /settings': {} });
-        renderApp(<SettingsPage />);
+        renderApp(<SettingsPage />, '/settings#analysis');
 
         const lagging = await screen.findByLabelText(/lagging below/i);
         expect(lagging).toHaveValue(50);
@@ -26,7 +26,7 @@ describe('rules and appearance settings', () => {
 
     it('will not save thresholds that contradict each other', async () => {
         mockApi({});
-        renderApp(<SettingsPage />);
+        renderApp(<SettingsPage />, '/settings#analysis');
         fireEvent.change(await screen.findByLabelText(/watch from/i), { target: { value: '95' } });
         expect(screen.getAllByRole('button', { name: /^save$/i })[1]).toBeDisabled();
     });

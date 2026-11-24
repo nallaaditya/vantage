@@ -564,7 +564,16 @@
       "extraHint": "Zum Beispiel: „Immer mit dem schwächsten Autohaus beginnen\" oder „Kurze Sätze\". Die Genauigkeitsregeln lassen sich nicht überschreiben.",
       "hint": "Längste Antwort, Inhalt einer Zusammenfassung und Hausstil festlegen. Die KI verwendet unabhängig von dieser Eingabe nur berechnete Zahlen der Anwendung."
     },
-    "subtitle": "Einstellungen für dieses Gerät und Regeln für den gesamten Arbeitsbereich."
+    "subtitle": "Einstellungen für dieses Gerät und Regeln für den gesamten Arbeitsbereich.",
+    "groups": "Einstellungsbereiche",
+    "groupNames": {
+      "general": "Allgemein",
+      "analysis": "Analyse und Regeln",
+      "statuses": "Statusnamen und Farben",
+      "layout": "Layout der Übersicht",
+      "ai": "KI-Schreibstil",
+      "data": "Daten"
+    }
   },
   "leads": {
     "title": "Leads",

@@ -564,6 +564,15 @@
       "name": "Name",
       "colour": "Colour",
       "useTheme": "Use theme colour"
+    },
+    "groups": "Settings sections",
+    "groupNames": {
+      "general": "General",
+      "analysis": "Analysis and rules",
+      "statuses": "Status names and colours",
+      "layout": "Overview layout",
+      "ai": "AI writing",
+      "data": "Data"
     }
   },
   "leads": {

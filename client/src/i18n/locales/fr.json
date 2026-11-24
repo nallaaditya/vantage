@@ -564,7 +564,16 @@
       "extraHint": "Par exemple : « Commencer par la succursale la plus faible » ou « Phrases courtes ». Cela ne peut pas contourner les règles d'exactitude.",
       "hint": "Définir la longueur maximale des réponses, la demande d'un résumé et un style maison. L'IA n'utilise que les chiffres calculés par l'application, quel que soit le texte saisi."
     },
-    "subtitle": "Préférences de cet appareil et règles de tout l'espace de travail."
+    "subtitle": "Préférences de cet appareil et règles de tout l'espace de travail.",
+    "groups": "Sections des réglages",
+    "groupNames": {
+      "general": "Général",
+      "analysis": "Analyse et règles",
+      "statuses": "Noms et couleurs des statuts",
+      "layout": "Disposition de l'aperçu",
+      "ai": "Rédaction de l'IA",
+      "data": "Données"
+    }
   },
   "leads": {
     "title": "Prospects",
