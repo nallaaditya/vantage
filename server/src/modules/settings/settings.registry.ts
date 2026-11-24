@@ -42,6 +42,16 @@ export const rulesSchema = z.object({
     staleShare: z
         .object({ warn: z.number().min(0.01).max(1), bad: z.number().min(0.01).max(1) })
         .refine((s) => s.warn <= s.bad, { message: 'warn must not exceed bad' }),
+    /** Realistic share of the rupees at stake that acting on each kind of alert wins back. */
+    recoveryRates: z.object({
+        stale_leads: z.number().min(0).max(1),
+        overdue_deals: z.number().min(0).max(1),
+        lagging_branch: z.number().min(0).max(1),
+        lagging_rep: z.number().min(0).max(1),
+        fixable_losses: z.number().min(0).max(1),
+        delivery_delays: z.number().min(0).max(1),
+        behind_target: z.number().min(0).max(1),
+    }),
     /** Loss reasons the dealership can influence. */
     fixableLossReasons: z.array(z.string().trim().min(1).max(80)).max(30),
 });
@@ -91,6 +101,15 @@ export const SETTING_DEFAULTS: Settings = {
         severity: { high: 10_000_000, medium: 3_000_000 },
         highDelayShare: 0.4,
         staleShare: { warn: 0.25, bad: 0.5 },
+        recoveryRates: {
+            stale_leads: 0.3,
+            overdue_deals: 0.5,
+            lagging_branch: 0.25,
+            lagging_rep: 0.25,
+            fixable_losses: 0.2,
+            delivery_delays: 0.1,
+            behind_target: 0,
+        },
         fixableLossReasons: [...FIXABLE_LOSS_REASONS],
     },
     appearance: {

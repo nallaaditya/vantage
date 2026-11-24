@@ -128,6 +128,31 @@ export class MetricsRepository {
         return rows[0];
     }
 
+    /** Revenue delivered on each day inside the range (days with no delivery are absent). */
+    async byDay(r: DateRange, f: LeadFilters): Promise<Array<{ day: string; revenue: number }>> {
+        const params: unknown[] = [r.from, r.to];
+        const cond = leadConditions(f, params);
+        return this.db.query<{ day: string; revenue: number }>(
+            `SELECT to_char(d.delivery_date, 'YYYY-MM-DD') AS day, COALESCE(sum(l.deal_value), 0) AS revenue
+       FROM deliveries d JOIN leads l ON l.id = d.lead_id
+       WHERE d.delivery_date BETWEEN $1 AND $2${cond}
+       GROUP BY 1 ORDER BY 1`,
+            params,
+        );
+    }
+
+    /** Open leads nobody has moved past the first stage: they were never worked. */
+    async uncontacted(f: LeadFilters): Promise<{ count: number; value: number }> {
+        const params: unknown[] = [];
+        const cond = leadConditions(f, params);
+        const rows = await this.db.query<{ count: number; value: number }>(
+            `SELECT count(*) AS count, COALESCE(sum(l.deal_value), 0) AS value
+       FROM leads l WHERE l.status = 'new'${cond}`,
+            params,
+        );
+        return rows[0];
+    }
+
     async byBranch(
         r: DateRange,
         asOf: string,

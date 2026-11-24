@@ -171,6 +171,35 @@ describe('Metrics (e2e)', () => {
         });
     });
 
+    describe('overview story', () => {
+        it('adds month pacing, a cumulative line, gap drivers and rupee leaks', async () => {
+            const { body } = await get(
+                '/metrics/overview?from=2025-12-01&to=2025-12-31&asOf=2025-12-31',
+            ).expect(200);
+            expect(body.pacing.totalDays).toBe(31);
+            expect(body.pacing.elapsedDays).toBe(31);
+            expect(body.cumulative).toHaveLength(31);
+            const last = body.cumulative[30];
+            expect(last.revenue).toBeCloseTo(body.kpis.revenue.value, 0);
+            expect(last.target).toBeCloseTo(body.kpis.revenue.target, 0);
+            expect(
+                body.drivers.volume + body.drivers.conversion + body.drivers.dealValue,
+            ).toBeCloseTo(body.drivers.total, 0);
+            expect(body.leaks.map((l: { key: string }) => l.key)).toEqual([
+                'uncontacted',
+                'goingCold',
+                'fixableLosses',
+                'conversionGap',
+            ]);
+            expect(body.leaks[1].value).toBe(body.pipeline.staleValue);
+        });
+
+        it('has no pacing when the range spans months', async () => {
+            const { body } = await get('/metrics/overview').expect(200);
+            expect(body.pacing).toBeNull();
+        });
+    });
+
     describe('rules from settings', () => {
         const put = (body: object) =>
             request(app.getHttpServer()).put(api('/settings')).send(body).expect(200);

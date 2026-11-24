@@ -1,4 +1,5 @@
 import { HEALTH_THRESHOLDS } from '../../shared/constants/metrics.constants';
+import { addDays, daysInMonth, diffDays } from '../../shared/dates';
 import { Rules, SETTING_DEFAULTS } from '../settings/settings.registry';
 
 export type Health = 'good' | 'warn' | 'bad' | 'neutral';
@@ -94,4 +95,77 @@ export function buildHeadline(input: HeadlineInput): Headline {
     }
     if (staleCount > 0) return { key: 'headline.staleLeads', params: { count: staleCount } };
     return { key: 'headline.onTrack', params: {} };
+}
+
+export interface Pacing {
+    elapsedDays: number;
+    totalDays: number;
+    /** Share of the period gone: where revenue should be if it grows evenly. */
+    expectedShare: number;
+    /** Revenue so far as a share of the period's target (null without a target). */
+    actualShare: number | null;
+    targetRevenue: number | null;
+    projectedRevenue: number;
+    projectedAttainment: number | null;
+}
+
+/**
+ * "Day 24 of 30, you should be at 80%, you are at 62%": month-to-date against the whole month.
+ * Only for a range inside one month; longer ranges have no single finish line.
+ */
+export function pacing(input: {
+    from: string;
+    to: string;
+    asOf: string;
+    revenue: number;
+    monthTarget: number | null;
+}): Pacing | null {
+    const { from, to, asOf, revenue, monthTarget } = input;
+    if (from.slice(0, 7) !== to.slice(0, 7)) return null;
+    const monthStart = `${from.slice(0, 7)}-01`;
+    const monthEnd = addDays(monthStart, daysInMonth(monthStart) - 1);
+    const totalDays = diffDays(from, monthEnd) + 1;
+    const last = to < asOf ? to : asOf;
+    const elapsedDays = Math.min(Math.max(diffDays(from, last) + 1, 1), totalDays);
+    const projectedRevenue = (revenue / elapsedDays) * totalDays;
+    return {
+        elapsedDays,
+        totalDays,
+        expectedShare: elapsedDays / totalDays,
+        actualShare: ratio(revenue, monthTarget),
+        targetRevenue: monthTarget,
+        projectedRevenue,
+        projectedAttainment: ratio(projectedRevenue, monthTarget),
+    };
+}
+
+export interface GapDrivers {
+    /** Rupees of the revenue change that came from more (or fewer) leads. */
+    volume: number;
+    /** ...from turning a different share of leads into deliveries. */
+    conversion: number;
+    /** ...from a different average deal size. */
+    dealValue: number;
+    total: number;
+}
+
+/**
+ * Revenue = leads x (units / leads) x (revenue / units). Splits the change against the previous
+ * period one factor at a time, so the three parts add up to the total exactly.
+ */
+export function gapDrivers(
+    cur: { leads: number; units: number; revenue: number },
+    prev: { leads: number; units: number; revenue: number },
+): GapDrivers | null {
+    if (!prev.leads || !prev.units || !cur.leads || !cur.units) return null;
+    const c0 = prev.units / prev.leads;
+    const c1 = cur.units / cur.leads;
+    const d0 = prev.revenue / prev.units;
+    const d1 = cur.revenue / cur.units;
+    return {
+        volume: (cur.leads - prev.leads) * c0 * d0,
+        conversion: cur.leads * (c1 - c0) * d0,
+        dealValue: cur.leads * c1 * (d1 - d0),
+        total: cur.revenue - prev.revenue,
+    };
 }

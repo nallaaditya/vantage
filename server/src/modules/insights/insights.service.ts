@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InsightType, Severity } from '../../shared/enums/insight.enum';
 import { MetricsService } from '../metrics/metrics.service';
-import { InsightItem, insightsQuerySchema } from './insights.dto';
+import { InsightItem, insightsQuerySchema, RawInsight } from './insights.dto';
 import { InsightsRepository } from './insights.repository';
 import { missedSalesValue, rankInsights, severityForValue as severity } from './insights.rules';
 import type { z } from 'zod';
@@ -33,7 +33,7 @@ export class InsightsService {
             this.repo.delays(range, filters),
         ]);
 
-        const items: InsightItem[] = [];
+        const items: RawInsight[] = [];
         const groupConversion = overview.kpis.conversion.value;
         const { value: revenue } = overview.kpis.revenue;
         const units = overview.kpis.units.value;
@@ -205,6 +205,26 @@ export class InsightsService {
             });
         }
 
-        return { asOf, range, items: rankInsights(items).slice(0, q.limit) };
+        const ranked: InsightItem[] = rankInsights(items).map((i) => ({
+            ...i,
+            recoverable: Math.round(i.valueAtStake * rules.recoveryRates[i.type]),
+            owner:
+                typeof i.params.rep === 'string'
+                    ? { kind: 'rep', name: i.params.rep }
+                    : typeof i.params.branch === 'string'
+                      ? { kind: 'branch', name: i.params.branch }
+                      : { kind: 'team', name: null },
+        }));
+        const totals = {
+            valueAtStake: ranked.reduce((n, i) => n + i.valueAtStake, 0),
+            recoverable: ranked.reduce((n, i) => n + i.recoverable, 0),
+            bySeverity: {
+                high: ranked.filter((i) => i.severity === Severity.High).length,
+                medium: ranked.filter((i) => i.severity === Severity.Medium).length,
+                low: ranked.filter((i) => i.severity === Severity.Low).length,
+            },
+        };
+
+        return { asOf, range, summary: totals, items: ranked.slice(0, q.limit) };
     }
 }

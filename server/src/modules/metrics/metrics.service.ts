@@ -7,13 +7,24 @@ import {
     MonthlyTarget,
     previousRange,
     prorateTargets,
+    rangeDays,
 } from '../../shared/dates';
 import { ErrorCode } from '../../shared/enums/error-code.enum';
 import { FUNNEL_STAGES } from '../../shared/enums/lead.enum';
 import { MetricsQuery } from './metrics.dto';
 import { SettingsService } from '../settings/settings.service';
 import type { Rules } from '../settings/settings.registry';
-import { buildHeadline, deltaPct, Health, healthFor, ratio, relativeHealth } from './metrics.calc';
+import { missedSalesValue } from '../insights/insights.rules';
+import {
+    buildHeadline,
+    deltaPct,
+    gapDrivers,
+    Health,
+    healthFor,
+    pacing,
+    ratio,
+    relativeHealth,
+} from './metrics.calc';
 import { BranchRow, LeadFilters, MetricsRepository, Totals } from './metrics.repository';
 
 export interface ResolvedQuery {
@@ -71,14 +82,20 @@ export class MetricsService {
         // Targets exist per branch per month; they only compare to numbers that are not narrowed further.
         const targetsComparable = !filters.repId && !filters.source && !filters.model;
 
-        const [cur, before, pipeline, branchRows, months, targetRows] = await Promise.all([
-            this.repo.totals(range, filters),
-            this.repo.totals(prev, filters),
-            this.repo.pipeline(asOf, staleDays, filters),
-            this.repo.byBranch(range, asOf, staleDays, filters),
-            this.repo.byMonth(range, filters),
-            targetsComparable ? this.repo.targets(range, filters.branchId) : Promise.resolve([]),
-        ]);
+        const [cur, before, pipeline, branchRows, months, targetRows, days, cold, lost] =
+            await Promise.all([
+                this.repo.totals(range, filters),
+                this.repo.totals(prev, filters),
+                this.repo.pipeline(asOf, staleDays, filters),
+                this.repo.byBranch(range, asOf, staleDays, filters),
+                this.repo.byMonth(range, filters),
+                targetsComparable
+                    ? this.repo.targets(range, filters.branchId)
+                    : Promise.resolve([]),
+                this.repo.byDay(range, filters),
+                this.repo.uncontacted(filters),
+                this.repo.lostBreakdown(range, filters),
+            ]);
 
         const monthly = (rows: typeof targetRows): MonthlyTarget[] => {
             const byMonth = new Map<string, MonthlyTarget>();
@@ -132,6 +149,76 @@ export class MetricsService {
             })),
         });
 
+        // Whole-month target for the pace line: the range may stop at today, the month does not.
+        const sameMonth = range.from.slice(0, 7) === range.to.slice(0, 7);
+        const monthStart = `${range.from.slice(0, 7)}-01`;
+        const monthEnd = addDays(monthStart, daysInMonth(monthStart) - 1);
+        const monthTarget =
+            targetsComparable && sameMonth
+                ? prorateTargets(
+                      monthly(
+                          await this.repo.targets(
+                              { from: range.from, to: monthEnd },
+                              filters.branchId,
+                          ),
+                      ),
+                      { from: range.from, to: monthEnd },
+                  ).revenue
+                : null;
+        const paceInfo = pacing({
+            from: range.from,
+            to: range.to,
+            asOf,
+            revenue: cur.revenue,
+            monthTarget,
+        });
+
+        // Running revenue against a target spread evenly over the range.
+        const byDay = new Map(days.map((d) => [d.day, Number(d.revenue)]));
+        const spanDays = rangeDays(range);
+        let running = 0;
+        const cumulative = Array.from({ length: spanDays }, (_, i) => {
+            const day = addDays(range.from, i);
+            running += byDay.get(day) ?? 0;
+            return {
+                day,
+                revenue: day <= asOf ? running : null,
+                target: curTarget ? (curTarget.revenue * (i + 1)) / spanDays : null,
+            };
+        });
+
+        const avgDeal = cur.units ? cur.revenue / cur.units : 0;
+        const groupConv = conversion(cur);
+        const fixableLost = lost.filter((l) =>
+            rules.fixableLossReasons.includes(l.reason ?? 'Unknown'),
+        );
+        const gap = branches.reduce(
+            (acc, b) => {
+                if (
+                    groupConv &&
+                    b.conversion !== null &&
+                    b.leads >= rules.minLeadsBranch &&
+                    b.conversion < groupConv * rules.laggingRatio
+                ) {
+                    const m = missedSalesValue(b.leads, b.conversion, groupConv, avgDeal);
+                    acc.count += m.missedUnits;
+                    acc.value += m.value;
+                }
+                return acc;
+            },
+            { count: 0, value: 0 },
+        );
+        const leaks = [
+            { key: 'uncontacted' as const, count: Number(cold.count), value: Number(cold.value) },
+            { key: 'goingCold' as const, count: pipeline.staleCount, value: pipeline.staleValue },
+            {
+                key: 'fixableLosses' as const,
+                count: fixableLost.reduce((n, l) => n + l.n, 0),
+                value: fixableLost.reduce((n, l) => n + l.value, 0),
+            },
+            { key: 'conversionGap' as const, ...gap },
+        ];
+
         const trendTargets = monthly(targetRows);
         const trend = months.map((m) => {
             const monthEnd = addDays(m.month, daysInMonth(m.month) - 1);
@@ -164,6 +251,10 @@ export class MetricsService {
             },
             pipeline,
             trend,
+            pacing: paceInfo,
+            cumulative,
+            drivers: gapDrivers(cur, before),
+            leaks,
             branches,
             headline,
         };

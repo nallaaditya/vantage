@@ -1,4 +1,12 @@
-import { buildHeadline, deltaPct, healthFor, ratio, relativeHealth } from './metrics.calc';
+import {
+    buildHeadline,
+    deltaPct,
+    gapDrivers,
+    healthFor,
+    pacing,
+    ratio,
+    relativeHealth,
+} from './metrics.calc';
 
 describe('metrics.calc', () => {
     it('ratio and deltaPct never divide by zero', () => {
@@ -73,6 +81,65 @@ describe('metrics.calc', () => {
             ]);
             expect(relativeHealth([0.2])).toEqual(['neutral']);
             expect(relativeHealth([0.2, 0.1])).toEqual(['good', 'bad']);
+        });
+    });
+
+    describe('pacing', () => {
+        it('compares month-to-date with where an even pace would be', () => {
+            const p = pacing({
+                from: '2025-11-01',
+                to: '2025-11-24',
+                asOf: '2025-11-24',
+                revenue: 62,
+                monthTarget: 100,
+            })!;
+            expect(p.elapsedDays).toBe(24);
+            expect(p.totalDays).toBe(30);
+            expect(p.expectedShare).toBeCloseTo(0.8);
+            expect(p.actualShare).toBeCloseTo(0.62);
+            expect(p.projectedRevenue).toBeCloseTo(77.5);
+            expect(p.projectedAttainment).toBeCloseTo(0.775);
+        });
+
+        it('has no finish line for a range that spans months, and no attainment without a target', () => {
+            expect(
+                pacing({
+                    from: '2025-10-15',
+                    to: '2025-11-24',
+                    asOf: '2025-11-24',
+                    revenue: 1,
+                    monthTarget: 1,
+                }),
+            ).toBeNull();
+            const p = pacing({
+                from: '2025-11-01',
+                to: '2025-11-10',
+                asOf: '2025-11-24',
+                revenue: 10,
+                monthTarget: null,
+            })!;
+            expect(p.elapsedDays).toBe(10);
+            expect(p.projectedAttainment).toBeNull();
+        });
+    });
+
+    describe('gapDrivers', () => {
+        it('splits the revenue change so the parts add up to the total', () => {
+            const d = gapDrivers(
+                { leads: 120, units: 24, revenue: 600 },
+                { leads: 100, units: 25, revenue: 500 },
+            )!;
+            expect(d.total).toBe(100);
+            expect(d.volume + d.conversion + d.dealValue).toBeCloseTo(100);
+            expect(d.volume).toBeGreaterThan(0); // more leads
+            expect(d.conversion).toBeLessThan(0); // 20% against 25%
+            expect(d.dealValue).toBeGreaterThan(0); // 25 per car against 20
+        });
+
+        it('says nothing without a comparable previous period', () => {
+            expect(
+                gapDrivers({ leads: 5, units: 1, revenue: 10 }, { leads: 0, units: 0, revenue: 0 }),
+            ).toBeNull();
         });
     });
 });

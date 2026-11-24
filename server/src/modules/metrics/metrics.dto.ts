@@ -79,6 +79,49 @@ export class OverviewDto extends createZodDto(
                 targetRevenue: nullableNumber,
             }),
         ),
+        pacing: z
+            .object({
+                elapsedDays: z.number(),
+                totalDays: z.number(),
+                expectedShare: z.number(),
+                actualShare: nullableNumber,
+                targetRevenue: nullableNumber,
+                projectedRevenue: z.number(),
+                projectedAttainment: nullableNumber,
+            })
+            .nullable()
+            .describe('Month-to-date against the whole month; null when the range spans months'),
+        cumulative: z
+            .array(
+                z.object({
+                    day: date,
+                    revenue: nullableNumber.describe(
+                        'Cumulative revenue, null after the as-of day',
+                    ),
+                    target: nullableNumber.describe(
+                        'Cumulative target, spread evenly over the range',
+                    ),
+                }),
+            )
+            .describe('Running revenue against running target, day by day'),
+        drivers: z
+            .object({
+                volume: z.number(),
+                conversion: z.number(),
+                dealValue: z.number(),
+                total: z.number(),
+            })
+            .nullable()
+            .describe('Why revenue moved versus the previous period, in rupees'),
+        leaks: z
+            .array(
+                z.object({
+                    key: z.enum(['uncontacted', 'goingCold', 'fixableLosses', 'conversionGap']),
+                    count: z.number(),
+                    value: z.number(),
+                }),
+            )
+            .describe('Where money is leaking, in rupees'),
         branches: z.array(branchRow),
         headline: z.object({
             key: z.string(),

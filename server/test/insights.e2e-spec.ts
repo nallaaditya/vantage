@@ -54,6 +54,23 @@ describe('Insights (e2e)', () => {
         expect(list[0].type).toBe('lagging_branch');
     });
 
+    it('names who should act and how much is realistically recoverable', async () => {
+        const { body } = await get('/insights?limit=50').expect(200);
+        const rep = body.items.find((i: { type: string }) => i.type === 'lagging_rep');
+        expect(rep.owner.kind).toBe('rep');
+        expect(rep.owner.name).toEqual(expect.any(String));
+        const stale = body.items.find((i: { type: string }) => i.type === 'stale_leads');
+        expect(stale.recoverable).toBe(Math.round(stale.valueAtStake * 0.3));
+        const behind = body.items.find((i: { type: string }) => i.type === 'behind_target');
+        expect(behind?.recoverable ?? 0).toBe(0);
+        expect(body.summary.recoverable).toBeLessThan(body.summary.valueAtStake);
+        expect(
+            body.summary.bySeverity.high +
+                body.summary.bySeverity.medium +
+                body.summary.bySeverity.low,
+        ).toBe(body.items.length);
+    });
+
     it('flags Lakeside as the lagging branch with the sales it missed', async () => {
         const lag = (await items()).find((i) => i.type === 'lagging_branch');
         expect(lag).toBeDefined();
