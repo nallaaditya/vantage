@@ -1,5 +1,7 @@
 {
-  "brand": { "tagline": "Dealership intelligence" },
+  "brand": {
+    "tagline": "Dealership intelligence"
+  },
   "nav": {
     "group": {
       "intelligence": "Intelligence",
@@ -35,6 +37,9 @@
     "VALIDATION_FAILED": "Some of the information is not valid.",
     "NOT_FOUND": "We could not find what you asked for.",
     "RATE_LIMITED": "Too many requests. Please wait a moment.",
-    "BAD_REQUEST": "The request could not be understood."
+    "BAD_REQUEST": "The request could not be understood.",
+    "NETWORK_ERROR": "Cannot reach the server. Check your connection and try again.",
+    "NO_DATA": "There is no data yet. Load a dataset to get started.",
+    "FORBIDDEN": "You do not have permission to do that."
   }
 }

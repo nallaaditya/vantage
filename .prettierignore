@@ -3,3 +3,4 @@ dist
 coverage
 pnpm-lock.yaml
 server/db/seed
+client/src/shared/api/schema.d.ts
