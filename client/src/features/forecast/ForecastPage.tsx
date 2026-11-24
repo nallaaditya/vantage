@@ -67,6 +67,8 @@ export function ForecastPage() {
                                 f.group.coverage === null
                                     ? '—'
                                     : t('forecast.kpi.months', {
+                                          // `count` selects the singular or plural wording; `n` is the text shown
+                                          count: f.group.coverage,
                                           n: formatNumber(f.group.coverage, 1, true),
                                       })
                             }

@@ -20,6 +20,18 @@ describe('Health (e2e)', () => {
         expect(res.body.database).toBe('up');
     });
 
+    it('lets the browser use PUT and DELETE across origins (saving settings and reports)', async () => {
+        for (const method of ['PUT', 'DELETE']) {
+            const res = await request(app.getHttpServer())
+                .options(`/${API_PREFIX}/settings`)
+                .set('Origin', 'http://localhost:5173')
+                .set('Access-Control-Request-Method', method)
+                .set('Access-Control-Request-Headers', 'content-type')
+                .expect(204);
+            expect(res.headers['access-control-allow-methods']).toContain(method);
+        }
+    });
+
     it('unknown route returns the shared error shape', async () => {
         const res = await request(app.getHttpServer()).get(`/${API_PREFIX}/nope`).expect(404);
         expect(res.body.error.code).toBe('NOT_FOUND');
