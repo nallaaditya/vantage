@@ -4,9 +4,12 @@ import { DEFAULT_LANGUAGE, isLanguage, type LanguageCode } from '@/config/langua
 import en from './locales/en.json';
 
 /** English ships with the app; every other language is fetched the first time it is chosen. */
-const loaders = import.meta.glob<Record<string, unknown>>('./locales/*.json', {
-    import: 'default',
-});
+const loaders = import.meta.glob<Record<string, unknown>>(
+    ['./locales/*.json', '!./locales/en.json'],
+    {
+        import: 'default',
+    },
+);
 
 void i18n.use(initReactI18next).init({
     resources: { en: { translation: en } },
