@@ -149,6 +149,41 @@
       "conversion": "转化率",
       "days": "天数",
       "stale": "正在变冷"
+    },
+    "cumulative": "累计收入与目标",
+    "cumulativeSub": "已交付收入的累计值,对比目标应达到的进度。",
+    "pace": {
+      "title": "我们能达成目标吗?",
+      "day": "第 {{elapsed}} 天,共 {{total}} 天",
+      "should": "您应已完成目标的 {{expected}}",
+      "actual": "目前为 {{actual}}",
+      "aria": "已完成目标的 {{actual}}%,当前应达 {{expected}}%",
+      "landing": "按此节奏,本月将收于 {{amount}},为目标的 {{pct}}。",
+      "landingNoTarget": "按此节奏,本月将收于 {{amount}}。没有可对比的目标。"
+    },
+    "drivers": {
+      "title": "差距从何而来?",
+      "sub": "与上一周期相比收入的变化,以卢比计。",
+      "volume": "线索数量",
+      "conversion": "转化率",
+      "dealValue": "单笔金额",
+      "total": "变化合计",
+      "empty": "上一周期数据太少,无法比较。"
+    },
+    "leaks": {
+      "title": "钱漏在哪里?",
+      "sub": "每个问题涉及的金额,以卢比计。",
+      "uncontacted": "从未跟进的线索",
+      "goingCold": "正在变冷的线索",
+      "fixableLosses": "本可挽回的流失",
+      "conversionGap": "落后分店错失的销量",
+      "total": "涉及总额"
+    },
+    "heat": {
+      "title": "各分店异常情况",
+      "sub": "仅异常值着色。点击分店查看详情。",
+      "branch": "分店",
+      "attainment": "目标达成"
     }
   },
   "severity": {
@@ -160,7 +195,10 @@
     "atStake": "涉及金额",
     "viewBranch": "打开门店",
     "viewRep": "打开销售顾问",
-    "nextStep": "下一步"
+    "nextStep": "下一步",
+    "owner": "负责人",
+    "ownerTeam": "整个团队",
+    "recoverable": "可挽回"
   },
   "insights": {
     "stale_leads": {
@@ -257,7 +295,10 @@
     "title": "行动中心",
     "subtitle": "需要关注的事项，按紧急程度和涉及金额排序。",
     "empty": "此视图下没有需要关注的事项。",
-    "summary_other": "共 {{count}} 项行动，最紧急的在前"
+    "summary_other": "共 {{count}} 项行动，最紧急的在前",
+    "stake": "涉及金额",
+    "recoverable": "现实可挽回金额",
+    "recoverableHint": "涉及金额乘以可在设置中修改的挽回率。"
   },
   "status": {
     "new": "新建",
@@ -465,7 +506,8 @@
       "staleWarn": "变冷:关注线(未结线索的%)",
       "staleBad": "变冷:行动线(未结线索的%)",
       "fixable": "我们能改善的流失原因(每行一个)",
-      "reset": "恢复默认"
+      "reset": "恢复默认",
+      "recovery": "各类预警采取行动后可挽回的金额比例"
     }
   },
   "leads": {
@@ -569,5 +611,14 @@
       "again": "重新撰写",
       "hint": "对本页数字的简短解读，以及本周要做的一件事。"
     }
+  },
+  "insightType": {
+    "stale_leads": "变冷线索",
+    "overdue_deals": "逾期订单",
+    "lagging_branch": "落后分店",
+    "lagging_rep": "落后销售顾问",
+    "fixable_losses": "可挽回流失",
+    "delivery_delays": "交付延迟",
+    "behind_target": "落后于目标"
   }
 }

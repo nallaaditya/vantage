@@ -10,6 +10,7 @@ import { Select } from '@/design-system/components/Select';
 import { Skeleton } from '@/design-system/components/Skeleton';
 import { FilterBar } from '@/features/filters/FilterBar';
 import { useLeads, useStartExport } from '@/shared/api/hooks';
+import { RangePreset } from '@/shared/filters/filters';
 import { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
 import { formatNumber } from '@/shared/format';
 import { useDebounced } from '@/shared/hooks/useDebounced';
@@ -28,7 +29,7 @@ const STATUSES = [
 /** Every lead, searchable and filterable, loaded as you scroll. Select rows or everything that matches, then export. */
 export function LeadsPage() {
     const { t } = useTranslation();
-    const query = useDashboardQuery();
+    const query = useDashboardQuery({ defaultPreset: RangePreset.All });
     const [search, setSearch] = useSearchParams();
     const urlQ = search.get('q') ?? '';
     const status = search.get('status') ?? '';

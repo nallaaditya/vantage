@@ -149,6 +149,41 @@
       "conversion": "전환율",
       "days": "일수",
       "stale": "식어 가는 중"
+    },
+    "cumulative": "누적 매출과 목표",
+    "cumulativeSub": "인도 완료 매출의 누적 합계와 목표가 요구하는 진도의 비교.",
+    "pace": {
+      "title": "목표를 달성하고 있나요?",
+      "day": "{{total}}일 중 {{elapsed}}일째",
+      "should": "목표의 {{expected}}에 도달해 있어야 합니다",
+      "actual": "현재 {{actual}}",
+      "aria": "목표의 {{actual}}% 달성, 현재 기대치 {{expected}}%",
+      "landing": "이 속도라면 이번 달은 {{amount}}, 목표의 {{pct}}로 마감됩니다.",
+      "landingNoTarget": "이 속도라면 이번 달은 {{amount}}로 마감됩니다. 비교할 목표가 없습니다."
+    },
+    "drivers": {
+      "title": "왜 차이가 날까요?",
+      "sub": "이전 기간 대비 매출 변화를 루피로 나눈 것입니다.",
+      "volume": "리드 수",
+      "conversion": "전환율",
+      "dealValue": "거래 규모",
+      "total": "총 변화",
+      "empty": "이전 기간의 데이터가 부족해 비교할 수 없습니다."
+    },
+    "leaks": {
+      "title": "돈이 어디서 새고 있나요?",
+      "sub": "각 문제로 위험에 처한 금액(루피).",
+      "uncontacted": "한 번도 응대하지 않은 리드",
+      "goingCold": "식어가는 리드",
+      "fixableLosses": "막을 수 있었던 실주",
+      "conversionGap": "부진 지점이 놓친 판매",
+      "total": "위험 총액"
+    },
+    "heat": {
+      "title": "지점별 예외",
+      "sub": "이상치만 색이 표시됩니다. 지점을 누르면 자세히 볼 수 있습니다.",
+      "branch": "지점",
+      "attainment": "목표 달성"
     }
   },
   "severity": {
@@ -160,7 +195,10 @@
     "atStake": "걸린 금액",
     "viewBranch": "지점 열기",
     "viewRep": "담당자 열기",
-    "nextStep": "다음 단계"
+    "nextStep": "다음 단계",
+    "owner": "담당",
+    "ownerTeam": "팀 전체",
+    "recoverable": "회수 가능"
   },
   "insights": {
     "stale_leads": {
@@ -257,7 +295,10 @@
     "title": "액션 센터",
     "subtitle": "주의가 필요한 사항을 긴급도와 걸린 금액 순으로 보여 줍니다.",
     "empty": "이 보기에서는 주의가 필요한 사항이 없습니다.",
-    "summary_other": "액션 {{count}}건, 긴급한 순"
+    "summary_other": "액션 {{count}}건, 긴급한 순",
+    "stake": "위험 금액",
+    "recoverable": "현실적으로 회수 가능한 금액",
+    "recoverableHint": "위험 금액에 설정에서 바꿀 수 있는 회수율을 곱한 값."
   },
   "status": {
     "new": "신규",
@@ -465,7 +506,8 @@
       "staleWarn": "식어가는 리드: 주의(진행 중 리드의 %)",
       "staleBad": "식어가는 리드: 조치(진행 중 리드의 %)",
       "fixable": "개선할 수 있는 실주 사유(한 줄에 하나)",
-      "reset": "기본값으로 되돌리기"
+      "reset": "기본값으로 되돌리기",
+      "recovery": "경보 유형별로 조치해 되찾을 수 있는 금액 비율"
     }
   },
   "leads": {
@@ -569,5 +611,14 @@
       "again": "다시 작성",
       "hint": "이 페이지 수치의 짧은 요약과 이번 주에 할 한 가지 일."
     }
+  },
+  "insightType": {
+    "stale_leads": "식어가는 리드",
+    "overdue_deals": "지연된 거래",
+    "lagging_branch": "부진한 지점",
+    "lagging_rep": "부진한 영업 담당",
+    "fixable_losses": "막을 수 있던 실주",
+    "delivery_delays": "인도 지연",
+    "behind_target": "목표 미달"
   }
 }

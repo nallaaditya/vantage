@@ -151,6 +151,41 @@
       "conversion": "Conversion",
       "days": "Days",
       "stale": "Going cold"
+    },
+    "cumulative": "Revenue so far against target",
+    "cumulativeSub": "Running total of delivered revenue against where the target says you should be.",
+    "pace": {
+      "title": "Are we hitting the number?",
+      "day": "Day {{elapsed}} of {{total}}",
+      "should": "You should be at {{expected}} of target",
+      "actual": "you are at {{actual}}",
+      "aria": "{{actual}}% of target reached, {{expected}}% expected by now",
+      "landing": "At this pace the month lands at {{amount}}, {{pct}} of target.",
+      "landingNoTarget": "At this pace the month lands at {{amount}}. There is no target to compare with."
+    },
+    "drivers": {
+      "title": "Why are we off?",
+      "sub": "How revenue changed against the previous period, in rupees.",
+      "volume": "Lead volume",
+      "conversion": "Conversion",
+      "dealValue": "Deal size",
+      "total": "Total change",
+      "empty": "The previous period has too little data to compare."
+    },
+    "leaks": {
+      "title": "Where is the money leaking?",
+      "sub": "What each problem puts at stake, in rupees.",
+      "uncontacted": "Leads never worked",
+      "goingCold": "Leads going cold",
+      "fixableLosses": "Losses we could have fixed",
+      "conversionGap": "Sales missed by lagging branches",
+      "total": "Total at stake"
+    },
+    "heat": {
+      "title": "Exceptions by branch",
+      "sub": "Only outliers are coloured. Click a branch to look closer.",
+      "branch": "Branch",
+      "attainment": "Target reached"
     }
   },
   "severity": {
@@ -162,7 +197,10 @@
     "atStake": "at stake",
     "viewBranch": "Open branch",
     "viewRep": "Open rep",
-    "nextStep": "Next step"
+    "nextStep": "Next step",
+    "owner": "Owner",
+    "ownerTeam": "Whole team",
+    "recoverable": "Recoverable"
   },
   "insights": {
     "stale_leads": {
@@ -264,7 +302,10 @@
     "subtitle": "What needs attention, ranked by urgency and rupees at stake.",
     "empty": "Nothing needs attention for this view.",
     "summary_other": "{{count}} actions, most urgent first",
-    "summary_one": "{{count}} action"
+    "summary_one": "{{count}} action",
+    "stake": "Value at stake",
+    "recoverable": "Realistically recoverable",
+    "recoverableHint": "Value at stake times a recovery rate you can change in Settings."
   },
   "status": {
     "new": "New",
@@ -478,7 +519,8 @@
       "staleWarn": "Going cold: watch above (% of open leads)",
       "staleBad": "Going cold: act above (% of open leads)",
       "fixable": "Loss reasons we can fix (one per line)",
-      "reset": "Reset to defaults"
+      "reset": "Reset to defaults",
+      "recovery": "Share of the rupees at stake that acting wins back, by alert type"
     }
   },
   "leads": {
@@ -586,5 +628,14 @@
       "again": "Write again",
       "hint": "A short read of the numbers on this page, with the one thing to do this week."
     }
+  },
+  "insightType": {
+    "stale_leads": "Going-cold leads",
+    "overdue_deals": "Overdue deals",
+    "lagging_branch": "Lagging branch",
+    "lagging_rep": "Lagging sales officer",
+    "fixable_losses": "Fixable losses",
+    "delivery_delays": "Delivery delays",
+    "behind_target": "Behind target"
   }
 }

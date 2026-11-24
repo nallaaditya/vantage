@@ -151,6 +151,41 @@
       "conversion": "Konversion",
       "days": "Tage",
       "stale": "Werden kalt"
+    },
+    "cumulative": "Bisheriger Umsatz gegen Ziel",
+    "cumulativeSub": "Laufende Summe des gelieferten Umsatzes gegenüber dem Soll laut Ziel.",
+    "pace": {
+      "title": "Erreichen wir die Zahl?",
+      "day": "Tag {{elapsed}} von {{total}}",
+      "should": "Sie sollten bei {{expected}} des Ziels liegen",
+      "actual": "Sie liegen bei {{actual}}",
+      "aria": "{{actual}} % des Ziels erreicht, bisher erwartet {{expected}} %",
+      "landing": "In diesem Tempo endet der Monat bei {{amount}}, also {{pct}} des Ziels.",
+      "landingNoTarget": "In diesem Tempo endet der Monat bei {{amount}}. Es gibt kein Ziel zum Vergleich."
+    },
+    "drivers": {
+      "title": "Woher kommt die Abweichung?",
+      "sub": "Wie sich der Umsatz gegenüber dem Vorzeitraum verändert hat, in Rupien.",
+      "volume": "Lead-Volumen",
+      "conversion": "Conversion",
+      "dealValue": "Auftragsgröße",
+      "total": "Gesamtveränderung",
+      "empty": "Der Vorzeitraum hat zu wenig Daten für einen Vergleich."
+    },
+    "leaks": {
+      "title": "Wo fließt Geld ab?",
+      "sub": "Was jedes Problem in Rupien auf dem Spiel setzt.",
+      "uncontacted": "Nie bearbeitete Leads",
+      "goingCold": "Erkaltende Leads",
+      "fixableLosses": "Vermeidbare Verluste",
+      "conversionGap": "Verpasste Verkäufe schwacher Filialen",
+      "total": "Insgesamt auf dem Spiel"
+    },
+    "heat": {
+      "title": "Ausreißer nach Filiale",
+      "sub": "Nur Ausreißer sind eingefärbt. Klicken Sie eine Filiale für Details.",
+      "branch": "Filiale",
+      "attainment": "Zielerreichung"
     }
   },
   "severity": {
@@ -162,7 +197,10 @@
     "atStake": "auf dem Spiel",
     "viewBranch": "Filiale öffnen",
     "viewRep": "Verkäufer öffnen",
-    "nextStep": "Nächster Schritt"
+    "nextStep": "Nächster Schritt",
+    "owner": "Verantwortlich",
+    "ownerTeam": "Ganzes Team",
+    "recoverable": "Zurückholbar"
   },
   "insights": {
     "stale_leads": {
@@ -264,7 +302,10 @@
     "subtitle": "Was Aufmerksamkeit braucht, nach Dringlichkeit und Rupien auf dem Spiel sortiert.",
     "empty": "In dieser Ansicht braucht nichts Aufmerksamkeit.",
     "summary_other": "{{count}} Aktionen, dringendste zuerst",
-    "summary_one": "{{count}} Aktion"
+    "summary_one": "{{count}} Aktion",
+    "stake": "Wert auf dem Spiel",
+    "recoverable": "Realistisch zurückholbar",
+    "recoverableHint": "Wert auf dem Spiel mal einer Rückholquote, die Sie in den Einstellungen ändern."
   },
   "status": {
     "new": "Neu",
@@ -478,7 +519,8 @@
       "staleWarn": "Erkalten: beobachten ab (% offener Leads)",
       "staleBad": "Erkalten: handeln ab (% offener Leads)",
       "fixable": "Verlustgründe, die wir beheben können (einer pro Zeile)",
-      "reset": "Auf Standard zurücksetzen"
+      "reset": "Auf Standard zurücksetzen",
+      "recovery": "Anteil des Betrags, den Handeln zurückholt, je Alarmtyp"
     }
   },
   "leads": {
@@ -586,5 +628,14 @@
       "again": "Neu schreiben",
       "hint": "Ein kurzer Blick auf die Zahlen dieser Seite, mit der einen Aufgabe für diese Woche."
     }
+  },
+  "insightType": {
+    "stale_leads": "Erkaltende Leads",
+    "overdue_deals": "Überfällige Abschlüsse",
+    "lagging_branch": "Schwache Filiale",
+    "lagging_rep": "Schwacher Berater",
+    "fixable_losses": "Vermeidbare Verluste",
+    "delivery_delays": "Lieferverzögerungen",
+    "behind_target": "Hinter dem Ziel"
   }
 }

@@ -19,6 +19,15 @@ const BASE_ROUTES: Record<string, unknown> = {
             severity: { high: 10_000_000, medium: 3_000_000 },
             highDelayShare: 0.4,
             staleShare: { warn: 0.25, bad: 0.5 },
+            recoveryRates: {
+                stale_leads: 0.3,
+                overdue_deals: 0.5,
+                lagging_branch: 0.25,
+                lagging_rep: 0.25,
+                fixable_losses: 0.2,
+                delivery_delays: 0.1,
+                behind_target: 0,
+            },
             fixableLossReasons: ['Financing not approved'],
         },
         appearance: {

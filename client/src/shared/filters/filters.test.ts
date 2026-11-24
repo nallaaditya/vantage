@@ -48,8 +48,10 @@ describe('filters', () => {
         const f: Filters = { preset: RangePreset.Last90, branchId: 'B2', model: 'Fortuner' };
         expect(filtersFromSearch(filtersToSearch(f))).toMatchObject(f);
         expect(filtersFromSearch(new URLSearchParams('range=nonsense')).preset).toBe(
-            RangePreset.All,
+            RangePreset.Month,
         );
-        expect(filtersToSearch({ preset: RangePreset.All }).toString()).toBe('');
+        expect(filtersToSearch({ preset: RangePreset.Month }).toString()).toBe('');
+        expect(filtersToSearch({ preset: RangePreset.All }).toString()).toBe('range=all');
+        expect(filtersFromSearch(new URLSearchParams('range=all')).preset).toBe(RangePreset.All);
     });
 });

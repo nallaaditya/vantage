@@ -151,6 +151,41 @@
       "conversion": "Conversion",
       "days": "Jours",
       "stale": "Qui refroidissent"
+    },
+    "cumulative": "Chiffre d'affaires cumulé et objectif",
+    "cumulativeSub": "Total cumulé du chiffre d'affaires livré face au niveau attendu selon l'objectif.",
+    "pace": {
+      "title": "Atteignons-nous l'objectif ?",
+      "day": "Jour {{elapsed}} sur {{total}}",
+      "should": "Vous devriez être à {{expected}} de l'objectif",
+      "actual": "vous êtes à {{actual}}",
+      "aria": "{{actual}} % de l'objectif atteint, {{expected}} % attendu à ce stade",
+      "landing": "À ce rythme, le mois se termine à {{amount}}, soit {{pct}} de l'objectif.",
+      "landingNoTarget": "À ce rythme, le mois se termine à {{amount}}. Aucun objectif à comparer."
+    },
+    "drivers": {
+      "title": "Pourquoi cet écart ?",
+      "sub": "Évolution du chiffre d'affaires par rapport à la période précédente, en roupies.",
+      "volume": "Volume de leads",
+      "conversion": "Conversion",
+      "dealValue": "Taille des ventes",
+      "total": "Variation totale",
+      "empty": "La période précédente a trop peu de données pour comparer."
+    },
+    "leaks": {
+      "title": "Où l'argent s'échappe-t-il ?",
+      "sub": "Ce que chaque problème met en jeu, en roupies.",
+      "uncontacted": "Leads jamais traités",
+      "goingCold": "Leads qui refroidissent",
+      "fixableLosses": "Pertes évitables",
+      "conversionGap": "Ventes manquées par les succursales en retard",
+      "total": "Total en jeu"
+    },
+    "heat": {
+      "title": "Exceptions par succursale",
+      "sub": "Seules les valeurs atypiques sont colorées. Cliquez sur une succursale pour détailler.",
+      "branch": "Succursale",
+      "attainment": "Objectif atteint"
     }
   },
   "severity": {
@@ -162,7 +197,10 @@
     "atStake": "en jeu",
     "viewBranch": "Ouvrir l’agence",
     "viewRep": "Ouvrir le commercial",
-    "nextStep": "Prochaine étape"
+    "nextStep": "Prochaine étape",
+    "owner": "Responsable",
+    "ownerTeam": "Toute l'équipe",
+    "recoverable": "Récupérable"
   },
   "insights": {
     "stale_leads": {
@@ -264,7 +302,10 @@
     "subtitle": "Ce qui demande de l’attention, classé par urgence et par roupies en jeu.",
     "empty": "Rien ne demande d’attention pour cette vue.",
     "summary_other": "{{count}} actions, les plus urgentes d’abord",
-    "summary_one": "{{count}} action"
+    "summary_one": "{{count}} action",
+    "stake": "Valeur en jeu",
+    "recoverable": "Récupérable de façon réaliste",
+    "recoverableHint": "Valeur en jeu multipliée par un taux de récupération modifiable dans les réglages."
   },
   "status": {
     "new": "Nouveau",
@@ -478,7 +519,8 @@
       "staleWarn": "Leads qui refroidissent : surveiller dès (% des leads ouverts)",
       "staleBad": "Leads qui refroidissent : agir dès (% des leads ouverts)",
       "fixable": "Motifs de perte que nous pouvons corriger (un par ligne)",
-      "reset": "Rétablir les valeurs par défaut"
+      "reset": "Rétablir les valeurs par défaut",
+      "recovery": "Part des roupies en jeu récupérée en agissant, par type d'alerte"
     }
   },
   "leads": {
@@ -586,5 +628,14 @@
       "again": "Rédiger à nouveau",
       "hint": "Une courte lecture des chiffres de cette page, avec l’action à mener cette semaine."
     }
+  },
+  "insightType": {
+    "stale_leads": "Leads qui refroidissent",
+    "overdue_deals": "Affaires en retard",
+    "lagging_branch": "Succursale en retard",
+    "lagging_rep": "Conseiller en retard",
+    "fixable_losses": "Pertes évitables",
+    "delivery_delays": "Retards de livraison",
+    "behind_target": "En retard sur l'objectif"
   }
 }

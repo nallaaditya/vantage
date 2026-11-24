@@ -151,6 +151,41 @@
       "conversion": "Conversión",
       "days": "Días",
       "stale": "Enfriándose"
+    },
+    "cumulative": "Ingresos acumulados frente al objetivo",
+    "cumulativeSub": "Suma acumulada de ingresos entregados frente al punto en que debería estar según el objetivo.",
+    "pace": {
+      "title": "¿Estamos llegando a la cifra?",
+      "day": "Día {{elapsed}} de {{total}}",
+      "should": "Deberías estar en {{expected}} del objetivo",
+      "actual": "estás en {{actual}}",
+      "aria": "{{actual}}% del objetivo alcanzado, {{expected}}% esperado a esta altura",
+      "landing": "A este ritmo el mes cerrará en {{amount}}, el {{pct}} del objetivo.",
+      "landingNoTarget": "A este ritmo el mes cerrará en {{amount}}. No hay objetivo con el que comparar."
+    },
+    "drivers": {
+      "title": "¿Por qué nos desviamos?",
+      "sub": "Cómo cambiaron los ingresos frente al periodo anterior, en rupias.",
+      "volume": "Volumen de leads",
+      "conversion": "Conversión",
+      "dealValue": "Tamaño de venta",
+      "total": "Cambio total",
+      "empty": "El periodo anterior tiene muy pocos datos para comparar."
+    },
+    "leaks": {
+      "title": "¿Por dónde se escapa el dinero?",
+      "sub": "Lo que cada problema pone en juego, en rupias.",
+      "uncontacted": "Leads nunca atendidos",
+      "goingCold": "Leads que se enfrían",
+      "fixableLosses": "Pérdidas que se podían evitar",
+      "conversionGap": "Ventas perdidas por sucursales rezagadas",
+      "total": "Total en juego"
+    },
+    "heat": {
+      "title": "Excepciones por sucursal",
+      "sub": "Solo se colorean los valores atípicos. Haz clic en una sucursal para ver más.",
+      "branch": "Sucursal",
+      "attainment": "Objetivo alcanzado"
     }
   },
   "severity": {
@@ -162,7 +197,10 @@
     "atStake": "en juego",
     "viewBranch": "Abrir sucursal",
     "viewRep": "Abrir vendedor",
-    "nextStep": "Siguiente paso"
+    "nextStep": "Siguiente paso",
+    "owner": "Responsable",
+    "ownerTeam": "Todo el equipo",
+    "recoverable": "Recuperable"
   },
   "insights": {
     "stale_leads": {
@@ -264,7 +302,10 @@
     "subtitle": "Qué necesita atención, ordenado por urgencia y rupias en juego.",
     "empty": "Nada necesita atención en esta vista.",
     "summary_other": "{{count}} acciones, las más urgentes primero",
-    "summary_one": "{{count}} acción"
+    "summary_one": "{{count}} acción",
+    "stake": "Valor en juego",
+    "recoverable": "Recuperable de forma realista",
+    "recoverableHint": "Valor en juego por una tasa de recuperación que puedes cambiar en Ajustes."
   },
   "status": {
     "new": "Nuevo",
@@ -478,7 +519,8 @@
       "staleWarn": "Enfriándose: vigilar desde (% de leads abiertos)",
       "staleBad": "Enfriándose: actuar desde (% de leads abiertos)",
       "fixable": "Motivos de pérdida que podemos corregir (uno por línea)",
-      "reset": "Restablecer valores"
+      "reset": "Restablecer valores",
+      "recovery": "Parte de las rupias en juego que se recupera al actuar, por tipo de alerta"
     }
   },
   "leads": {
@@ -586,5 +628,14 @@
       "again": "Escribir de nuevo",
       "hint": "Una lectura breve de las cifras de esta página, con lo único que hacer esta semana."
     }
+  },
+  "insightType": {
+    "stale_leads": "Leads que se enfrían",
+    "overdue_deals": "Operaciones vencidas",
+    "lagging_branch": "Sucursal rezagada",
+    "lagging_rep": "Asesor rezagado",
+    "fixable_losses": "Pérdidas evitables",
+    "delivery_delays": "Retrasos de entrega",
+    "behind_target": "Por debajo del objetivo"
   }
 }

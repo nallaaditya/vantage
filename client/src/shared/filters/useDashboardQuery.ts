@@ -6,6 +6,7 @@ import {
     ApiParams,
     FILTER_KEYS,
     Filters,
+    RangePreset,
     filtersFromSearch,
     filtersToSearch,
     toApiParams,
@@ -18,27 +19,33 @@ import {
  *
  * A drill-down screen passes its own scope (branch from the path, rep from the path).
  */
-export function useDashboardQuery(scope: { branchId?: string; repId?: string } = {}) {
+export function useDashboardQuery(
+    scope: { branchId?: string; repId?: string; defaultPreset?: RangePreset } = {},
+) {
+    const fallback = scope.defaultPreset;
     const [search, setSearch] = useSearchParams();
     const meta = useMeta();
     const settings = useSettings();
     const { asOf, staleDays } = settings.data ?? { asOf: null, staleDays: DEFAULT_STALE_DAYS };
 
     const filters = useMemo<Filters>(() => {
-        const f = filtersFromSearch(search);
+        const f = filtersFromSearch(search, fallback);
         return scope.branchId ? { ...f, branchId: scope.branchId } : f;
-    }, [search, scope.branchId]);
+    }, [search, scope.branchId, fallback]);
 
     const setFilters = useCallback(
         (patch: Partial<Filters>) => {
-            const next = filtersToSearch({ ...filtersFromSearch(search), ...patch });
+            const next = filtersToSearch(
+                { ...filtersFromSearch(search, fallback), ...patch },
+                fallback,
+            );
             // keep any other parameters in the address; only the filter keys are replaced
             const merged = new URLSearchParams(search);
             for (const k of FILTER_KEYS) merged.delete(k);
             next.forEach((v, k) => merged.set(k, v));
             setSearch(merged, { replace: true });
         },
-        [search, setSearch],
+        [search, setSearch, fallback],
     );
 
     // Settings can move "today" earlier than the latest data, and change what counts as a stale lead

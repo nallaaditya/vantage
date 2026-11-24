@@ -15,9 +15,12 @@ import { formatDate } from '@/shared/format';
 import { filtersToSearch } from '@/shared/filters/filters';
 import { formatParams } from '@/shared/labels';
 import type { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
-import { BranchLeague } from './BranchLeague';
 import { KpiStrip } from './KpiStrip';
-import { trendOption } from './trendOption';
+import { BranchHeatmap } from './BranchHeatmap';
+import { cumulativeOption } from './cumulativeOption';
+import { DriversCard } from './DriversCard';
+import { LeaksCard } from './LeaksCard';
+import { PacingCard } from './PacingCard';
 
 type Query = ReturnType<typeof useDashboardQuery>;
 
@@ -46,7 +49,7 @@ export function OverviewBody({
     const option = useMemo(
         () =>
             data
-                ? trendOption(theme, data.trend, {
+                ? cumulativeOption(theme, data.cumulative, {
                       revenue: t('overview.revenue'),
                       target: t('overview.target'),
                   })
@@ -63,7 +66,7 @@ export function OverviewBody({
             ) : (
                 <>
                     <HeadlineCard data={data} />
-                    <BriefingCard branchId={scope.branchId} repId={scope.repId} />
+                    <PacingCard pacing={data?.pacing ?? null} />
                     <KpiStrip overview={data} />
                     {data && !!data.kpis.leads.previous && (
                         <p className="text-xs text-muted">
@@ -76,10 +79,10 @@ export function OverviewBody({
                     <div className="grid gap-4 xl:grid-cols-3">
                         <div className="xl:col-span-2">
                             <ChartCard
-                                title={t('overview.trend')}
-                                subtitle={t('overview.trendSub')}
+                                title={t('overview.cumulative')}
+                                subtitle={t('overview.cumulativeSub')}
                                 option={option}
-                                ariaLabel={t('overview.trend')}
+                                ariaLabel={t('overview.cumulative')}
                             />
                         </div>
                         <ActionPreview
@@ -88,12 +91,16 @@ export function OverviewBody({
                             search={`?${filtersToSearch(query.filters)}`}
                         />
                     </div>
-                    {showLeague && (
-                        <BranchLeague
-                            branches={data?.branches}
-                            groupConversion={data?.kpis.conversion.value ?? null}
-                        />
-                    )}
+                    <div className="grid gap-4 xl:grid-cols-2">
+                        <DriversCard drivers={data?.drivers ?? null} />
+                        {data ? (
+                            <LeaksCard leaks={data.leaks} />
+                        ) : (
+                            <Skeleton className="h-64 w-full" />
+                        )}
+                    </div>
+                    {showLeague && <BranchHeatmap overview={data} />}
+                    <BriefingCard branchId={scope.branchId} repId={scope.repId} />
                 </>
             )}
         </div>

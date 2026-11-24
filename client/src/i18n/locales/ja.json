@@ -149,6 +149,41 @@
       "conversion": "転換率",
       "days": "日数",
       "stale": "冷え込み中"
+    },
+    "cumulative": "ここまでの売上と目標",
+    "cumulativeSub": "納車済み売上の累計と、目標が示す到達ラインの比較。",
+    "pace": {
+      "title": "目標に届いているか?",
+      "day": "{{total}}日中{{elapsed}}日目",
+      "should": "目標の{{expected}}に達しているはずです",
+      "actual": "現在は{{actual}}",
+      "aria": "目標の{{actual}}%を達成、現時点の想定は{{expected}}%",
+      "landing": "このペースだと月末は{{amount}}、目標の{{pct}}に着地します。",
+      "landingNoTarget": "このペースだと月末は{{amount}}です。比較する目標はありません。"
+    },
+    "drivers": {
+      "title": "なぜ差が出ているか?",
+      "sub": "前の期間と比べた売上の変化を、金額で分解。",
+      "volume": "リード数",
+      "conversion": "成約率",
+      "dealValue": "商談単価",
+      "total": "変化の合計",
+      "empty": "前の期間のデータが少なく比較できません。"
+    },
+    "leaks": {
+      "title": "お金はどこで漏れているか?",
+      "sub": "各問題で危険にさらされている金額。",
+      "uncontacted": "一度も対応していないリード",
+      "goingCold": "冷めつつあるリード",
+      "fixableLosses": "防げた失注",
+      "conversionGap": "遅れた支店が逃した販売",
+      "total": "危険にさらされた合計"
+    },
+    "heat": {
+      "title": "支店別の例外",
+      "sub": "外れ値のみ色が付きます。支店をクリックすると詳細へ。",
+      "branch": "支店",
+      "attainment": "目標達成率"
     }
   },
   "severity": {
@@ -160,7 +195,10 @@
     "atStake": "影響額",
     "viewBranch": "拠点を開く",
     "viewRep": "担当者を開く",
-    "nextStep": "次のステップ"
+    "nextStep": "次のステップ",
+    "owner": "担当",
+    "ownerTeam": "チーム全体",
+    "recoverable": "回収見込み"
   },
   "insights": {
     "stale_leads": {
@@ -257,7 +295,10 @@
     "title": "アクションセンター",
     "subtitle": "注意が必要なことを、緊急度と影響額の順に表示します。",
     "empty": "この表示には注意が必要なことはありません。",
-    "summary_other": "アクション{{count}}件（緊急度の高い順）"
+    "summary_other": "アクション{{count}}件（緊急度の高い順）",
+    "stake": "危険にさらされた金額",
+    "recoverable": "現実的に回収できる額",
+    "recoverableHint": "危険金額に、設定で変更できる回収率を掛けた値。"
   },
   "status": {
     "new": "新規",
@@ -465,7 +506,8 @@
       "staleWarn": "失注リスク: 注意(進行中リード比%)",
       "staleBad": "失注リスク: 要対応(進行中リード比%)",
       "fixable": "対処できる失注理由(1行に1つ)",
-      "reset": "初期値に戻す"
+      "reset": "初期値に戻す",
+      "recovery": "アラート種別ごとの、対応で取り戻せる金額の割合"
     }
   },
   "leads": {
@@ -569,5 +611,14 @@
       "again": "もう一度作成",
       "hint": "このページの数値の短い要約と、今週やるべきこと1つ。"
     }
+  },
+  "insightType": {
+    "stale_leads": "冷めつつあるリード",
+    "overdue_deals": "期限超過の商談",
+    "lagging_branch": "遅れている支店",
+    "lagging_rep": "遅れている担当者",
+    "fixable_losses": "防げた失注",
+    "delivery_delays": "納車遅延",
+    "behind_target": "目標未達"
   }
 }

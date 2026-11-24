@@ -42,6 +42,31 @@ export const overview: Overview = {
     trend: [
         { month: '2025-12-01', leads: 75, units: 52, revenue: 122_250_000, targetRevenue: null },
     ],
+    pacing: {
+        elapsedDays: 31,
+        totalDays: 31,
+        expectedShare: 1,
+        actualShare: 0.25,
+        targetRevenue: 481_375_905,
+        projectedRevenue: 122_250_000,
+        projectedAttainment: 0.25,
+    },
+    cumulative: [
+        { day: '2025-12-30', revenue: 100_000_000, target: 470_000_000 },
+        { day: '2025-12-31', revenue: 122_250_000, target: 481_375_905 },
+    ],
+    drivers: {
+        volume: -17_911_250,
+        conversion: 69_086_250,
+        dealValue: -10_805_000,
+        total: 40_370_000,
+    },
+    leaks: [
+        { key: 'uncontacted', count: 5, value: 13_300_000 },
+        { key: 'goingCold', count: 39, value: 91_610_000 },
+        { key: 'fixableLosses', count: 4, value: 8_390_000 },
+        { key: 'conversionGap', count: 0, value: 0 },
+    ],
     branches: [
         {
             id: 'B3',
@@ -76,6 +101,11 @@ export const overview: Overview = {
 export const insights: Insights = {
     asOf: '2025-12-31',
     range: overview.range,
+    summary: {
+        valueAtStake: 100_000_000,
+        recoverable: 25_000_000,
+        bySeverity: { high: 1, medium: 0, low: 0 },
+    },
     items: [
         {
             id: 'lagging_branch:B3',
@@ -85,6 +115,8 @@ export const insights: Insights = {
             valueAtStake: 46_170_000,
             branchId: 'B3',
             repId: null,
+            recoverable: 11_542_500,
+            owner: { kind: 'branch', name: 'Lakeside Toyota' },
             leadIds: [],
             params: {
                 branch: 'Lakeside Toyota',

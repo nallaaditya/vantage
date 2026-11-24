@@ -59,6 +59,11 @@ export function RulesSection({ settings }: { settings: Settings }) {
         staleBad: toPct(r.staleShare.bad),
         reasons: r.fixableLossReasons.join('\n'),
     });
+    const [rec, setRec] = useState(
+        Object.fromEntries(
+            Object.entries(r.recoveryRates).map(([k, v]) => [k, toPct(v)]),
+        ) as Record<keyof Settings['rules']['recoveryRates'], string>,
+    );
     const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
 
     const next: Settings['rules'] = {
@@ -70,6 +75,9 @@ export function RulesSection({ settings }: { settings: Settings }) {
         severity: { high: Number(f.high), medium: Number(f.medium) },
         highDelayShare: fromPct(f.delay),
         staleShare: { warn: fromPct(f.staleWarn), bad: fromPct(f.staleBad) },
+        recoveryRates: Object.fromEntries(
+            Object.entries(rec).map(([k, v]) => [k, fromPct(v)]),
+        ) as Settings['rules']['recoveryRates'],
         fixableLossReasons: f.reasons
             .split('\n')
             .map((x) => x.trim())
@@ -91,7 +99,8 @@ export function RulesSection({ settings }: { settings: Settings }) {
         next.highDelayShare <= 1 &&
         next.staleShare.warn >= 0.01 &&
         next.staleShare.warn <= next.staleShare.bad &&
-        next.staleShare.bad <= 1;
+        next.staleShare.bad <= 1 &&
+        Object.values(next.recoveryRates).every((v) => v >= 0 && v <= 1);
     const dirty = JSON.stringify(next) !== JSON.stringify(r);
 
     return (
@@ -164,6 +173,18 @@ export function RulesSection({ settings }: { settings: Settings }) {
                     onChange={set('staleBad')}
                     suffix="%"
                 />
+            </div>
+            <p className="text-xs font-medium text-muted">{t('settings.rules.recovery')}</p>
+            <div className="flex flex-wrap gap-4">
+                {(Object.keys(rec) as Array<keyof typeof rec>).map((k) => (
+                    <Field
+                        key={k}
+                        label={t(`insightType.${k}`)}
+                        value={rec[k]}
+                        onChange={(v) => setRec({ ...rec, [k]: v })}
+                        suffix="%"
+                    />
+                ))}
             </div>
             <label className="flex flex-col gap-1 text-xs font-medium text-muted">
                 {t('settings.rules.fixable')}

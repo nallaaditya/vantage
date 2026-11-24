@@ -858,6 +858,15 @@ export interface components {
                     warn: number;
                     bad: number;
                 };
+                recoveryRates: {
+                    stale_leads: number;
+                    overdue_deals: number;
+                    lagging_branch: number;
+                    lagging_rep: number;
+                    fixable_losses: number;
+                    delivery_delays: number;
+                    behind_target: number;
+                };
                 fixableLossReasons: string[];
             };
             appearance: {
@@ -898,6 +907,15 @@ export interface components {
                 staleShare: {
                     warn: number;
                     bad: number;
+                };
+                recoveryRates: {
+                    stale_leads: number;
+                    overdue_deals: number;
+                    lagging_branch: number;
+                    lagging_rep: number;
+                    fixable_losses: number;
+                    delivery_delays: number;
+                    behind_target: number;
                 };
                 fixableLossReasons: string[];
             };
@@ -1127,6 +1145,38 @@ export interface components {
                 revenue: number;
                 targetRevenue: number | null;
             }[];
+            /** @description Month-to-date against the whole month; null when the range spans months */
+            pacing: {
+                elapsedDays: number;
+                totalDays: number;
+                expectedShare: number;
+                actualShare: number | null;
+                targetRevenue: number | null;
+                projectedRevenue: number;
+                projectedAttainment: number | null;
+            } | null;
+            /** @description Running revenue against running target, day by day */
+            cumulative: {
+                day: string;
+                /** @description Cumulative revenue, null after the as-of day */
+                revenue: number | null;
+                /** @description Cumulative target, spread evenly over the range */
+                target: number | null;
+            }[];
+            /** @description Why revenue moved versus the previous period, in rupees */
+            drivers: {
+                volume: number;
+                conversion: number;
+                dealValue: number;
+                total: number;
+            } | null;
+            /** @description Where money is leaking, in rupees */
+            leaks: {
+                /** @enum {string} */
+                key: 'uncontacted' | 'goingCold' | 'fixableLosses' | 'conversionGap';
+                count: number;
+                value: number;
+            }[];
             branches: {
                 id: string;
                 name: string;
@@ -1218,6 +1268,15 @@ export interface components {
                 from: string;
                 to: string;
             };
+            summary: {
+                valueAtStake: number;
+                recoverable: number;
+                bySeverity: {
+                    high: number;
+                    medium: number;
+                    low: number;
+                };
+            };
             items: {
                 id: string;
                 /** @enum {string} */
@@ -1237,6 +1296,14 @@ export interface components {
                 valueAtStake: number;
                 branchId: string | null;
                 repId: string | null;
+                /** @description Rupees realistically won back by acting: valueAtStake x recovery rate */
+                recoverable: number;
+                /** @description Who should act: the rep, the branch manager, or the whole team */
+                owner: {
+                    /** @enum {string} */
+                    kind: 'rep' | 'branch' | 'team';
+                    name: string | null;
+                };
                 /** @description Up to five example leads, largest first */
                 leadIds: string[];
                 /** @description Values for the translated sentence insights.<type>.title/summary/action */
