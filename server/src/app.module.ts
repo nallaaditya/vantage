@@ -11,6 +11,7 @@ import { FilesModule } from './modules/files/files.module';
 import { HealthModule } from './modules/health/health.module';
 import { IngestModule } from './modules/ingest/ingest.module';
 import { InsightsModule } from './modules/insights/insights.module';
+import { JobsModule } from './modules/jobs/jobs.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
 
 @Module({
@@ -33,6 +34,7 @@ import { MetricsModule } from './modules/metrics/metrics.module';
         }),
         HealthModule,
         FilesModule,
+        JobsModule,
         IngestModule,
         MetricsModule,
         InsightsModule,
