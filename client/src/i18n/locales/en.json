@@ -456,5 +456,37 @@
       "yes": "Yes, delete everything",
       "cancel": "Cancel"
     }
+  },
+  "leads": {
+    "title": "Leads",
+    "subtitle": "Every enquiry, searchable. Pick rows or everything that matches and export them.",
+    "search": "Search",
+    "searchHint": "Name, phone, lead id or model",
+    "allStatuses": "All statuses",
+    "col": {
+      "customer": "Customer",
+      "branch": "Branch / rep",
+      "model": "Model",
+      "status": "Status",
+      "created": "Created",
+      "lastActivity": "Last activity",
+      "value": "Value"
+    },
+    "empty": "No leads match",
+    "emptyHint": "Try removing a filter or searching for something else.",
+    "showing": "Showing {{shown}} of {{total}} leads",
+    "selected_one": "{{formatted}} lead selected",
+    "selected_other": "{{formatted}} leads selected",
+    "exportSelected": "Export selected",
+    "exportAll": "Export all matching",
+    "selectAllLoaded": "Select all loaded leads",
+    "selectRow": "Select {{name}}",
+    "loadedSelected_one": "{{count}} lead on this page is selected.",
+    "loadedSelected_other": "All {{count}} loaded leads are selected.",
+    "selectAllMatching": "Select all {{total}} matching leads",
+    "allMatchingSelected": "All {{total}} matching leads are selected.",
+    "clear": "Clear selection",
+    "loadMore": "Load more",
+    "end": "That is every lead for these filters."
   }
 }

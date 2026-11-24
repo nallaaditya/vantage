@@ -8,6 +8,7 @@ import { FunnelPage } from '@/features/funnel/FunnelPage';
 import { ActionsPage } from '@/features/insights/ActionsPage';
 import { OverviewPage } from '@/features/overview/OverviewPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
+import { LeadsPage } from '@/features/leads/LeadsPage';
 import { RepPage } from '@/features/reps/RepPage';
 import { RepsPage } from '@/features/reps/RepsPage';
 import { DataGate } from './DataGate';
@@ -41,6 +42,7 @@ export function App() {
                     <Route path="/import" element={<ImportPage />} />
                     <Route path="/downloads" element={<DownloadsPage />} />
                     <Route path="/settings" element={<SettingsPage />} />
+                    <Route path="/leads" element={<LeadsPage />} />
                     {NAV_ITEMS.filter((i) => !BUILT.has(i.path)).map((item) => (
                         <Route key={item.path} path={item.path} element={<PlaceholderPage />} />
                     ))}

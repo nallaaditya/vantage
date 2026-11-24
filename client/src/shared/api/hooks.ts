@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ApiParams } from '../filters/filters';
 import { api } from './client';
 import type {
@@ -8,6 +8,7 @@ import type {
     Funnel,
     Inspect,
     Job,
+    LeadList,
     Mapping,
     Preview,
     Rates,
@@ -205,4 +206,18 @@ export const useRates = () =>
         queryKey: ['rates'],
         queryFn: () => api.get<Rates>('/currency/rates'),
         staleTime: 60 * 60 * 1000,
+    });
+
+export const LEADS_PAGE_SIZE = 50;
+
+/** Leads a page at a time; `fetchNextPage` loads the next 50 as the user scrolls. */
+export const useLeads = (p: Record<string, string | undefined>, enabled = true) =>
+    useInfiniteQuery({
+        queryKey: ['leads', p],
+        enabled,
+        initialPageParam: 0,
+        queryFn: ({ pageParam }) =>
+            api.get<LeadList>('/leads', { ...p, offset: pageParam, limit: LEADS_PAGE_SIZE }),
+        getNextPageParam: (last) =>
+            last.offset + last.limit < last.total ? last.offset + last.limit : undefined,
     });
