@@ -524,6 +524,17 @@
       "recovery": "Part des roupies en jeu récupérée en agissant, par type d'alerte",
       "topN": "Nombre de meilleurs à afficher",
       "bottomN": "Nombre de plus faibles à afficher"
+    },
+    "dashboard": {
+      "title": "Disposition de l'aperçu",
+      "hint": "Choisissez les cartes et les chiffres clés affichés dans l'aperçu, et leur ordre.",
+      "cards": "Cartes",
+      "numbers": "Chiffres clés",
+      "up": "Monter",
+      "down": "Descendre",
+      "width": "Largeur",
+      "half": "Demi-largeur",
+      "full": "Pleine largeur"
     }
   },
   "leads": {
@@ -688,5 +699,18 @@
     "weakest": "{{count}} derniers",
     "empty": "Personne n'a assez d'activité sur cette période pour être classé.",
     "minLeads": "Les personnes avec moins de {{count}} leads sont exclues du classement par conversion."
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "Titre",
+      "pace": "Rythme du mois",
+      "kpis": "Chiffres clés",
+      "chart": "Chiffre d'affaires et objectif",
+      "actions": "Ce qui demande de l'attention",
+      "drivers": "Pourquoi le chiffre a bougé",
+      "leaks": "Où l'argent s'échappe",
+      "heatmap": "Exceptions par succursale",
+      "briefing": "Résumé IA"
+    }
   }
 }

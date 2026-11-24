@@ -924,6 +924,19 @@ export interface components {
                     bad: string | null;
                 };
             };
+            dashboard: {
+                widgets: {
+                    id: string;
+                    visible: boolean;
+                    /** @enum {string} */
+                    width: 'half' | 'full';
+                }[];
+                kpis: {
+                    /** @enum {string} */
+                    id: 'revenue' | 'units' | 'leads' | 'conversion' | 'avgDays' | 'atRisk';
+                    visible: boolean;
+                }[];
+            };
         };
         SettingsPatchDto: {
             staleDays?: number;
@@ -975,6 +988,19 @@ export interface components {
                     warn: string | null;
                     bad: string | null;
                 };
+            };
+            dashboard?: {
+                widgets: {
+                    id: string;
+                    visible: boolean;
+                    /** @enum {string} */
+                    width: 'half' | 'full';
+                }[];
+                kpis: {
+                    /** @enum {string} */
+                    id: 'revenue' | 'units' | 'leads' | 'conversion' | 'avgDays' | 'atRisk';
+                    visible: boolean;
+                }[];
             };
         };
         RatesDto_Output: {
@@ -1890,7 +1916,13 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                key: 'staleDays' | 'asOf' | 'currencyOverrides' | 'rules' | 'appearance';
+                key:
+                    | 'staleDays'
+                    | 'asOf'
+                    | 'currencyOverrides'
+                    | 'rules'
+                    | 'appearance'
+                    | 'dashboard';
             };
             cookie?: never;
         };

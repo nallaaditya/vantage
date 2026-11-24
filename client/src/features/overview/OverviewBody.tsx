@@ -1,5 +1,5 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useChartTheme } from '@/design-system/charts/chartTheme';
@@ -13,6 +13,7 @@ import { InsightCard } from '@/features/insights/InsightCard';
 import { useInsights, useOverview } from '@/shared/api/hooks';
 import { formatDate } from '@/shared/format';
 import { filtersToSearch } from '@/shared/filters/filters';
+import { useDashboardLayout } from '@/shared/settings/layout';
 import { formatParams } from '@/shared/labels';
 import type { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
 import { KpiStrip } from './KpiStrip';
@@ -57,6 +58,44 @@ export function OverviewBody({
         [theme, data, t],
     );
 
+    const layout = useDashboardLayout().widgets;
+    const parts: Record<string, ReactNode> = {
+        headline: <HeadlineCard data={data} />,
+        pace: data?.pacing ? <PacingCard pacing={data.pacing} /> : null,
+        kpis: (
+            <div className="flex flex-col gap-2">
+                <KpiStrip overview={data} />
+                {data && !!data.kpis.leads.previous && (
+                    <p className="text-xs text-muted">
+                        {t('overview.comparing', {
+                            from: formatDate(data.previousRange.from),
+                            to: formatDate(data.previousRange.to),
+                        })}
+                    </p>
+                )}
+            </div>
+        ),
+        chart: (
+            <ChartCard
+                title={t('overview.cumulative')}
+                subtitle={t('overview.cumulativeSub')}
+                option={option}
+                ariaLabel={t('overview.cumulative')}
+            />
+        ),
+        actions: (
+            <ActionPreview
+                insights={insights.data?.items}
+                loading={insights.isPending}
+                search={`?${filtersToSearch(query.filters)}`}
+            />
+        ),
+        drivers: <DriversCard drivers={data?.drivers ?? null} />,
+        leaks: data ? <LeaksCard leaks={data.leaks} /> : <Skeleton className="h-64 w-full" />,
+        heatmap: showLeague ? <BranchHeatmap overview={data} /> : null,
+        briefing: <BriefingCard branchId={scope.branchId} repId={scope.repId} />,
+    };
+
     return (
         <div className="flex flex-col gap-4">
             <FilterBar query={query} hideBranch={hideBranchFilter} />
@@ -64,44 +103,18 @@ export function OverviewBody({
             {overview.isError ? (
                 <ErrorState error={overview.error} onRetry={() => overview.refetch()} />
             ) : (
-                <>
-                    <HeadlineCard data={data} />
-                    <PacingCard pacing={data?.pacing ?? null} />
-                    <KpiStrip overview={data} />
-                    {data && !!data.kpis.leads.previous && (
-                        <p className="text-xs text-muted">
-                            {t('overview.comparing', {
-                                from: formatDate(data.previousRange.from),
-                                to: formatDate(data.previousRange.to),
-                            })}
-                        </p>
-                    )}
-                    <div className="grid gap-4 xl:grid-cols-3">
-                        <div className="xl:col-span-2">
-                            <ChartCard
-                                title={t('overview.cumulative')}
-                                subtitle={t('overview.cumulativeSub')}
-                                option={option}
-                                ariaLabel={t('overview.cumulative')}
-                            />
-                        </div>
-                        <ActionPreview
-                            insights={insights.data?.items}
-                            loading={insights.isPending}
-                            search={`?${filtersToSearch(query.filters)}`}
-                        />
-                    </div>
-                    <div className="grid gap-4 xl:grid-cols-2">
-                        <DriversCard drivers={data?.drivers ?? null} />
-                        {data ? (
-                            <LeaksCard leaks={data.leaks} />
-                        ) : (
-                            <Skeleton className="h-64 w-full" />
-                        )}
-                    </div>
-                    {showLeague && <BranchHeatmap overview={data} />}
-                    <BriefingCard branchId={scope.branchId} repId={scope.repId} />
-                </>
+                <div className="grid gap-4 xl:grid-cols-2">
+                    {layout
+                        .filter((w) => w.visible && parts[w.id])
+                        .map((w) => (
+                            <div
+                                key={w.id}
+                                className={`min-w-0 ${w.width === 'full' ? 'xl:col-span-2' : ''}`}
+                            >
+                                {parts[w.id]}
+                            </div>
+                        ))}
+                </div>
             )}
         </div>
     );

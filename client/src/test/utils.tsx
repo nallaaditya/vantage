@@ -32,6 +32,23 @@ const BASE_ROUTES: Record<string, unknown> = {
             },
             fixableLossReasons: ['Financing not approved'],
         },
+        dashboard: {
+            widgets: [
+                { id: 'headline', visible: true, width: 'full' },
+                { id: 'pace', visible: true, width: 'full' },
+                { id: 'kpis', visible: true, width: 'full' },
+                { id: 'chart', visible: true, width: 'half' },
+                { id: 'actions', visible: true, width: 'half' },
+                { id: 'drivers', visible: true, width: 'half' },
+                { id: 'leaks', visible: true, width: 'half' },
+                { id: 'heatmap', visible: true, width: 'full' },
+                { id: 'briefing', visible: true, width: 'full' },
+            ],
+            kpis: ['revenue', 'units', 'leads', 'conversion', 'avgDays', 'atRisk'].map((id) => ({
+                id,
+                visible: true,
+            })),
+        },
         appearance: {
             labels: { good: null, warn: null, bad: null, neutral: null },
             colors: { good: null, warn: null, bad: null },

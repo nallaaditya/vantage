@@ -10,6 +10,7 @@ import { CURRENCY_CODES, LANGUAGES, isLanguage, type CurrencyCode } from '@/conf
 import { useRates, useResetData, useSettings, useUpdateSettings } from '@/shared/api/hooks';
 import type { Settings } from '@/shared/api/types';
 import { formatDate, formatNumber } from '@/shared/format';
+import { DashboardSection } from './DashboardSection';
 import { AppearanceSection, RulesSection } from './RulesSections';
 import { Section, inputClass } from './SettingsSection';
 import { useDeviceSettings } from '@/shared/settings/device-settings';
@@ -222,6 +223,10 @@ export function SettingsPage() {
                     />
                     <AppearanceSection
                         key={JSON.stringify(settings.data.appearance)}
+                        settings={settings.data}
+                    />
+                    <DashboardSection
+                        key={JSON.stringify(settings.data.dashboard)}
                         settings={settings.data}
                     />
                     <DataSection />

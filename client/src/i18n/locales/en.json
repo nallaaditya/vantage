@@ -524,6 +524,17 @@
       "recovery": "Share of the rupees at stake that acting wins back, by alert type",
       "topN": "How many best performers to show",
       "bottomN": "How many weakest to show"
+    },
+    "dashboard": {
+      "title": "Overview layout",
+      "hint": "Choose which cards and headline numbers the Overview shows, and in what order.",
+      "cards": "Cards",
+      "numbers": "Headline numbers",
+      "up": "Move up",
+      "down": "Move down",
+      "width": "Width",
+      "half": "Half width",
+      "full": "Full width"
     }
   },
   "leads": {
@@ -688,5 +699,18 @@
     "weakest": "Bottom {{count}}",
     "empty": "Nobody has enough activity in this period to be ranked.",
     "minLeads": "People with fewer than {{count}} leads are left out of the conversion ranking."
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "Headline",
+      "pace": "Month pacing",
+      "kpis": "Headline numbers",
+      "chart": "Revenue against target",
+      "actions": "What needs attention",
+      "drivers": "Why revenue moved",
+      "leaks": "Where money is leaking",
+      "heatmap": "Exceptions by branch",
+      "briefing": "AI summary"
+    }
   }
 }

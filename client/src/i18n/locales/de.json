@@ -524,6 +524,17 @@
       "recovery": "Anteil des Betrags, den Handeln zurückholt, je Alarmtyp",
       "topN": "Wie viele Beste angezeigt werden",
       "bottomN": "Wie viele Schwächste angezeigt werden"
+    },
+    "dashboard": {
+      "title": "Layout der Übersicht",
+      "hint": "Wählen Sie, welche Karten und Kennzahlen die Übersicht zeigt und in welcher Reihenfolge.",
+      "cards": "Karten",
+      "numbers": "Kennzahlen",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "width": "Breite",
+      "half": "Halbe Breite",
+      "full": "Volle Breite"
     }
   },
   "leads": {
@@ -688,5 +699,18 @@
     "weakest": "Letzte {{count}}",
     "empty": "In diesem Zeitraum hat niemand genug Aktivität für eine Rangfolge.",
     "minLeads": "Personen mit weniger als {{count}} Leads fehlen in der Conversion-Rangliste."
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "Schlagzeile",
+      "pace": "Monatstempo",
+      "kpis": "Kennzahlen",
+      "chart": "Umsatz gegen Ziel",
+      "actions": "Was Aufmerksamkeit braucht",
+      "drivers": "Warum sich der Umsatz bewegt hat",
+      "leaks": "Wo Geld abfließt",
+      "heatmap": "Ausreißer nach Filiale",
+      "briefing": "KI-Zusammenfassung"
+    }
   }
 }

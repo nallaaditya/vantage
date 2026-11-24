@@ -511,6 +511,17 @@
       "recovery": "各类预警采取行动后可挽回的金额比例",
       "topN": "显示前几名",
       "bottomN": "显示后几名"
+    },
+    "dashboard": {
+      "title": "概览布局",
+      "hint": "选择概览页显示哪些卡片和核心数字,以及显示顺序。",
+      "cards": "卡片",
+      "numbers": "核心数字",
+      "up": "上移",
+      "down": "下移",
+      "width": "宽度",
+      "half": "半宽",
+      "full": "全宽"
     }
   },
   "leads": {
@@ -671,5 +682,18 @@
     "weakest": "后 {{count}} 名",
     "empty": "本期内没有足够的数据来排名。",
     "minLeads": "线索少于 {{count}} 条的人员不计入转化率排名。"
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "要点",
+      "pace": "月度进度",
+      "kpis": "核心数字",
+      "chart": "收入与目标",
+      "actions": "需要关注的事项",
+      "drivers": "收入变化的原因",
+      "leaks": "资金流失之处",
+      "heatmap": "各分店异常情况",
+      "briefing": "AI 摘要"
+    }
   }
 }

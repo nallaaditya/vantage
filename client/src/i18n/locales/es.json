@@ -524,6 +524,17 @@
       "recovery": "Parte de las rupias en juego que se recupera al actuar, por tipo de alerta",
       "topN": "Cuántos mejores mostrar",
       "bottomN": "Cuántos más débiles mostrar"
+    },
+    "dashboard": {
+      "title": "Diseño del resumen",
+      "hint": "Elige qué tarjetas y cifras muestra el resumen y en qué orden.",
+      "cards": "Tarjetas",
+      "numbers": "Cifras principales",
+      "up": "Subir",
+      "down": "Bajar",
+      "width": "Ancho",
+      "half": "Medio ancho",
+      "full": "Ancho completo"
     }
   },
   "leads": {
@@ -688,5 +699,18 @@
     "weakest": "Últimos {{count}}",
     "empty": "Nadie tiene actividad suficiente en este periodo para clasificarse.",
     "minLeads": "Quienes tienen menos de {{count}} leads quedan fuera del ranking de conversión."
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "Titular",
+      "pace": "Ritmo del mes",
+      "kpis": "Cifras principales",
+      "chart": "Ingresos frente al objetivo",
+      "actions": "Lo que requiere atención",
+      "drivers": "Por qué se movieron los ingresos",
+      "leaks": "Por dónde se escapa el dinero",
+      "heatmap": "Excepciones por sucursal",
+      "briefing": "Resumen de IA"
+    }
   }
 }
