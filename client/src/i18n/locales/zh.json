@@ -308,7 +308,14 @@
       "urgency": "紧急程度",
       "recoverable": "可挽回金额"
     },
-    "recoverableHint": "涉及金额乘以可在设置中修改的挽回率。"
+    "recoverableHint": "涉及金额乘以可在设置中修改的挽回率。",
+    "filterBySeverity": "按严重程度筛选",
+    "all": "全部",
+    "rankNote": {
+      "urgency": "先按紧急程度,再按涉及金额排序。",
+      "recoverable": "按现实可挽回的金额从高到低排序。"
+    },
+    "showMore": "再显示 {{count}} 条(剩余 {{left}} 条)"
   },
   "status": {
     "new": "新建",
@@ -845,6 +852,7 @@
       "routeToBest": "把这类线索分给转化最好的顾问",
       "checkStock": "检查该车型的库存与配额",
       "checkFinance": "检查该车型的融资和手续延误"
-    }
+    },
+    "showMore": "显示更多(剩余 {{left}} 条)"
   }
 }

@@ -315,7 +315,14 @@
       "urgency": "Urgence",
       "recoverable": "₹ récupérable"
     },
-    "recoverableHint": "Valeur en jeu multipliée par un taux de récupération modifiable dans les réglages."
+    "recoverableHint": "Valeur en jeu multipliée par un taux de récupération modifiable dans les réglages.",
+    "filterBySeverity": "Filtrer par gravité",
+    "all": "Toutes",
+    "rankNote": {
+      "urgency": "Classées par urgence, puis par valeur en jeu.",
+      "recoverable": "Classées par roupies récupérables de façon réaliste, les plus élevées d'abord."
+    },
+    "showMore": "Afficher {{count}} de plus ({{left}} restantes)"
   },
   "status": {
     "new": "Nouveau",
@@ -862,6 +869,7 @@
       "routeToBest": "Orienter ces leads vers les conseillers qui les convertissent le mieux",
       "checkStock": "Vérifier le stock et l'allocation de ce modèle",
       "checkFinance": "Vérifier les retards de financement et de papiers pour ce modèle"
-    }
+    },
+    "showMore": "Afficher plus ({{left}} restants)"
   }
 }

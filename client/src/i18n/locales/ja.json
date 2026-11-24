@@ -308,7 +308,14 @@
       "urgency": "緊急度",
       "recoverable": "回収見込み額"
     },
-    "recoverableHint": "危険金額に、設定で変更可能な回収率を掛けた値。"
+    "recoverableHint": "危険金額に、設定で変更可能な回収率を掛けた値。",
+    "filterBySeverity": "重要度で絞り込み",
+    "all": "すべて",
+    "rankNote": {
+      "urgency": "対応の緊急度の順、次に危険金額の順で並べています。",
+      "recoverable": "現実的に回収できる金額の大きい順に並べています。"
+    },
+    "showMore": "さらに{{count}}件を表示(残り{{left}}件)"
   },
   "status": {
     "new": "新規",
@@ -845,6 +852,7 @@
       "routeToBest": "このリードは成約率の高い担当者に回す",
       "checkStock": "このモデルの在庫と割当を確認する",
       "checkFinance": "このモデルの融資・書類の遅れを確認する"
-    }
+    },
+    "showMore": "さらに表示(残り{{left}}件)"
   }
 }

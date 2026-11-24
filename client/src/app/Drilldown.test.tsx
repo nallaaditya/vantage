@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { funnel, insights, meta, overview, patterns, reps, status } from '@/test/fixtures';
 import { mockApi, renderApp } from '@/test/utils';
 import { App } from './App';
@@ -66,7 +66,12 @@ describe('drill-down', () => {
         expect(
             await screen.findByText('Lakeside Toyota converts 7.6% against 31.4%'),
         ).toBeInTheDocument();
-        expect(screen.getByText('1 action')).toBeInTheDocument();
+        expect(screen.getByText(/^1 action/)).toBeInTheDocument();
+        // each action is one line until it is opened
+        expect(
+            screen.queryByText(/Review lead follow-up and finance approvals/),
+        ).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: /Lakeside Toyota converts 7.6%/ }));
         expect(screen.getByText(/Review lead follow-up and finance approvals/)).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Open branch/ })).toHaveAttribute(
             'href',

@@ -315,7 +315,14 @@
       "urgency": "Urgencia",
       "recoverable": "₹ recuperable"
     },
-    "recoverableHint": "Valor en juego multiplicado por una tasa de recuperación que puede modificarse en Ajustes."
+    "recoverableHint": "Valor en juego multiplicado por una tasa de recuperación que puede modificarse en Ajustes.",
+    "filterBySeverity": "Filtrar por gravedad",
+    "all": "Todas",
+    "rankNote": {
+      "urgency": "Ordenadas por urgencia y después por valor en juego.",
+      "recoverable": "Ordenadas por rupias recuperables de forma realista, de mayor a menor."
+    },
+    "showMore": "Mostrar {{count}} más (quedan {{left}})"
   },
   "status": {
     "new": "Nuevo",
@@ -862,6 +869,7 @@
       "routeToBest": "Dirigir estos leads a los asesores que mejor los convierten",
       "checkStock": "Revisar el stock y la asignación de este modelo",
       "checkFinance": "Revisar los retrasos de financiación y papeleo de este modelo"
-    }
+    },
+    "showMore": "Mostrar más (quedan {{left}})"
   }
 }

@@ -315,7 +315,14 @@
       "urgency": "Dringlichkeit",
       "recoverable": "Zurückholbar ₹"
     },
-    "recoverableHint": "Wert auf dem Spiel mal einer Rückholquote, die in den Einstellungen geändert werden kann."
+    "recoverableHint": "Wert auf dem Spiel mal einer Rückholquote, die in den Einstellungen geändert werden kann.",
+    "filterBySeverity": "Nach Schweregrad filtern",
+    "all": "Alle",
+    "rankNote": {
+      "urgency": "Sortiert nach Dringlichkeit, danach nach Wert auf dem Spiel.",
+      "recoverable": "Sortiert nach realistisch zurückholbaren Rupien, höchste zuerst."
+    },
+    "showMore": "{{count}} weitere anzeigen ({{left}} übrig)"
   },
   "status": {
     "new": "Neu",
@@ -862,6 +869,7 @@
       "routeToBest": "Diese Leads an die Berater mit der besten Quote geben",
       "checkStock": "Bestand und Zuteilung dieses Modells prüfen",
       "checkFinance": "Verzögerungen bei Finanzierung und Papieren prüfen"
-    }
+    },
+    "showMore": "Mehr anzeigen ({{left}} übrig)"
   }
 }

@@ -308,7 +308,14 @@
       "urgency": "긴급도",
       "recoverable": "회수 가능 금액"
     },
-    "recoverableHint": "위험 금액에 설정에서 변경할 수 있는 회수율을 곱한 값입니다."
+    "recoverableHint": "위험 금액에 설정에서 변경할 수 있는 회수율을 곱한 값입니다.",
+    "filterBySeverity": "심각도별 필터",
+    "all": "전체",
+    "rankNote": {
+      "urgency": "조치가 시급한 순서, 그다음 위험 금액 순으로 정렬됩니다.",
+      "recoverable": "현실적으로 회수 가능한 금액이 큰 순서로 정렬됩니다."
+    },
+    "showMore": "{{count}}건 더 보기(남은 {{left}}건)"
   },
   "status": {
     "new": "신규",
@@ -845,6 +852,7 @@
       "routeToBest": "이런 리드는 가장 잘 전환하는 담당자에게 배정",
       "checkStock": "이 모델의 재고와 배정 확인",
       "checkFinance": "이 모델의 금융·서류 지연 확인"
-    }
+    },
+    "showMore": "더 보기(남은 {{left}}건)"
   }
 }

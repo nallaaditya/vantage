@@ -315,7 +315,14 @@
     "rank": {
       "urgency": "Urgency",
       "recoverable": "Recoverable ₹"
-    }
+    },
+    "filterBySeverity": "Filter by severity",
+    "all": "All",
+    "rankNote": {
+      "urgency": "Ordered by how soon action is needed, then by value at stake.",
+      "recoverable": "Ordered by the rupees realistically recoverable, highest first."
+    },
+    "showMore": "Show {{count}} more ({{left}} remaining)"
   },
   "status": {
     "new": "New",
@@ -862,6 +869,7 @@
       "routeToBest": "Route these leads to the reps who convert them best",
       "checkStock": "Check stock and allotment for this model",
       "checkFinance": "Check finance and paperwork delays for this model"
-    }
+    },
+    "showMore": "Show more ({{left}} remaining)"
   }
 }
