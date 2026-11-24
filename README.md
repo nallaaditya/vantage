@@ -2,7 +2,7 @@
 
 Dealership performance dashboard: what is healthy, what is not, and what to do next. Built for the Industrial IQ take-home.
 
-> Status: **Phase 0** (scaffold). Screens are placeholders; the app shell, design system, theme, API skeleton, Swagger and tests are in place.
+> Status: **Phase 1** (backend core). The API loads the dealership data and serves metrics and insights; screens are still placeholders.
 
 ## Layout
 
@@ -14,7 +14,7 @@ docs/     prerequisites, architecture notes
 
 ## Requirements
 
-Node 22, pnpm 10, Docker (for local Postgres).
+Node 22, pnpm 10, Docker (for local Postgres and the tests, which use a throwaway `vantage_test` database).
 
 ## Run locally
 
@@ -24,8 +24,26 @@ cp server/.env.example server/.env      # then fill in values
 cp client/.env.example client/.env.local
 pnpm db:up                              # Postgres (pgvector) on :5432
 pnpm dev:server                         # http://localhost:3000/api/v1/health , docs at /docs
+curl -X POST localhost:3000/api/v1/ingest/sample   # load the dataset
 pnpm dev:client                         # http://localhost:5173
 ```
+
+## API (Swagger at `/docs`)
+
+| Endpoint                                    | Purpose                                                                       |
+| ------------------------------------------- | ----------------------------------------------------------------------------- |
+| `GET /api/v1/health`                        | App and database status                                                       |
+| `GET /api/v1/ingest/status`                 | Is there data, and when was it last imported                                  |
+| `POST /api/v1/ingest/sample`                | Load the assignment dataset (safe to repeat)                                  |
+| `GET /api/v1/ingest/connectors`, `/batches` | Data sources and import history                                               |
+| `DELETE /api/v1/ingest/data`                | Demo reset (blocked when `ALLOW_DATA_RESET=false`)                            |
+| `GET /api/v1/metrics/meta`                  | Filter options and date bounds                                                |
+| `GET /api/v1/metrics/overview`              | KPIs, trend, branch league, headline. Add `branchId` or `repId` to drill down |
+| `GET /api/v1/metrics/reps`, `/funnel`       | Rep ranking; funnel and loss reasons                                          |
+| `GET /api/v1/insights`                      | Ranked actions with rupees at stake                                           |
+
+Filters on the metrics endpoints: `from`, `to`, `asOf`, `branchId`, `repId`, `source`, `model`, `staleDays`.
+See `docs/data-notes.md` for how each number is defined.
 
 ## Checks
 
@@ -39,6 +57,16 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 - Strings live in `client/src/i18n/locales`, never inline. Colors, sizes and radii live in design tokens.
 - Every API error has the shape `{ error: { code, messageKey, status, requestId, details } }`.
 - Secrets live in `.env` files that are git-ignored. `.env.example` lists every variable.
+
+## Docker image (API)
+
+```bash
+docker build -f server/Dockerfile -t vantage-api:dev .
+docker run --rm -p 3000:3000 --network vantage_default \
+  -e DATABASE_URL=postgresql://vantage:vantage@vantage-db:5432/vantage vantage-api:dev
+```
+
+Runs as a non-root user and applies migrations at startup. Pushing to ECR is in `docs/prerequisites.md`.
 
 ## Deployment (planned)
 
