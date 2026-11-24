@@ -541,6 +541,15 @@
       "width": "Ancho",
       "half": "Medio ancho",
       "full": "Ancho completo"
+    },
+    "ai": {
+      "title": "Redacción de la IA",
+      "hint": "Elige la longitud de las respuestas, qué pide un resumen y tu propio estilo. La IA seguirá usando solo cifras calculadas por la aplicación, escribas lo que escribas.",
+      "maxWords": "Respuesta más larga (palabras, de 100 a 1500)",
+      "briefing": "Qué pide un resumen",
+      "briefingHint": "Escribe {scope} donde deba ir el nombre de la sucursal, asesor o grupo.",
+      "extra": "Estilo propio (opcional)",
+      "extraHint": "Por ejemplo: «Empieza siempre por la sala más débil» o «Frases cortas». No pueden anular las reglas de exactitud."
     }
   },
   "leads": {

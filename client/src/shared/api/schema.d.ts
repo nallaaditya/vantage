@@ -1042,6 +1042,11 @@ export interface components {
                     visible: boolean;
                 }[];
             };
+            ai: {
+                maxWords: number;
+                briefingPrompt: string;
+                extraInstructions: string;
+            };
         };
         SettingsPatchDto: {
             staleDays?: number;
@@ -1106,6 +1111,11 @@ export interface components {
                     id: 'revenue' | 'units' | 'leads' | 'conversion' | 'avgDays' | 'atRisk';
                     visible: boolean;
                 }[];
+            };
+            ai?: {
+                maxWords: number;
+                briefingPrompt: string;
+                extraInstructions: string;
             };
         };
         CatalogDto_Output: {
@@ -2344,7 +2354,8 @@ export interface operations {
                     | 'currencyOverrides'
                     | 'rules'
                     | 'appearance'
-                    | 'dashboard';
+                    | 'dashboard'
+                    | 'ai';
             };
             cookie?: never;
         };

@@ -541,6 +541,15 @@
       "width": "Largeur",
       "half": "Demi-largeur",
       "full": "Pleine largeur"
+    },
+    "ai": {
+      "title": "Rédaction de l'IA",
+      "hint": "Choisissez la longueur des réponses, ce que demande un résumé et votre propre style. L'IA n'utilise toujours que les chiffres calculés par l'application, quoi que vous écriviez.",
+      "maxWords": "Réponse la plus longue (mots, 100 à 1500)",
+      "briefing": "Ce que demande un résumé",
+      "briefingHint": "Écrivez {scope} à l'endroit où doit figurer la succursale, le conseiller ou le groupe.",
+      "extra": "Style maison (facultatif)",
+      "extraHint": "Par exemple : « Commencer par la succursale la plus faible » ou « Phrases courtes ». Cela ne peut pas contourner les règles d'exactitude."
     }
   },
   "leads": {

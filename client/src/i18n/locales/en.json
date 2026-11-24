@@ -541,6 +541,15 @@
       "width": "Width",
       "half": "Half width",
       "full": "Full width"
+    },
+    "ai": {
+      "title": "AI writing",
+      "hint": "Choose how long answers can be, what a summary asks for, and your own house style. The AI still uses only figures the app has computed, whatever you write here.",
+      "maxWords": "Longest answer (words, 100 to 1500)",
+      "briefing": "What a summary asks for",
+      "briefingHint": "Write {scope} where the branch, rep or group name should go.",
+      "extra": "House style (optional)",
+      "extraHint": "For example: \"Always start with the weakest showroom\" or \"Keep sentences short\". These cannot override the accuracy rules."
     }
   },
   "leads": {

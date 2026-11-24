@@ -541,6 +541,15 @@
       "width": "Breite",
       "half": "Halbe Breite",
       "full": "Volle Breite"
+    },
+    "ai": {
+      "title": "KI-Schreibstil",
+      "hint": "Legen Sie fest, wie lang Antworten sein dürfen, was eine Zusammenfassung verlangt und welchen eigenen Stil Sie wünschen. Die KI nutzt weiterhin nur berechnete Zahlen, egal was hier steht.",
+      "maxWords": "Längste Antwort (Wörter, 100 bis 1500)",
+      "briefing": "Was eine Zusammenfassung verlangt",
+      "briefingHint": "Schreiben Sie {scope} an die Stelle, an der Filiale, Berater oder Gruppe stehen soll.",
+      "extra": "Hausstil (optional)",
+      "extraHint": "Zum Beispiel: „Immer mit dem schwächsten Autohaus beginnen\" oder „Kurze Sätze\". Die Genauigkeitsregeln lassen sich nicht überschreiben."
     }
   },
   "leads": {

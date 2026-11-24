@@ -11,7 +11,7 @@ describe('overview layout settings', () => {
 
         fireEvent.click(await screen.findByLabelText('Move down: Headline'));
         fireEvent.click(screen.getAllByRole('checkbox', { name: 'Where money is leaking' })[0]);
-        const save = screen.getAllByRole('button', { name: /^save$/i }).at(-1)!;
+        const save = screen.getAllByRole('button', { name: /^save$/i })[3];
         await waitFor(() => expect(save).toBeEnabled());
         fireEvent.click(save);
 

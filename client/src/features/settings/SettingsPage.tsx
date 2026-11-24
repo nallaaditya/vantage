@@ -16,6 +16,7 @@ import {
 } from '@/shared/api/hooks';
 import type { Settings } from '@/shared/api/types';
 import { formatDate, formatNumber } from '@/shared/format';
+import { AiSection } from './AiSection';
 import { DashboardSection } from './DashboardSection';
 import { AppearanceSection, RulesSection } from './RulesSections';
 import { Section, inputClass } from './SettingsSection';
@@ -232,6 +233,7 @@ export function SettingsPage() {
                         settings={settings.data}
                     />
                     <DashboardSettings settings={settings.data} />
+                    <AiSection key={JSON.stringify(settings.data.ai)} settings={settings.data} />
                     <DataSection />
                 </>
             )}

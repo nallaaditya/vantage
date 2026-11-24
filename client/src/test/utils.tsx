@@ -32,6 +32,12 @@ const BASE_ROUTES: Record<string, unknown> = {
             },
             fixableLossReasons: ['Financing not approved'],
         },
+        ai: {
+            maxWords: 400,
+            briefingPrompt:
+                'Brief the CEO on {scope}: how it is doing overall, the 3 to 5 things that matter most (good and bad), and what to do this week.',
+            extraInstructions: '',
+        },
         dashboard: {
             widgets: [
                 { id: 'headline', visible: true, width: 'full' },
