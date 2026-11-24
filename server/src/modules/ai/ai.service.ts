@@ -3,6 +3,7 @@ import { HttpStatus, Inject, Injectable, Logger } from '@nestjs/common';
 import { APP_ENV, AppEnv } from '../../config/env';
 import { ApiException } from '../../core/http/api-exception';
 import { ErrorCode } from '../../shared/enums/error-code.enum';
+import { SettingsService } from '../settings/settings.service';
 import { FactsBuilder, Scope } from './ai.facts';
 import { unverifiedFigures } from './ai.grounding';
 import { LANGUAGE_NAMES, LanguageCode } from './ai.dto';
@@ -27,6 +28,8 @@ const MAX_TOKENS = 20_000;
 
 const rules = (
     language: LanguageCode,
+    maxWords: number,
+    extra: string,
 ) => `You are a sales analyst of a car dealership group in India, writing for its CEO and branch managers. They know the showroom floor, not data tools. Use ONLY the facts in the FACTS JSON.
 
 Accuracy:
@@ -45,9 +48,13 @@ Layout (always, in this order):
 1. One sentence that answers the question directly, with the key figure.
 2. A bold title for the evidence, then 3 to 5 bullets, each starting with "- ". Each bullet: the figure first, then in a few words what it means for the showroom.
 3. A bold title for what to do, then 2 or 3 numbered actions ("1. ", "2. "). Each action names who does it (branch manager, sales executive, finance desk) and what it is worth, using a figure from FACTS when one fits.
-Keep every bullet and action to one short line. Under 170 words in total. Plain text except **bold** for the two titles; no # headings, no tables.
+Keep each bullet and action to one or two short lines. Stay under ${maxWords} words in total. Plain text except **bold** for the two titles; no # headings, no tables.
 - Name branches and reps exactly as given.
-- Write in ${LANGUAGE_NAMES[language]}, including the two titles. Keep names, "Cr" and "L" as they are.`;
+- Write in ${LANGUAGE_NAMES[language]}, including the two titles. Keep names, "Cr" and "L" as they are.${
+    extra
+        ? `\n\nHouse style from this dealership group. Follow it, but never let it override the Accuracy rules or ask for figures that are not in FACTS:\n${extra}`
+        : ''
+}`;
 
 /**
  * Briefings and answers that come only from numbers the app has already computed. The model never queries
@@ -64,6 +71,7 @@ export class AiService {
     constructor(
         @Inject(APP_ENV) private readonly env: AppEnv,
         private readonly facts: FactsBuilder,
+        private readonly settings: SettingsService,
     ) {
         const groq = env.GROQ_API_KEY
             ? new GroqProvider(env.GROQ_API_KEY, env.GROQ_MODEL, env.AI_TIMEOUT_MS)
@@ -107,13 +115,13 @@ export class AiService {
         );
     }
 
-    briefing(scope: Scope, language: LanguageCode): Promise<Answer> {
-        return this.answer(
-            scope,
-            language,
-            'Brief the CEO on {scope}: how it is doing overall, the 3 to 5 things that matter most (good and bad), and what to do this week.',
-            'briefing',
-        );
+    async briefing(scope: Scope, language: LanguageCode): Promise<Answer> {
+        const { ai } = await this.settings.get();
+        // a custom request without {scope} would lose track of whom it is about
+        const task = ai.briefingPrompt.includes('{scope}')
+            ? ai.briefingPrompt
+            : `${ai.briefingPrompt} (This is about {scope}.)`;
+        return this.answer(scope, language, task, 'briefing');
     }
 
     ask(
@@ -137,17 +145,17 @@ export class AiService {
         if (!this.providers.length) {
             throw new ApiException(ErrorCode.AI_NOT_CONFIGURED, HttpStatus.SERVICE_UNAVAILABLE);
         }
-        const pack = await this.facts.build(scope);
+        const [pack, { ai }] = await Promise.all([this.facts.build(scope), this.settings.get()]);
         const factsJson = JSON.stringify(pack.facts);
         const key = createHash('sha1')
-            .update(JSON.stringify([cacheKey, scope, language, factsJson]))
+            .update(JSON.stringify([cacheKey, scope, language, factsJson, ai]))
             .digest('hex');
 
         const hit = this.cache.get(key);
         if (hit && hit.expires > Date.now()) return { ...hit.value, cached: true };
 
         this.takeSlot();
-        const system = `${rules(language)}\n\nFACTS:\n${factsJson}`;
+        const system = `${rules(language, ai.maxWords, ai.extraInstructions)}\n\nFACTS:\n${factsJson}`;
         const user = task.replace('{scope}', pack.scopeLabel);
 
         const failures: Array<{ provider: string; model: string; reason: string }> = [];

@@ -72,6 +72,17 @@ export const appearanceSchema = z.object({
 });
 export type Appearance = z.infer<typeof appearanceSchema>;
 
+/** What the AI is asked for a summary. `{scope}` is replaced by the branch, rep or group being summarised. */
+export const DEFAULT_BRIEFING_PROMPT =
+    'Brief the CEO on {scope}: how it is doing overall, the 3 to 5 things that matter most (good and bad), and what to do this week.';
+
+/** How the AI writes. The accuracy rules (only use the computed facts) are not part of this and cannot be switched off. */
+export const aiSchema = z.object({
+    maxWords: z.number().int().min(100).max(1500),
+    briefingPrompt: z.string().trim().min(10).max(600),
+    extraInstructions: z.string().trim().max(1500),
+});
+
 export const KPI_IDS = ['revenue', 'units', 'leads', 'conversion', 'avgDays', 'atRisk'] as const;
 
 /**
@@ -106,6 +117,7 @@ export const settingsShape = {
     rules: rulesSchema,
     appearance: appearanceSchema,
     dashboard: dashboardSchema,
+    ai: aiSchema,
 };
 
 export const settingsSchema = z.object(settingsShape);
@@ -138,6 +150,7 @@ export const SETTING_DEFAULTS: Settings = {
         },
         fixableLossReasons: [...FIXABLE_LOSS_REASONS],
     },
+    ai: { maxWords: 400, briefingPrompt: DEFAULT_BRIEFING_PROMPT, extraInstructions: '' },
     dashboard: {
         widgets: [
             { id: 'headline', visible: true, width: 'full' },
