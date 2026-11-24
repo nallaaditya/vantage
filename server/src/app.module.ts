@@ -7,12 +7,14 @@ import { APP_ENV, AppEnv } from './config/env';
 import { DatabaseModule } from './core/database/database.module';
 import { StorageModule } from './core/storage/storage.module';
 import { AllExceptionsFilter } from './core/http/all-exceptions.filter';
+import { ExportsModule } from './modules/exports/exports.module';
 import { FilesModule } from './modules/files/files.module';
 import { HealthModule } from './modules/health/health.module';
 import { ImportsModule } from './modules/imports/imports.module';
 import { IngestModule } from './modules/ingest/ingest.module';
 import { InsightsModule } from './modules/insights/insights.module';
 import { JobsModule } from './modules/jobs/jobs.module';
+import { LeadsModule } from './modules/leads/leads.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
 
 @Module({
@@ -37,6 +39,8 @@ import { MetricsModule } from './modules/metrics/metrics.module';
         FilesModule,
         JobsModule,
         ImportsModule,
+        LeadsModule,
+        ExportsModule,
         IngestModule,
         MetricsModule,
         InsightsModule,
