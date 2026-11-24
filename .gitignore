@@ -9,5 +9,5 @@ coverage/
 .DS_Store
 .vercel/
 .turbo/
-storage/
+/server/storage/
 *.pem
