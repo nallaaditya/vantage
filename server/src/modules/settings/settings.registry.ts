@@ -148,6 +148,7 @@ export const SETTING_DEFAULTS: Settings = {
             { id: 'drivers', visible: true, width: 'half' },
             { id: 'leaks', visible: true, width: 'half' },
             { id: 'heatmap', visible: true, width: 'full' },
+            { id: 'briefing', visible: true, width: 'full' },
         ],
         kpis: KPI_IDS.map((id) => ({ id, visible: true })),
     },

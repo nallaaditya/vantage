@@ -42,6 +42,7 @@ const BASE_ROUTES: Record<string, unknown> = {
                 { id: 'drivers', visible: true, width: 'half' },
                 { id: 'leaks', visible: true, width: 'half' },
                 { id: 'heatmap', visible: true, width: 'full' },
+                { id: 'briefing', visible: true, width: 'full' },
             ],
             kpis: ['revenue', 'units', 'leads', 'conversion', 'avgDays', 'atRisk'].map((id) => ({
                 id,

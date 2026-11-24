@@ -7,6 +7,7 @@ import { ChartCard } from '@/design-system/charts/ChartCard';
 import { Card, CardHeader } from '@/design-system/components/Card';
 import { ErrorState } from '@/design-system/components/ErrorState';
 import { Skeleton } from '@/design-system/components/Skeleton';
+import { BriefingCard } from '@/features/ai/BriefingCard';
 import { FilterBar } from '@/features/filters/FilterBar';
 import { InsightCard } from '@/features/insights/InsightCard';
 import { useInsights, useOverview, useReports } from '@/shared/api/hooks';
@@ -30,6 +31,8 @@ interface OverviewBodyProps {
     /** The branch league is for the whole group; branch and rep screens show other tables instead. */
     showLeague?: boolean;
     hideBranchFilter?: boolean;
+    /** Who the AI summary is about; empty means the whole group */
+    scope?: { branchId?: string; repId?: string };
 }
 
 /** KPIs, headline, trend, branch league and top actions for whatever scope the query describes. */
@@ -37,6 +40,7 @@ export function OverviewBody({
     query,
     showLeague = true,
     hideBranchFilter = false,
+    scope = {},
 }: OverviewBodyProps) {
     const { t } = useTranslation();
     const theme = useChartTheme();
@@ -93,6 +97,7 @@ export function OverviewBody({
         drivers: <DriversCard drivers={data?.drivers ?? null} />,
         leaks: data ? <LeaksCard leaks={data.leaks} /> : <Skeleton className="h-64 w-full" />,
         heatmap: showLeague ? <BranchHeatmap overview={data} /> : null,
+        briefing: <BriefingCard branchId={scope.branchId} repId={scope.repId} />,
         ...Object.fromEntries(
             reports.map((r) => [`report:${r.id}`, <ReportWidget key={r.id} report={r} />]),
         ),

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import '@/i18n';
 import { mockApi, renderApp } from '@/test/utils';
 import { AssistantPage } from './AssistantPage';
+import { BriefingCard } from './BriefingCard';
 
 const on = { configured: true, provider: 'groq', model: 'llama' };
 const answer = (text: string, unverified: string[] = []) => ({
@@ -13,6 +14,28 @@ const answer = (text: string, unverified: string[] = []) => ({
     basedOn: ['group'],
     unverified,
     cached: false,
+});
+
+describe('AI summary card', () => {
+    it('shows nothing when the server has no AI key', async () => {
+        const fetchMock = mockApi({});
+        const { container } = renderApp(<BriefingCard />);
+        await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+        expect(container).toBeEmptyDOMElement();
+    });
+
+    it('writes a summary on request for the branch and warns about figures not in the data', async () => {
+        const fetchMock = mockApi({
+            'GET /ai/status': on,
+            'POST /ai/briefing': answer('Lakeside converts 7.6%. Recover 23 sales.', ['23']),
+        });
+        renderApp(<BriefingCard branchId="B3" />);
+        fireEvent.click(await screen.findByRole('button', { name: /write a summary/i }));
+        expect(await screen.findByText(/lakeside converts 7.6%/i)).toBeInTheDocument();
+        expect(screen.getByRole('alert')).toHaveTextContent('23');
+        const post = fetchMock.mock.calls.find(([, i]) => i?.method === 'POST')!;
+        expect(JSON.parse(String(post[1]?.body))).toEqual({ branchId: 'B3', language: 'en' });
+    });
 });
 
 describe('assistant', () => {

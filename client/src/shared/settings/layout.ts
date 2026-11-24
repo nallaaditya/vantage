@@ -15,6 +15,7 @@ export const OVERVIEW_WIDGETS: readonly WidgetLayout[] = [
     { id: 'drivers', visible: true, width: 'half' },
     { id: 'leaks', visible: true, width: 'half' },
     { id: 'heatmap', visible: true, width: 'full' },
+    { id: 'briefing', visible: true, width: 'full' },
 ];
 
 export const KPI_TILES: readonly KpiLayout[] = [

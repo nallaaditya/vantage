@@ -43,7 +43,7 @@ pnpm dev:client                         # http://localhost:5173
 | Leads                 | Search, filters, infinite scroll, select rows or everything matching, export to Excel or JSON                             |
 | Import                | Excel to S3 in signed parts, column mapping wizard, dry run, background job, rejected rows as Excel                       |
 | Downloads             | Exports and rejected-rows files, with progress, kept 7 days                                                               |
-| AI Assistant          | Ask questions in plain words, answered from computed facts only                                                           |
+| AI Assistant          | Ask questions in plain words; AI summary cards on Overview, Branch and Rep pages                                          |
 | Compare               | Any two periods side by side by branch, rep, source or model; says so when a period has no data                           |
 | Reports               | Build charts and tables (bar, line, pie, scatter with correlation, table); show saved ones on the Overview                |
 | Settings              | Theme, language (8), currency, stale-lead days, as-of date, business rules, status colours, Overview layout               |
