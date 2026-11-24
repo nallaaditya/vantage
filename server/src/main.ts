@@ -9,19 +9,19 @@ import { configureApp } from './app.setup';
 import { loadEnv } from './config/env';
 
 async function bootstrap(): Promise<void> {
-  const env = loadEnv();
-  const app = await NestFactory.create<NestFastifyApplication>(
-    AppModule,
-    new FastifyAdapter({
-      trustProxy: true,
-      bodyLimit: 1_048_576,
-      genReqId: (req: IncomingMessage | Http2ServerRequest) =>
-        (req.headers['x-request-id'] as string | undefined) ?? randomUUID(),
-    }),
-    { bufferLogs: true },
-  );
-  await configureApp(app, env);
-  await app.listen(env.PORT, env.HOST);
+    const env = loadEnv();
+    const app = await NestFactory.create<NestFastifyApplication>(
+        AppModule,
+        new FastifyAdapter({
+            trustProxy: true,
+            bodyLimit: 1_048_576,
+            genReqId: (req: IncomingMessage | Http2ServerRequest) =>
+                (req.headers['x-request-id'] as string | undefined) ?? randomUUID(),
+        }),
+        { bufferLogs: true },
+    );
+    await configureApp(app, env);
+    await app.listen(env.PORT, env.HOST);
 }
 
 void bootstrap();

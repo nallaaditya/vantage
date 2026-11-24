@@ -53,6 +53,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 
 ## Conventions
 
+- Formatting: Prettier (4 spaces, single quotes; JSON, YAML and Markdown use 2). Config is in `.prettierrc`; VS Code format-on-save is set in `.vscode/settings.json`. CI runs `pnpm format:check`.
 - Branches: `feature/<name>`, one per phase, merged by pull request.
 - Strings live in `client/src/i18n/locales`, never inline. Colors, sizes and radii live in design tokens.
 - Every API error has the shape `{ error: { code, messageKey, status, requestId, details } }`.

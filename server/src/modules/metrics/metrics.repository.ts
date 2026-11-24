@@ -3,60 +3,60 @@ import { DatabaseService } from '../../core/database/database.service';
 import { DateRange } from '../../shared/dates';
 
 export interface LeadFilters {
-  branchId?: string;
-  repId?: string;
-  source?: string;
-  model?: string;
+    branchId?: string;
+    repId?: string;
+    source?: string;
+    model?: string;
 }
 
 export interface Totals {
-  leads: number;
-  cohortDelivered: number;
-  units: number;
-  revenue: number;
-  avgDays: number | null;
+    leads: number;
+    cohortDelivered: number;
+    units: number;
+    revenue: number;
+    avgDays: number | null;
 }
 
 export interface Pipeline {
-  openCount: number;
-  openValue: number;
-  staleCount: number;
-  staleValue: number;
+    openCount: number;
+    openValue: number;
+    staleCount: number;
+    staleValue: number;
 }
 
 export interface BranchRow extends Totals, Pipeline {
-  id: string;
-  name: string;
-  city: string;
+    id: string;
+    name: string;
+    city: string;
 }
 
 export interface RepRow extends Totals, Pipeline {
-  id: string;
-  name: string;
-  role: string;
-  branchId: string;
-  branchName: string;
+    id: string;
+    name: string;
+    role: string;
+    branchId: string;
+    branchName: string;
 }
 
 export interface MonthRow {
-  month: string;
-  leads: number;
-  units: number;
-  revenue: number;
+    month: string;
+    leads: number;
+    units: number;
+    revenue: number;
 }
 
 export interface TargetRow {
-  branchId: string;
-  month: string;
-  units: number;
-  revenue: number;
+    branchId: string;
+    month: string;
+    units: number;
+    revenue: number;
 }
 
 export interface LostRow {
-  stage: string;
-  reason: string | null;
-  n: number;
-  value: number;
+    stage: string;
+    reason: string | null;
+    n: number;
+    value: number;
 }
 
 /** Calendar date a lead was created on, in UTC (so results do not depend on the server time zone). */
@@ -66,38 +66,38 @@ export const OPEN = `l.status NOT IN ('lost', 'delivered')`;
 
 /** Builds " AND l.col = $n" fragments for the optional filters, appending values to params. */
 export function leadConditions(f: LeadFilters, params: unknown[]): string {
-  const parts: string[] = [];
-  const add = (col: string, value?: string) => {
-    if (!value) return;
-    params.push(value);
-    parts.push(`l.${col} = $${params.length}`);
-  };
-  add('branch_id', f.branchId);
-  add('rep_id', f.repId);
-  add('source', f.source);
-  add('model', f.model);
-  return parts.length ? ` AND ${parts.join(' AND ')}` : '';
+    const parts: string[] = [];
+    const add = (col: string, value?: string) => {
+        if (!value) return;
+        params.push(value);
+        parts.push(`l.${col} = $${params.length}`);
+    };
+    add('branch_id', f.branchId);
+    add('rep_id', f.repId);
+    add('source', f.source);
+    add('model', f.model);
+    return parts.length ? ` AND ${parts.join(' AND ')}` : '';
 }
 
 /** All metric SQL. Counts and sums come back as numbers (see type parsers in DatabaseService). */
 @Injectable()
 export class MetricsRepository {
-  constructor(private readonly db: DatabaseService) {}
+    constructor(private readonly db: DatabaseService) {}
 
-  async bounds(): Promise<{ minDate: string | null; asOf: string | null }> {
-    const rows = await this.db.query<{ minDate: string | null; asOf: string | null }>(
-      `SELECT min((created_at AT TIME ZONE 'UTC')::date)::text AS "minDate",
+    async bounds(): Promise<{ minDate: string | null; asOf: string | null }> {
+        const rows = await this.db.query<{ minDate: string | null; asOf: string | null }>(
+            `SELECT min((created_at AT TIME ZONE 'UTC')::date)::text AS "minDate",
               max((last_activity_at AT TIME ZONE 'UTC')::date)::text AS "asOf"
        FROM leads`,
-    );
-    return rows[0];
-  }
+        );
+        return rows[0];
+    }
 
-  async totals(r: DateRange, f: LeadFilters): Promise<Totals> {
-    const params: unknown[] = [r.from, r.to];
-    const cond = leadConditions(f, params);
-    const rows = await this.db.query<Totals>(
-      `SELECT
+    async totals(r: DateRange, f: LeadFilters): Promise<Totals> {
+        const params: unknown[] = [r.from, r.to];
+        const cond = leadConditions(f, params);
+        const rows = await this.db.query<Totals>(
+            `SELECT
          (SELECT count(*) FROM leads l
            WHERE ${CREATED} BETWEEN $1 AND $2${cond}) AS leads,
          (SELECT count(*) FROM leads l
@@ -108,41 +108,41 @@ export class MetricsRepository {
            WHERE d.delivery_date BETWEEN $1 AND $2${cond}) AS revenue,
          (SELECT avg(d.days_to_deliver) FROM deliveries d JOIN leads l ON l.id = d.lead_id
            WHERE d.delivery_date BETWEEN $1 AND $2${cond}) AS "avgDays"`,
-      params,
-    );
-    return rows[0];
-  }
+            params,
+        );
+        return rows[0];
+    }
 
-  /** Open leads right now, and how many have gone quiet. Uses current status, not a past snapshot. */
-  async pipeline(asOf: string, staleDays: number, f: LeadFilters): Promise<Pipeline> {
-    const params: unknown[] = [asOf, staleDays];
-    const cond = leadConditions(f, params);
-    const rows = await this.db.query<Pipeline>(
-      `SELECT count(*) AS "openCount",
+    /** Open leads right now, and how many have gone quiet. Uses current status, not a past snapshot. */
+    async pipeline(asOf: string, staleDays: number, f: LeadFilters): Promise<Pipeline> {
+        const params: unknown[] = [asOf, staleDays];
+        const cond = leadConditions(f, params);
+        const rows = await this.db.query<Pipeline>(
+            `SELECT count(*) AS "openCount",
               COALESCE(sum(l.deal_value), 0) AS "openValue",
               count(*) FILTER (WHERE $1::date - ${ACTIVITY} >= $2) AS "staleCount",
               COALESCE(sum(l.deal_value) FILTER (WHERE $1::date - ${ACTIVITY} >= $2), 0) AS "staleValue"
        FROM leads l WHERE ${OPEN}${cond}`,
-      params,
-    );
-    return rows[0];
-  }
-
-  async byBranch(
-    r: DateRange,
-    asOf: string,
-    staleDays: number,
-    f: LeadFilters,
-  ): Promise<BranchRow[]> {
-    const params: unknown[] = [r.from, r.to, asOf, staleDays];
-    const cond = leadConditions(f, params);
-    let branchFilter = '';
-    if (f.branchId) {
-      params.push(f.branchId);
-      branchFilter = `WHERE b.id = $${params.length}`;
+            params,
+        );
+        return rows[0];
     }
-    return this.db.query<BranchRow>(
-      `SELECT b.id, b.name, b.city,
+
+    async byBranch(
+        r: DateRange,
+        asOf: string,
+        staleDays: number,
+        f: LeadFilters,
+    ): Promise<BranchRow[]> {
+        const params: unknown[] = [r.from, r.to, asOf, staleDays];
+        const cond = leadConditions(f, params);
+        let branchFilter = '';
+        if (f.branchId) {
+            params.push(f.branchId);
+            branchFilter = `WHERE b.id = $${params.length}`;
+        }
+        return this.db.query<BranchRow>(
+            `SELECT b.id, b.name, b.city,
               COALESCE(c.leads, 0) AS leads, COALESCE(c.delivered, 0) AS "cohortDelivered",
               COALESCE(dv.units, 0) AS units, COALESCE(dv.revenue, 0) AS revenue, dv.avg_days AS "avgDays",
               COALESCE(p.open_n, 0) AS "openCount", COALESCE(p.open_value, 0) AS "openValue",
@@ -165,24 +165,24 @@ export class MetricsRepository {
        ) p ON p.branch_id = b.id
        ${branchFilter}
        ORDER BY b.id`,
-      params,
-    );
-  }
+            params,
+        );
+    }
 
-  async byRep(r: DateRange, asOf: string, staleDays: number, f: LeadFilters): Promise<RepRow[]> {
-    const params: unknown[] = [r.from, r.to, asOf, staleDays];
-    const cond = leadConditions(f, params);
-    let repFilter = `WHERE rp.role = 'sales_officer'`;
-    if (f.branchId) {
-      params.push(f.branchId);
-      repFilter += ` AND rp.branch_id = $${params.length}`;
-    }
-    if (f.repId) {
-      params.push(f.repId);
-      repFilter += ` AND rp.id = $${params.length}`;
-    }
-    return this.db.query<RepRow>(
-      `SELECT rp.id, rp.name, rp.role, rp.branch_id AS "branchId", b.name AS "branchName",
+    async byRep(r: DateRange, asOf: string, staleDays: number, f: LeadFilters): Promise<RepRow[]> {
+        const params: unknown[] = [r.from, r.to, asOf, staleDays];
+        const cond = leadConditions(f, params);
+        let repFilter = `WHERE rp.role = 'sales_officer'`;
+        if (f.branchId) {
+            params.push(f.branchId);
+            repFilter += ` AND rp.branch_id = $${params.length}`;
+        }
+        if (f.repId) {
+            params.push(f.repId);
+            repFilter += ` AND rp.id = $${params.length}`;
+        }
+        return this.db.query<RepRow>(
+            `SELECT rp.id, rp.name, rp.role, rp.branch_id AS "branchId", b.name AS "branchName",
               COALESCE(c.leads, 0) AS leads, COALESCE(c.delivered, 0) AS "cohortDelivered",
               COALESCE(dv.units, 0) AS units, COALESCE(dv.revenue, 0) AS revenue, dv.avg_days AS "avgDays",
               COALESCE(p.open_n, 0) AS "openCount", COALESCE(p.open_value, 0) AS "openValue",
@@ -206,16 +206,16 @@ export class MetricsRepository {
        ) p ON p.rep_id = rp.id
        ${repFilter}
        ORDER BY COALESCE(dv.revenue, 0) DESC, rp.id`,
-      params,
-    );
-  }
+            params,
+        );
+    }
 
-  /** Leads created and units/revenue delivered, per calendar month inside the range. */
-  async byMonth(r: DateRange, f: LeadFilters): Promise<MonthRow[]> {
-    const params: unknown[] = [r.from, r.to];
-    const cond = leadConditions(f, params);
-    return this.db.query<MonthRow>(
-      `SELECT m.month, COALESCE(c.leads, 0) AS leads,
+    /** Leads created and units/revenue delivered, per calendar month inside the range. */
+    async byMonth(r: DateRange, f: LeadFilters): Promise<MonthRow[]> {
+        const params: unknown[] = [r.from, r.to];
+        const cond = leadConditions(f, params);
+        return this.db.query<MonthRow>(
+            `SELECT m.month, COALESCE(c.leads, 0) AS leads,
               COALESCE(d.units, 0) AS units, COALESCE(d.revenue, 0) AS revenue
        FROM (
          SELECT to_char(date_trunc('month', ${CREATED}), 'YYYY-MM-01') AS month
@@ -236,44 +236,44 @@ export class MetricsRepository {
          WHERE d.delivery_date BETWEEN $1 AND $2${cond} GROUP BY 1
        ) d ON d.month = m.month
        ORDER BY m.month`,
-      params,
-    );
-  }
-
-  async targets(r: DateRange, branchId?: string): Promise<TargetRow[]> {
-    const params: unknown[] = [`${r.from.slice(0, 7)}-01`, r.to];
-    let cond = '';
-    if (branchId) {
-      params.push(branchId);
-      cond = ' AND branch_id = $3';
+            params,
+        );
     }
-    return this.db.query<TargetRow>(
-      `SELECT branch_id AS "branchId", month::text AS month,
+
+    async targets(r: DateRange, branchId?: string): Promise<TargetRow[]> {
+        const params: unknown[] = [`${r.from.slice(0, 7)}-01`, r.to];
+        let cond = '';
+        if (branchId) {
+            params.push(branchId);
+            cond = ' AND branch_id = $3';
+        }
+        return this.db.query<TargetRow>(
+            `SELECT branch_id AS "branchId", month::text AS month,
               target_units AS units, target_revenue AS revenue
        FROM targets WHERE month BETWEEN $1::date AND $2::date${cond} ORDER BY branch_id, month`,
-      params,
-    );
-  }
+            params,
+        );
+    }
 
-  /** How many leads created in the range reached each stage. */
-  async stageReach(r: DateRange, f: LeadFilters): Promise<Array<{ status: string; n: number }>> {
-    const params: unknown[] = [r.from, r.to];
-    const cond = leadConditions(f, params);
-    return this.db.query(
-      `SELECT e.status, count(DISTINCT e.lead_id) AS n
+    /** How many leads created in the range reached each stage. */
+    async stageReach(r: DateRange, f: LeadFilters): Promise<Array<{ status: string; n: number }>> {
+        const params: unknown[] = [r.from, r.to];
+        const cond = leadConditions(f, params);
+        return this.db.query(
+            `SELECT e.status, count(DISTINCT e.lead_id) AS n
        FROM lead_events e JOIN leads l ON l.id = e.lead_id
        WHERE ${CREATED} BETWEEN $1 AND $2${cond}
        GROUP BY e.status`,
-      params,
-    );
-  }
+            params,
+        );
+    }
 
-  /** Lost leads by the last stage they reached and the reason given. */
-  async lostBreakdown(r: DateRange, f: LeadFilters): Promise<LostRow[]> {
-    const params: unknown[] = [r.from, r.to];
-    const cond = leadConditions(f, params);
-    return this.db.query<LostRow>(
-      `SELECT ls.status AS stage, l.lost_reason AS reason, count(*) AS n,
+    /** Lost leads by the last stage they reached and the reason given. */
+    async lostBreakdown(r: DateRange, f: LeadFilters): Promise<LostRow[]> {
+        const params: unknown[] = [r.from, r.to];
+        const cond = leadConditions(f, params);
+        return this.db.query<LostRow>(
+            `SELECT ls.status AS stage, l.lost_reason AS reason, count(*) AS n,
               COALESCE(sum(l.deal_value), 0) AS value
        FROM leads l
        JOIN LATERAL (
@@ -283,26 +283,26 @@ export class MetricsRepository {
        ) ls ON true
        WHERE l.status = 'lost' AND ${CREATED} BETWEEN $1 AND $2${cond}
        GROUP BY ls.status, l.lost_reason`,
-      params,
-    );
-  }
+            params,
+        );
+    }
 
-  async meta(): Promise<{
-    branches: Array<{ id: string; name: string; city: string }>;
-    reps: Array<{ id: string; name: string; branchId: string }>;
-    sources: string[];
-    models: string[];
-  }> {
-    const [branches, reps, sources, models] = await Promise.all([
-      this.db.query<{ id: string; name: string; city: string }>(
-        'SELECT id, name, city FROM branches ORDER BY id',
-      ),
-      this.db.query<{ id: string; name: string; branchId: string }>(
-        `SELECT id, name, branch_id AS "branchId" FROM reps WHERE role = 'sales_officer' ORDER BY name`,
-      ),
-      this.db.query<{ v: string }>('SELECT DISTINCT source AS v FROM leads ORDER BY 1'),
-      this.db.query<{ v: string }>('SELECT DISTINCT model AS v FROM leads ORDER BY 1'),
-    ]);
-    return { branches, reps, sources: sources.map((s) => s.v), models: models.map((m) => m.v) };
-  }
+    async meta(): Promise<{
+        branches: Array<{ id: string; name: string; city: string }>;
+        reps: Array<{ id: string; name: string; branchId: string }>;
+        sources: string[];
+        models: string[];
+    }> {
+        const [branches, reps, sources, models] = await Promise.all([
+            this.db.query<{ id: string; name: string; city: string }>(
+                'SELECT id, name, city FROM branches ORDER BY id',
+            ),
+            this.db.query<{ id: string; name: string; branchId: string }>(
+                `SELECT id, name, branch_id AS "branchId" FROM reps WHERE role = 'sales_officer' ORDER BY name`,
+            ),
+            this.db.query<{ v: string }>('SELECT DISTINCT source AS v FROM leads ORDER BY 1'),
+            this.db.query<{ v: string }>('SELECT DISTINCT model AS v FROM leads ORDER BY 1'),
+        ]);
+        return { branches, reps, sources: sources.map((s) => s.v), models: models.map((m) => m.v) };
+    }
 }

@@ -7,14 +7,15 @@ import { InsightsService } from './insights.service';
 @ApiTags('insights')
 @Controller('insights')
 export class InsightsController {
-  constructor(private readonly insights: InsightsService) {}
+    constructor(private readonly insights: InsightsService) {}
 
-  @Get()
-  @ApiOperation({
-    summary: 'Ranked actions: what needs attention, who owns it and how many rupees are at stake',
-  })
-  @ZodResponse({ type: InsightsDto })
-  list(@Query() query: InsightsQueryDto) {
-    return this.insights.list(query);
-  }
+    @Get()
+    @ApiOperation({
+        summary:
+            'Ranked actions: what needs attention, who owns it and how many rupees are at stake',
+    })
+    @ZodResponse({ type: InsightsDto })
+    list(@Query() query: InsightsQueryDto) {
+        return this.insights.list(query);
+    }
 }

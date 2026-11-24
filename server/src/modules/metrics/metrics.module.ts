@@ -4,8 +4,8 @@ import { MetricsRepository } from './metrics.repository';
 import { MetricsService } from './metrics.service';
 
 @Module({
-  controllers: [MetricsController],
-  providers: [MetricsService, MetricsRepository],
-  exports: [MetricsService, MetricsRepository],
+    controllers: [MetricsController],
+    providers: [MetricsService, MetricsRepository],
+    exports: [MetricsService, MetricsRepository],
 })
 export class MetricsModule {}

@@ -5,8 +5,8 @@ import { InsightsRepository } from './insights.repository';
 import { InsightsService } from './insights.service';
 
 @Module({
-  imports: [MetricsModule],
-  controllers: [InsightsController],
-  providers: [InsightsService, InsightsRepository],
+    imports: [MetricsModule],
+    controllers: [InsightsController],
+    providers: [InsightsService, InsightsRepository],
 })
 export class InsightsModule {}

@@ -12,33 +12,33 @@ import { InsightsModule } from './modules/insights/insights.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
 
 @Module({
-  imports: [
-    ConfigModule,
-    DatabaseModule,
-    LoggerModule.forRootAsync({
-      inject: [APP_ENV],
-      useFactory: (env: AppEnv) => ({
-        pinoHttp: {
-          level: env.LOG_LEVEL,
-          redact: ['req.headers.authorization', 'req.headers.cookie'],
-          transport:
-            env.NODE_ENV === 'development'
-              ? { target: 'pino-pretty', options: { singleLine: true } }
-              : undefined,
-        },
-      }),
-    }),
-    HealthModule,
-    IngestModule,
-    MetricsModule,
-    InsightsModule,
-  ],
-  providers: [
-    { provide: APP_FILTER, useClass: AllExceptionsFilter },
-    { provide: APP_PIPE, useClass: ZodValidationPipe },
-    { provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor },
-  ],
+    imports: [
+        ConfigModule,
+        DatabaseModule,
+        LoggerModule.forRootAsync({
+            inject: [APP_ENV],
+            useFactory: (env: AppEnv) => ({
+                pinoHttp: {
+                    level: env.LOG_LEVEL,
+                    redact: ['req.headers.authorization', 'req.headers.cookie'],
+                    transport:
+                        env.NODE_ENV === 'development'
+                            ? { target: 'pino-pretty', options: { singleLine: true } }
+                            : undefined,
+                },
+            }),
+        }),
+        HealthModule,
+        IngestModule,
+        MetricsModule,
+        InsightsModule,
+    ],
+    providers: [
+        { provide: APP_FILTER, useClass: AllExceptionsFilter },
+        { provide: APP_PIPE, useClass: ZodValidationPipe },
+        { provide: APP_INTERCEPTOR, useClass: ZodSerializerInterceptor },
+    ],
 })
 export class AppModule {
-  constructor(@Inject(APP_ENV) _env: AppEnv) {}
+    constructor(@Inject(APP_ENV) _env: AppEnv) {}
 }
