@@ -2,7 +2,7 @@
 
 Dealership performance dashboard: what is healthy, what is not, and what to do next. Built for the Industrial IQ take-home.
 
-> Status: dashboard, drill-down, Action Center, Funnel, Forecast, Leads explorer, Excel import, exports, Downloads, Settings and eight languages are built. AI briefings come last. Design and trade-offs are in [DECISIONS.md](DECISIONS.md).
+> Status: dashboard, drill-down, Action Center, Funnel, Forecast, Leads explorer, Excel import, exports, Downloads, Settings and eight languages and AI summaries are built. Design and trade-offs are in [DECISIONS.md](DECISIONS.md).
 
 ## Layout
 
@@ -43,6 +43,7 @@ pnpm dev:client                         # http://localhost:5173
 | Leads                 | Search, filters, infinite scroll, select rows or everything matching, export to Excel or JSON        |
 | Import                | Excel to S3 in signed parts, column mapping wizard, dry run, background job, rejected rows as Excel  |
 | Downloads             | Exports and rejected-rows files, with progress, kept 7 days                                          |
+| AI Assistant          | Ask questions in plain words; AI summary cards on Overview, Branch and Rep pages                     |
 | Settings              | Theme, language (8), display currency with live rates, stale-lead days, as-of date                   |
 
 Filters (period, branch, source, model) are in the address bar, so any view can be shared as a link.
@@ -67,6 +68,7 @@ Client API types are generated from the server's Swagger: `pnpm --filter client 
 | `GET /api/v1/imports/fields`, `POST /inspect`, `/preview`, `/imports` | Excel import: fields, read the workbook, dry run, start the job               |
 | `POST /api/v1/exports/leads`                                          | Export leads (all matching, or selected ids) as a job                         |
 | `GET /api/v1/jobs`, `/jobs/:id`, `/jobs/:id/download`                 | Job list, progress, signed download link                                      |
+| `GET /api/v1/ai/status`, `POST /ai/briefing`, `/ai/ask`               | AI summaries and questions, answered from computed facts only                 |
 | `GET/PUT /api/v1/settings`                                            | Account settings (stale days, as-of date, manual exchange rates)              |
 | `GET /api/v1/currency/rates`                                          | Live exchange rates from rupees, cached 12 hours                              |
 
