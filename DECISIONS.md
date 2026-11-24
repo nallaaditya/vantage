@@ -1,111 +1,268 @@
 # Decisions
 
-What I built, why, what I traded away, and what the data said.
+This is the story of how Vantage was built: what it set out to do, why each choice was made, how it grew phase by phase, what the data showed along the way, and where it goes next.
 
-## The idea
+**Reading guide**
 
-A CEO opens this to answer three questions: **what is healthy, what is not, and what do I do about it.** So the Overview does not start with charts. It starts with one sentence, built from the data:
+- What was built and why: sections 1 to 5
+- Key product decisions and tradeoffs: sections 6, 7, 8 and 11
+- Interesting patterns in the data: section 9
+- What comes next with more time: section 12
+
+## 1. Where it started
+
+The brief supplied a dealership group's leads and asked for a real-time dealer dashboard. The first question was who would open it. The answer was a CEO with about a minute and three questions: **what is healthy, what is not, and what to do about it.**
+
+Most dashboards answer the first question with a wall of charts and leave the other two to the reader. Vantage sets out to answer all three on the first screen. So the Overview does not open with a chart. It opens with one sentence, written from the data:
 
 > Lakeside Toyota converts 7.6% of its leads against 31.4% for the group: 6 cars from 79 leads.
 
-Under it sit the six numbers a dealership group lives by (revenue, cars delivered, new leads, conversion, days to deliver, leads going cold), each with its change against the previous period and its target, then what needs attention, then the branch league. Everything drills down: group, branch, rep. Filters (period, branch, source, model) live in the address bar, so a view is a link you can send.
+That sentence, after the first working query, settled the direction of the product. Under it sit the numbers a dealership group lives by, then a ranked list of actions with the money at stake, then the branch league.
 
-I framed the product after what Industrial IQ describes: a **data layer** (bring data in), an **analytics layer** (measure it) and an **intelligence layer** (say what to do). The empty first screen walks through those three steps and one button loads the dataset. Excel import, connectors and settings are the data layer made real, not decoration.
+### What it brings the people who use it
 
-## What is built
+- **The CEO** reads the state of the group in under a minute and knows which branch to call.
+- **A branch manager** gets a ranked to-do list with a named owner and a next step, not a report to interpret.
+- **Anyone** can trace a number: click through from group to branch to rep to the individual leads.
+- **Nobody** has to trust a black box. Each action says why it ranks where it does, and each alert states the rupees at stake.
 
-| Area          | What it does                                                                                                                                                                                                                                                        |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Overview      | Opens on this month. Headline, month pacing with projected landing, KPIs, running revenue against target, why revenue moved (lead volume, conversion, deal size), rupee leaks, top actions, branch exception heatmap. Cards and numbers can be hidden and reordered |
-| Drill-down    | Branches, branch page, reps, rep page: the same views, scoped                                                                                                                                                                                                       |
-| Action Center | Seven rules, ranked by urgency or by recoverable rupees, each with the rupees at stake, who owns it and a next step; plus repeating patterns with the evidence behind them                                                                                          |
-| Compare       | Any two periods side by side (this month against last month or last year, or your dates) by branch, rep, source or model                                                                                                                                            |
-| Rankings      | Sales leaderboard and best/weakest branches on revenue, cars, conversion or days to deliver                                                                                                                                                                         |
-| Reports       | A guided report builder: chart, group by, measures with an aggregate, filters, correlation; saved reports can be shown on the Overview                                                                                                                              |
-| Funnel        | Stage reach and why leads were lost, with the two reasons the dealership controls highlighted                                                                                                                                                                       |
-| Forecast      | Next 30 days from the recent run-rate and from the open pipeline weighted by stage odds, per branch, plus two what-if sliders                                                                                                                                       |
-| Leads         | Search, filters, sort, infinite scroll, select rows or everything that matches, export to Excel or JSON                                                                                                                                                             |
-| Import        | Excel upload straight to S3 in signed parts, column mapping wizard (several columns can join into one field), dry run, background job, rejected rows returned as an Excel file with the reason for each                                                             |
-| Downloads     | Every export and rejected-rows file, with progress, kept 7 days                                                                                                                                                                                                     |
-| Settings      | Theme, language (8), display currency with live rates and a manual override, stale-lead threshold, "as of" date, the business rules, status names and colours, and the Overview layout                                                                              |
+### What it found in the supplied data
 
-The Action Center ranks by **urgency tier first, then rupees**, because a deal that can still be saved today is more urgent than a gap that has already happened: lagging branch, then live pipeline (overdue deals, stale leads), then lagging rep, then leaks that already cost money (fixable losses, delivery delays), then the target gap.
+| Finding                                                              | Size                                                        |
+| -------------------------------------------------------------------- | ----------------------------------------------------------- |
+| One branch converts far below the rest, across every one of its reps | 6 cars from 79 leads, about 19 cars short of the group rate |
+| Lost deals the dealership could have kept (financing, no follow-up)  | 76 leads, ₹17.7 Cr                                          |
+| Open pipeline with no activity for a week                            | 39 of 62 leads, ₹9.2 Cr                                     |
+| Deliveries that ran late                                             | 72 of 160                                                   |
 
-## Product decisions and trade-offs
+## 2. How the product was framed
 
-- **"Today" is the last day in the data (31 Dec 2025), not the real date.** Judged against the real date every lead is abandoned. It is a setting, and the screen says "Data as of 31 Dec 2025".
-- **Money is in rupees and shown as crore and lakh** (₹38.9 Cr), the way an Indian CEO reads it. Any other display currency converts at a live rate with a manual override, because a number you cannot trace is a number nobody trusts.
-- **Conversion is a cohort rate**: of leads created in the period, the share delivered. The newest cohort is still maturing, so the latest month looks worse than it will end up. I chose honesty over a flattering rate.
-- **Targets are only compared when they can be.** Targets are per branch, so any view narrowed by rep, source or model shows no target instead of a made-up one.
-- **The Action Center total is a ceiling.** Actions overlap (a lagging branch and its fixable losses count the same leads), so the sum of "at stake" overstates. The page also shows "realistically recoverable": each action's amount times a recovery rate the client sets, which is the number to plan with.
-- **Stale means no activity for 7 days** (a setting). 39 of the 62 open leads qualify as of 31 Dec.
-- **The forecast is deliberately simple and labelled.** Run-rate is the last 90 days of deliveries projected to 30 days. Pipeline value weights each open lead by the share of settled leads that reached the same stage and ended delivered; a branch uses its own history once 10 settled leads reached that stage, otherwise the group's (the table says "Group odds"). The what-if panel is marked as a scenario, with its assumptions written under it.
-- **Imported delivered leads get a delivery dated on their delivery date (or last activity).** Revenue in the dashboard comes from deliveries, so a delivered lead without one would vanish from revenue.
-- **Language of the data stays as it is.** Loss reasons and delay reasons come from the source and are not translated; everything the app says is.
+Industrial IQ describes three layers. They became the spine of the product, not marketing words.
 
-## Configurable by the client
+```mermaid
+flowchart LR
+    A["Data layer<br/>Excel import, connectors,<br/>validation, history"] --> B["Analytics layer<br/>KPIs, funnel, drill-down,<br/>compare, rankings, reports"]
+    B --> C["Intelligence layer<br/>Action Center, patterns,<br/>forecast, AI summaries"]
+    C --> D["Decision<br/>who to call, what to fix,<br/>what it is worth"]
+```
 
-Different dealerships judge themselves differently, so nothing that decides a colour or an alert is hard-coded.
+The first screen of an empty workspace walks through these three steps, and one button loads the dataset. Import, connectors and settings are built properly because they are the data layer made real, not decoration.
 
-- **Rules** (health thresholds, ranking branches against each other instead of against targets, what counts as lagging, minimum sample sizes, severity cut-offs in rupees, going-cold shares, recovery rates, how many best and weakest to show, which loss reasons are fixable) live in the database as one settings row each. Defaults are written on first start, one key can be reset, and a stored value that stops validating falls back to its own default only.
-- **Relative ranking exists because the sample targets are mis-scaled**: against targets every branch is "Act now", which tells nobody anything. Ranking branches against each other, best third green and worst third red, still says who to look at.
-- **Status names and colours** can be overridden; empty keeps the translated name and the theme colour.
-- **The Overview layout** (which cards, which headline numbers, their order and width) is saved the same way. Saved ids that no longer exist are ignored and new widgets appear at the end, so a release never needs a settings migration.
-- **Reports are descriptions, not SQL.** A report names a chart, a dimension, up to three field and aggregate pairs and filters. The server only accepts ids from a fixed list, builds a parameterised query from fixed fragments, runs it read-only with a five-second limit and a 100-row cap. Typed SQL would be more powerful and is deliberately left out until there is a read-only database role to run it under.
-- **Two measures on one chart share an axis.** A report mixing rupees and counts will look flat; make two reports or use the scatter.
+One more decision came early: every view is a link. Filters (period, branch, source, model) live in the address bar, so a CEO can send a colleague the exact screen on display.
 
-## Patterns and what the AI is given
+```mermaid
+flowchart TB
+    O["Overview<br/>headline, pacing, KPIs, actions"] --> B["Branches"]
+    B --> BP["Branch page"]
+    BP --> R["Rep page"]
+    R --> L["Lead list"]
+    O --> AC["Action Center<br/>ranked actions + patterns"]
+    O --> F["Funnel"]
+    O --> FC["Forecast"]
+    O --> CMP["Compare<br/>period vs period"]
+    O --> RK["Rankings"]
+    O --> RP["Reports<br/>build a custom chart"]
+    O --> AI["AI Assistant"]
+    S["Settings<br/>rules, colours, layout"] -.-> O
+```
 
-Repeating patterns are found by plain queries, not by the model: a branch whose lost deals concentrate on one reason far more than the group's, a lead source that brings leads but few deliveries, a model that is slow to deliver. Each reports how many past deals it rests on and a confidence from that number, the rupees at stake and recoverable, and a ranked plan keyed to the cause (financing losses get lenders and tenure; no response gets another channel). The model is handed these as facts so it can explain them, never to invent them. Seasonality is not claimed: the data covers seven months and the facts say so, and the page says a year of history is needed.
+## 3. What was built and why: phase by phase
 
-## Engineering choices
+The build ran in phases, each on its own branch and merged by pull request, so every step can be reviewed on its own. This is the order, with the reasoning at each step.
 
-- **Postgres, not Mongo.** The data is relational and the questions are aggregations. Plain SQL with an upsert path (`jsonb_to_recordset`, per-row fallback) loads the 740 rows of the sample, and re-importing never duplicates. Queries over 510 leads take 15-40 ms, so I did not add materialized views or a cache yet.
-- **NestJS + Fastify, with connectors.** A connector yields normalised rows; ingest validates them with Zod and saves them. JSON is one connector, Excel another; a REST connector to an ERP or DMS plugs into the same interface.
-- **Files never pass through the API.** The browser asks the API to sign an S3 multipart upload and PUTs each part itself; downloads are short-lived signed links. The API stays small and large files cost it nothing. Excel is read and written with a streaming reader and writer, in batches of 500, so memory stays flat.
-- **Jobs live in Postgres.** One in-process worker, progress polled every 2 seconds, interrupted jobs failed on restart. Enough for one box; a real queue (SQS) is the upgrade if the API scales out.
-- **Types end to end.** The client's API types are generated from the server's Swagger, errors carry a code the client translates, and every user-facing string is an i18n key, so there are no raw server messages on screen.
-- **ECharts, tree-shaken and lazy**, with colours read from the design tokens at draw time so charts follow light and dark.
-- **Deployment.** Client on Vercel. API as a Docker image built on a laptop and pushed to ECR, run on one EC2 box behind Caddy (automatic HTTPS), database on RDS in the same region, S3 for files. The EC2 role gives S3 access, so no AWS keys sit on the server.
-- **Tests.** 95 server tests (metrics, insights, ingest, files, jobs, import, export, forecast, settings, currency, AI) run against a throwaway Postgres; client tests cover screens, the import mapping, uploads, selection and export, formatting, and a check that all eight languages have every key.
+```mermaid
+flowchart LR
+    P1["1 Foundation<br/>repo, CI, design system,<br/>database, i18n"] --> P2["2 Analytics<br/>metrics, Overview,<br/>drill-down"]
+    P2 --> P3["3 Data in and out<br/>S3 upload, Excel import,<br/>exports, jobs"]
+    P3 --> P4["4 Intelligence<br/>Action Center,<br/>funnel, forecast"]
+    P4 --> P5["5 AI<br/>summaries and Q&A<br/>on computed facts"]
+    P5 --> P6["6 Deploy<br/>Vercel, EC2, RDS, S3"]
+    P6 --> P7["7 Product depth<br/>rules, layout, compare,<br/>rankings, reports, patterns"]
+```
 
-## Patterns in the data
+**Phase 1, foundation.** The boring parts came first, on purpose: a monorepo, TypeScript end to end, CI from the first commit, design tokens for every colour and size, and every user-facing string as a translation key from day one. Retrofitting any of these later costs far more than doing them first, and they let every later phase move quickly.
 
-- **One branch carries the problem.** Lakeside (Bangalore) delivered 6 cars from 79 leads (7.6%). The other branches deliver 31-47. All five of its reps convert at 5-11%, so it is a branch-wide process problem (follow-up and finance approvals), not one weak salesperson. At the group rate it would have sold about 19 more cars.
-- **A quarter of lost leads were avoidable.** 288 leads were lost, worth ₹69.7 Cr. 76 of them (₹17.7 Cr) were lost to "Financing not approved" or "Unresponsive after follow-up": reasons the dealership controls. The other reasons are spread evenly, which is why there is no single market story.
-- **The pipeline is going cold.** Of 62 open leads (₹15.2 Cr), 39 (₹9.2 Cr) have had no activity for a week. Several deals are past their expected close date.
-- **Deliveries run late.** 72 of 160 deliveries were late; the biggest single cause is the customer asking to change the date (18 cases), followed by logistics and allocation.
-- **The targets look mis-scaled.** They add up to about ₹313 Cr and 1,426 cars against ₹38.9 Cr and 160 delivered (about 12%). Rather than hide it, I show the numbers, cap the target-gap insight at "medium" so it cannot outrank actionable items, and say so on the Forecast. Someone should confirm the targets with the client.
-- **14 lost leads (all December) have no loss reason and no "lost" event.** Their status is the source of truth; their reason shows as "Unknown".
-- **Branch managers own no leads.** Rep views list the 25 sales officers.
+**Phase 2, analytics.** The metrics went into SQL on Postgres. The data is relational and the questions are aggregations, so a database is the right tool, and plain SQL kept the logic easy to read and test. This phase also produced the Overview built around the one-sentence headline, and the drill-down from group to branch to rep.
 
-## What needs data the import does not carry yet
+**Phase 3, data in and out.** A dashboard that shows only a fixed sample is a demo. The next question was whether a group could bring its own data, and the answer was a real import: the browser uploads straight to S3 in signed parts, a mapping step says which column is which, a dry run shows what would happen, and a background job loads the rows. Rows that fail come back as an Excel file with the reason for each, so they can be fixed and sent again. Exports work the same way in reverse.
 
-Response time and speed-to-lead, discounts and add-on revenue per car, finance approval by lender, test drives and calls per rep, orders against deliveries and cancellations, and stock and its age. None of these columns exist, so none is invented. The import is the place to add them; the rules, patterns and reports above pick up new fields through a short list in one file each.
+**Phase 4, intelligence.** Here the product moved from showing numbers to suggesting actions. Seven rules (lagging branch, overdue deals, stale leads, lagging rep, fixable losses, delivery delays, target gap) each carry a rupee value. The ranking puts urgency first and money second, because a deal that can still be saved today matters more than a gap that has already happened. The funnel highlights the loss reasons the dealership controls, and a 30-day forecast looks ahead.
 
-## What I would build next
+**Phase 5, AI.** Written summaries and a question box arrived with one firm rule: the model explains figures the server already computed and never calculates anything itself. Section 10 covers it briefly.
 
-1. **Import sets for branches, reps, targets and deliveries**, each with a template and a mapping, so a group can start from spreadsheets alone. Leads are done first because they carry the value.
+**Phase 6, deploy.** The client went to Vercel. The API runs as a Docker image on EC2 behind HTTPS, with the database on RDS and files in S3, all in one region. The EC2 role grants S3 access, so no AWS keys live on the server. The aim was a live link that behaves like production, not like a demo.
+
+**Phase 7, product depth.** Testing the first version showed that every dealership group judges itself differently, so nothing that sets a colour or raises an alert should be hard-coded. Settings now cover the business rules, status names and colours, and the Overview layout. Period comparison (this month against last month or last year), leaderboards for reps and branches, a guided report builder and repeating-pattern detection followed. A polish pass then covered responsive screens, a mobile navigation bar, formal wording and consistent dropdowns.
+
+## 4. How it works
+
+### The system
+
+```mermaid
+flowchart TB
+    subgraph Browser["Browser - Vercel"]
+        UI["React + Vite + Tailwind<br/>ECharts, 8 languages,<br/>light and dark"]
+    end
+
+    subgraph Server["API - Docker on EC2, HTTPS via Caddy"]
+        API["NestJS + Fastify<br/>typed REST, Swagger"]
+        MET["Metrics and insights<br/>plain SQL"]
+        ING["Ingest<br/>connectors, Zod validation"]
+        JOB["Job worker<br/>import and export"]
+        AIS["AI service<br/>facts, provider, check"]
+        SET["Settings and reports<br/>rules, layout, saved reports"]
+    end
+
+    DB[("Postgres on RDS")]
+    S3[("S3<br/>uploads, exports")]
+    LLM["Groq, then Gemini<br/>fallback"]
+
+    UI -->|"REST, generated types"| API
+    API --> MET --> DB
+    API --> ING --> DB
+    API --> JOB --> DB
+    JOB --> S3
+    UI -->|"signed multipart PUT"| S3
+    API --> SET --> DB
+    API --> AIS --> LLM
+    AIS -->|"facts only"| MET
+```
+
+### Importing a file
+
+Large files should not pass through the API, so the browser talks to S3 directly and the API only coordinates.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant A as API
+    participant S as S3
+    participant W as Job worker
+    participant D as Postgres
+
+    U->>B: choose Excel file
+    B->>A: request signed upload
+    A-->>B: signed part links
+    B->>S: upload parts directly
+    B->>A: inspect sheet, columns
+    U->>B: map columns, run dry run
+    B->>A: start import
+    A->>W: queue job
+    W->>S: stream file in batches of 500
+    W->>D: validate, upsert, record batch
+    W->>S: write rejected rows with reasons
+    B->>A: poll progress every 2 seconds
+    A-->>B: done, link to rejected rows
+```
+
+Re-importing the same file never duplicates data, because loading is an upsert.
+
+### From data to a ranked action
+
+```mermaid
+flowchart LR
+    D[("Leads, deliveries,<br/>events, targets")] --> R["Seven rules<br/>lagging branch, overdue deals,<br/>stale leads, lagging rep,<br/>fixable losses, delivery delays,<br/>target gap"]
+    R --> V["Rupees at stake<br/>and recoverable"]
+    V --> K["Ranked<br/>urgency tier, then rupees"]
+    K --> O["Action with owner,<br/>next step, evidence"]
+    D --> PT["Pattern queries<br/>loss concentration, weak source,<br/>slow model"] --> O
+```
+
+The Action Center shows a total at stake, deliberately called a ceiling: actions overlap, so the sum overstates. Beside it sits a realistic recoverable figure, each action's amount times a recovery rate the client sets. That is the number to plan with.
+
+### The report builder
+
+The goal was a Power-BI-style builder without the risk of raw SQL. A report is a description, never a query.
+
+```mermaid
+flowchart LR
+    U["User picks chart,<br/>group by, measures,<br/>filters"] --> C["Description<br/>not SQL"]
+    C --> W["Server checks every id<br/>against a fixed list"]
+    W --> Q["Parameterised read-only query<br/>5 s limit, 100 rows"]
+    Q --> CH["Bar, line, pie,<br/>scatter, table"]
+    CH --> S["Save, show on Overview"]
+```
+
+Free-text SQL would be more powerful. It stays held back until a read-only database role exists to run it under.
+
+## 5. What is built
+
+| Area          | What it gives the user                                                                                                                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Overview      | Headline, month pacing with projected landing, KPIs with change and target, running revenue against target, why revenue moved, rupee leaks, top actions, branch heatmap. Cards can be hidden and reordered |
+| Drill-down    | Branches, branch page, reps, rep page: the same views, scoped                                                                                                                                              |
+| Action Center | Ranked by urgency or by recoverable rupees, each with the amount, an owner and a next step; plus repeating patterns with the evidence behind them                                                          |
+| Compare       | Any two periods side by side by branch, rep, source or model                                                                                                                                               |
+| Rankings      | Sales leaderboard and best and weakest branches on revenue, cars, conversion or days to deliver                                                                                                            |
+| Reports       | Guided builder: chart, group by, measures, filters, correlation; saved reports can be shown on the Overview                                                                                                |
+| Funnel        | Where leads drop out and why they were lost                                                                                                                                                                |
+| Forecast      | Next 30 days from run-rate and from the stage-weighted open pipeline, plus two what-if sliders                                                                                                             |
+| Leads         | Search, filters, sort, select rows or everything matching, export to Excel or JSON                                                                                                                         |
+| Import        | Excel upload, column mapping, dry run, background job, rejected rows returned with reasons                                                                                                                 |
+| Settings      | Theme, language (8), display currency with live rates, stale-lead threshold, as-of date, business rules, status names and colours, Overview layout                                                         |
+
+## 6. Key product decisions and tradeoffs: trustworthy numbers
+
+A CEO who catches one wrong number stops trusting all of them, so these choices matter more than any feature.
+
+- **"Today" is the last day in the data (31 Dec 2025).** The first attempt used the real date, and every lead looked abandoned. It is now a setting, and the screen says "Data as of 31 Dec 2025".
+- **Money is shown in crore and lakh** (₹38.9 Cr), the way an Indian CEO reads it. Other currencies convert at a live rate, with a manual override.
+- **Conversion is a cohort rate:** of leads created in a period, the share delivered. The newest month is still maturing, so it looks worse than it will end up. Honesty won over a flattering rate.
+- **Targets are compared only when they can be.** Targets are per branch, so a view narrowed by rep, source or model shows no target instead of an invented one.
+- **Stale means no activity for 7 days,** and that is a setting. 39 of the 62 open leads qualify.
+- **The forecast is simple and labelled.** Run-rate from the last 90 days, and pipeline weighted by how often leads at the same stage ended delivered. The what-if panel says it is a scenario and writes its assumptions underneath.
+- **Delivered leads from an import get a delivery record,** because revenue comes from deliveries and a delivered lead without one would vanish from revenue.
+
+## 7. Making it the client's own
+
+Rules live in the database, one settings row each, with defaults written on first start.
+
+- **Business rules:** health thresholds, what counts as lagging, minimum sample sizes, severity cut-offs in rupees, recovery rates, how many best and weakest to show, which loss reasons are fixable.
+- **Relative ranking:** the sample targets are about ten times the actual sales, so against targets every branch reads "Act now", which tells nobody anything. Ranking branches against each other (best third green, worst third red) still says where to look, so it became an option.
+- **Status names, colours and the Overview layout** are saved the same way. Unknown saved ids are ignored and new widgets appear at the end, so a release never needs a settings migration.
+- **One key can be reset** to its default without touching the others.
+
+## 8. Engineering choices
+
+| Choice                       | Why                                                                                                                                                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Postgres, plain SQL          | Relational data and aggregation questions; queries over the sample take 15-40 ms, so no cache or materialized views were added                                                                         |
+| NestJS + Fastify, connectors | A connector yields normalised rows; Excel and JSON are two connectors, and a REST connector to a dealer system plugs into the same interface                                                           |
+| Files straight to S3         | The API stays small; download links are signed and expire                                                                                                                                              |
+| Jobs in Postgres             | One worker is enough for one box; SQS is the upgrade path                                                                                                                                              |
+| Types end to end             | Client types are generated from the server's Swagger; errors carry a code the client translates; every string is an i18n key                                                                           |
+| ECharts, loaded lazily       | Colours are read from design tokens at draw time, so charts follow light and dark                                                                                                                      |
+| Tests and CI                 | Server tests run against a throwaway Postgres; client tests cover screens, import, selection, export and a check that all eight languages have every key; CI runs format, types, lint, tests and build |
+
+## 9. Interesting patterns in the data
+
+Once the dashboard worked, running it on the supplied data surfaced things nobody had asked for.
+
+- **One branch carries the problem.** Lakeside (Bangalore) delivered 6 cars from 79 leads (7.6%) while the others deliver 31-47. All five of its reps convert at 5-11%, so this is a branch-wide process issue (follow-up and finance approvals), not one weak salesperson.
+- **A quarter of lost leads were avoidable.** Of 288 lost leads (₹69.7 Cr), 76 (₹17.7 Cr) were lost to "Financing not approved" or "Unresponsive after follow-up".
+- **The pipeline is going cold.** 39 of 62 open leads (₹9.2 Cr) have had no activity for a week, and several are past their expected close date.
+- **Deliveries run late.** 72 of 160 were late; the largest single cause is the customer changing the date (18 cases), then logistics and allocation.
+- **The targets look mis-scaled.** They total about ₹313 Cr against ₹38.9 Cr delivered. The numbers are shown as they are, the target-gap insight is capped at "medium" so it cannot outrank actionable items, and the Forecast flags it. It is worth confirming with the client.
+- **Some data quirks are visible, not hidden.** 14 December lost leads have no reason (shown as "Unknown"), and branch managers own no leads, so rep views list the 25 sales officers.
+
+## 10. How the AI is kept honest
+
+The model never queries data and never does arithmetic. The server hands it a compact pack of figures the dashboard already computed, and every number in an answer is checked against that pack afterwards; anything that does not match is flagged under the answer. No customer names or phone numbers leave the server. Groq is the first provider and Gemini the fallback, with caching and a rate cap so a free tier is enough.
+
+This is the first version of the intelligence layer. The next phases add a knowledge graph of how leads, reps, branches and reasons connect, and stronger checks on top of it, so answers can cite the path they came from.
+
+## 11. What was kept out on purpose
+
+- No login, as the brief says; the public deployment has the demo reset switched off.
+- One process and one database, with REST and a typed client. The brief's "real-time" is met by a connector model that can poll a dealer system, without streaming infrastructure the data size does not need.
+
+## 12. What comes next with more time
+
+1. **Import sets for branches, reps, targets and deliveries,** each with a template, so a group can start from spreadsheets alone.
 2. **Alerts where managers already are** (WhatsApp, email): "5 leads at Highway have gone quiet" as a message, not a dashboard visit.
-3. **Roles**: a branch manager sees their branch and their reps, a CEO sees all.
+3. **Roles:** a branch manager sees their branch and reps; a CEO sees everything.
 4. **Live connectors** to the dealer management system, so numbers refresh without a file.
-5. **Real queue and materialized views** if data or traffic grows (SQS for jobs, materialized monthly aggregates).
-6. **A knowledge-graph view of a lead's journey** (who touched it, where it stalled) once there is enough history to make it more than a picture.
-
-## How the AI is kept honest
-
-The model never queries data and never does arithmetic.
-
-- **Facts, not access.** The server builds one compact pack from what the dashboard already computes (KPIs, branches, reps, sources, funnel, ranked actions, forecast), with every figure pre-formatted the way it appears on screen ("₹38.9 Cr", "7.6%"). The model is told to copy figures exactly and to say so when the data does not answer a question.
-- **No customer data.** The pack has branches, reps and aggregates only; no customer names or phone numbers leave the server. A test checks this against the database.
-- **Checked afterwards.** Every number in the answer is compared with the pack. A figure the model could not have copied (a sum it worked out, or a slip) is listed under the answer as "check these figures". An answer can still be wrong in words, which is why every answer says what it was written from and when.
-- **Data caveats travel with the facts.** The pack tells the model that targets in this dataset are far above sales, so it does not call a branch a failure for missing them.
-- **Provider and cost control.** Groq first, Gemini as fallback, plain `fetch`, no SDK. Answers are cached for 10 minutes, there is a shared per-minute cap, and summaries are written only when someone asks, so a free tier is enough. With no key set, no AI screen appears at all.
-- **Model names are config, not code.** Free-tier model lineups change every few months. The defaults (`openai/gpt-oss-120b` on Groq, the `gemini-flash-latest` alias on Gemini) can be overridden in `.env`, and `GET /ai/models` lists what each key can use, so a retired name is a one-minute fix. A failed call returns the provider's own reason.
-- **Not streamed.** Answers arrive whole with a skeleton while they are written. Streaming is a later polish.
-
-## Things I chose not to do
-
-- No login (the brief says skip it), so the public deployment has the demo reset switched off.
-- No Redis, no microservices, no GraphQL: one process, one database, REST with a typed client.
-- No ERP "real-time" streaming. The brief says real-time in its title; the honest version of that is a connector that polls, which I listed above instead of faking.
+5. **Knowledge graph and deeper AI checks,** following a lead's journey (who touched it, where it stalled) once there is enough history.
+6. **New fields in the import:** response time, discounts and add-ons per car, finance approval by lender, test drives and calls per rep, stock age. The rules, patterns and reports pick up a new field through one short list each.
+7. **Scale when needed:** SQS for jobs and materialized monthly aggregates.
