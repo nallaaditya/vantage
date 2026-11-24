@@ -47,7 +47,7 @@ describe('App', () => {
             '/branches/B3',
         );
         expect(screen.getByText('Are we hitting the number?')).toBeInTheDocument();
-        expect(screen.getByText('Day 31 of 31')).toBeInTheDocument();
+        expect(screen.getByText(/Jun 2025 · Day 31 of 31/)).toBeInTheDocument();
         expect(screen.getByText('Why are we off?')).toBeInTheDocument();
         expect(screen.getByText('Where is the money leaking?')).toBeInTheDocument();
         expect(screen.getByText('Leads going cold')).toBeInTheDocument();

@@ -65,7 +65,7 @@ export function OverviewBody({
     ).widgets;
     const parts: Record<string, ReactNode> = {
         headline: <HeadlineCard data={data} />,
-        pace: data?.pacing ? <PacingCard pacing={data.pacing} /> : null,
+        pace: data?.pacing ? <PacingCard pacing={data.pacing} month={data.range.from} /> : null,
         kpis: (
             <div className="flex flex-col gap-2">
                 <KpiStrip overview={data} />

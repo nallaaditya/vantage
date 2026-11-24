@@ -1,6 +1,6 @@
 import { axisStyle, baseOption, type ChartTheme } from '@/design-system/charts/chartTheme';
 import type { Forecast } from '@/shared/api/types';
-import { formatMoney, formatMonth } from '@/shared/format';
+import { formatMoney, formatMonthYear } from '@/shared/format';
 
 /** Past months as solid bars, then one lighter bar for the next 30 days at the current run-rate. */
 export function forecastOption(
@@ -9,7 +9,7 @@ export function forecastOption(
     labels: { actual: string; outlook: string; next: string },
 ) {
     const axis = axisStyle(t);
-    const months = [...f.history.map((h) => formatMonth(h.month)), labels.next];
+    const months = [...f.history.map((h) => formatMonthYear(h.month)), labels.next];
     return {
         ...baseOption(t),
         tooltip: {
