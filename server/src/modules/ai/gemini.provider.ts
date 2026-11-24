@@ -21,9 +21,18 @@ export class GeminiProvider implements LlmProvider {
             },
             this.timeoutMs,
         );
-        const parts = (
-            body as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> }
-        ).candidates?.[0]?.content?.parts;
+        const candidate = (
+            body as {
+                candidates?: Array<{
+                    finishReason?: string;
+                    content?: { parts?: Array<{ text?: string }> };
+                }>;
+            }
+        ).candidates?.[0];
+        if (candidate?.finishReason === 'MAX_TOKENS') {
+            throw new LlmError('answer cut off at the token limit');
+        }
+        const parts = candidate?.content?.parts;
         const text = parts?.map((p) => p.text ?? '').join('');
         if (!text?.trim()) throw new LlmError('empty answer');
         return text.trim();

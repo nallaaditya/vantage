@@ -22,7 +22,8 @@ export interface Answer {
 
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const CACHE_MAX = 200;
-const MAX_TOKENS = 700;
+// Reasoning models spend part of this thinking before they write; too small a limit cuts the answer mid-sentence.
+const MAX_TOKENS = 2500;
 
 const rules = (
     language: LanguageCode,

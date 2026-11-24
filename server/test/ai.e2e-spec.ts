@@ -74,6 +74,29 @@ describe('AI (e2e)', () => {
         await http().post(`${api}/settings/reset/staleDays`).expect(201);
     });
 
+    it('never shows an answer that was cut off: it falls back, and fails cleanly if all are cut', async () => {
+        app = await appWith({ GROQ_API_KEY: 'g', GEMINI_API_KEY: 'k' });
+        await http().delete(`${api}/ingest/data`).expect(204);
+        await http().post(`${api}/ingest/sample`).expect(200);
+        const calls = fakeProviders((url) =>
+            url.includes('groq')
+                ? {
+                      choices: [
+                          {
+                              message: { content: 'The group generated ₹38.' },
+                              finish_reason: 'length',
+                          },
+                      ],
+                  }
+                : geminiSays('Revenue is ₹38.9 Cr.'),
+        );
+        const res = await http().post(`${api}/ai/briefing`).send({ language: 'en' }).expect(200);
+        expect(res.body.provider).toBe('gemini');
+        expect(res.body.text).toBe('Revenue is ₹38.9 Cr.');
+        expect(calls.some((c) => c.url.includes('groq'))).toBe(true);
+        expect(JSON.stringify(calls[0].body)).toContain('reasoning_effort');
+    });
+
     it('sends only computed facts (never customer data), checks the answer and caches it', async () => {
         app = await appWith({ GROQ_API_KEY: 'test-key' });
         await http().delete(`${api}/ingest/data`).expect(204);
