@@ -41,5 +41,17 @@
     "NETWORK_ERROR": "Cannot reach the server. Check your connection and try again.",
     "NO_DATA": "There is no data yet. Load a dataset to get started.",
     "FORBIDDEN": "You do not have permission to do that."
+  },
+  "health": {
+    "good": "On track",
+    "warn": "Watch",
+    "bad": "Act now",
+    "neutral": "No target"
+  },
+  "state": {
+    "errorTitle": "Could not load this",
+    "retry": "Try again",
+    "requestId": "Request id",
+    "loading": "Loading"
   }
 }
