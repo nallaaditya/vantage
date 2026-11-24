@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1260" viewBox="0 0 680 630" font-family="Helvetica, Arial, sans-serif">
+<rect width="680" height="630" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="40" y="22" font-size="16" font-weight="600" fill="#222">Vantage: deployed architecture</text>
+<rect x="40" y="50" width="150" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/><text x="115.0" y="70.16" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#444441">Vercel</text><text x="115.0" y="90.32" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">Static React app</text>
+<rect x="265" y="50" width="150" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="340.0" y="70.16" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#3C3489">Browser</text><text x="340.0" y="90.32" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#534AB7">React, ECharts</text>
+<line x1="190" y1="78" x2="263" y2="78" stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="40" y="150" width="600" height="340" rx="16" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="628" y="476" text-anchor="end" font-size="12" fill="#555">AWS ap-south-1 (Mumbai)</text>
+<rect x="55" y="180" width="400" height="100" rx="12" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="443" y="196" text-anchor="end" font-size="12" fill="#555">EC2 t3.small</text>
+<rect x="70" y="210" width="140" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="140.0" y="227.28" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#085041">Caddy</text><text x="140.0" y="244.56" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">Auto HTTPS</text>
+<rect x="290" y="210" width="150" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="365.0" y="227.28" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#085041">NestJS API</text><text x="365.0" y="244.56" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">Docker container</text>
+<rect x="500" y="210" width="120" height="48" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/><text x="560.0" y="227.28" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#444441">ECR</text><text x="560.0" y="244.56" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">API images</text>
+<rect x="90" y="360" width="170" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/><text x="175.0" y="380.16" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#633806">RDS PostgreSQL</text><text x="175.0" y="400.32" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#854F0B">Data, jobs, settings</text>
+<rect x="380" y="360" width="200" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/><text x="480.0" y="380.16" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#633806">S3 bucket</text><text x="480.0" y="400.32" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#854F0B">Uploads and exports</text>
+<rect x="255" y="515" width="170" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/><text x="340.0" y="535.16" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#444441">Exchange-rate API</text><text x="340.0" y="555.32" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5F5E5A">open.er-api.com</text>
+<path d="M340 106 L340 138 L140 138 L140 208" stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<line x1="210" y1="234" x2="288" y2="234" stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<line x1="500" y1="234" x2="457" y2="234" stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M310 258 L310 320 L175 320 L175 358" stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M420 258 L420 320 L480 320 L480 358" stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M365 258 L365 513" stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M415 78 L650 78 L650 388 L582 388" stroke="#444" stroke-width="1.5" fill="none" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<line x1="40" y1="600" x2="80" y2="600" stroke="#444" stroke-width="1.5" fill="none"/>
+<text x="90" y="604" font-size="12" fill="#444">API call over HTTPS</text>
+<line x1="230" y1="600" x2="270" y2="600" stroke="#444" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<text x="280" y="604" font-size="12" fill="#444">File to or from S3 with a signed link</text>
+</svg>
