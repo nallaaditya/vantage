@@ -2,7 +2,7 @@
 
 Dealership performance dashboard: what is healthy, what is not, and what to do next. Built for the Industrial IQ take-home.
 
-> Status: dashboard, drill-down, Action Center, Funnel, Forecast, Leads explorer, Excel import, exports, Downloads, Settings and eight languages and AI summaries are built. Design and trade-offs are in [DECISIONS.md](DECISIONS.md).
+> Status: dashboard, drill-down, Action Center with repeating patterns, Funnel, Forecast, Compare, rankings, a report builder, Leads explorer, Excel import, exports, Downloads, configurable rules, status colours and Overview layout, eight languages and AI summaries are built. Design and trade-offs are in [DECISIONS.md](DECISIONS.md).
 
 ## Layout
 
@@ -31,20 +31,22 @@ pnpm dev:client                         # http://localhost:5173
 
 ## Screens
 
-| Screen                | What it answers                                                                                      |
-| --------------------- | ---------------------------------------------------------------------------------------------------- |
-| First run             | Empty workspace: three-step story (data, analytics, intelligence) and one button to load the dataset |
-| Overview              | One-line headline, six KPIs with change and target, monthly revenue, top actions, branch league      |
-| Branches, Branch page | Compare branches; one branch's KPIs, reps and funnel                                                 |
-| Reps, Rep page        | Sales officers ranked; one rep's KPIs and funnel                                                     |
-| Funnel                | Where leads drop out and why they were lost (fixable reasons highlighted)                            |
-| Action Center         | Every ranked action with rupees at stake and a next step                                             |
-| Forecast              | Next 30 days from run-rate and the stage-weighted pipeline, per branch, plus what-if sliders         |
-| Leads                 | Search, filters, infinite scroll, select rows or everything matching, export to Excel or JSON        |
-| Import                | Excel to S3 in signed parts, column mapping wizard, dry run, background job, rejected rows as Excel  |
-| Downloads             | Exports and rejected-rows files, with progress, kept 7 days                                          |
-| AI Assistant          | Ask questions in plain words; AI summary cards on Overview, Branch and Rep pages                     |
-| Settings              | Theme, language (8), display currency with live rates, stale-lead days, as-of date                   |
+| Screen                | What it answers                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| First run             | Empty workspace: three-step story (data, analytics, intelligence) and one button to load the dataset                      |
+| Overview              | This month: headline, pacing, KPIs, running revenue vs target, why revenue moved, rupee leaks, actions, branch exceptions |
+| Branches, Branch page | Compare branches; one branch's KPIs, reps and funnel                                                                      |
+| Reps, Rep page        | Sales officers ranked; one rep's KPIs and funnel                                                                          |
+| Funnel                | Where leads drop out and why they were lost (fixable reasons highlighted)                                                 |
+| Action Center         | Every ranked action with rupees at stake and a next step                                                                  |
+| Forecast              | Next 30 days from run-rate and the stage-weighted pipeline, per branch, plus what-if sliders                              |
+| Leads                 | Search, filters, infinite scroll, select rows or everything matching, export to Excel or JSON                             |
+| Import                | Excel to S3 in signed parts, column mapping wizard, dry run, background job, rejected rows as Excel                       |
+| Downloads             | Exports and rejected-rows files, with progress, kept 7 days                                                               |
+| AI Assistant          | Ask questions in plain words; AI summary cards on Overview, Branch and Rep pages                                          |
+| Compare               | Any two periods side by side by branch, rep, source or model; says so when a period has no data                           |
+| Reports               | Build charts and tables (bar, line, pie, scatter with correlation, table); show saved ones on the Overview                |
+| Settings              | Theme, language (8), currency, stale-lead days, as-of date, business rules, status colours, Overview layout               |
 
 Filters (period, branch, source, model) are in the address bar, so any view can be shared as a link.
 Client API types are generated from the server's Swagger: `pnpm --filter client gen:api` (server running).
@@ -61,7 +63,9 @@ Client API types are generated from the server's Swagger: `pnpm --filter client 
 | `GET /api/v1/metrics/meta`                                            | Filter options and date bounds                                                |
 | `GET /api/v1/metrics/overview`                                        | KPIs, trend, branch league, headline. Add `branchId` or `repId` to drill down |
 | `GET /api/v1/metrics/reps`, `/funnel`                                 | Rep ranking; funnel and loss reasons                                          |
-| `GET /api/v1/insights`                                                | Ranked actions with rupees at stake                                           |
+| `GET /api/v1/metrics/rank`, `/compare`                                | Ranked branches, reps, sources or models; two periods side by side            |
+| `GET /api/v1/insights`, `/insights/patterns`                          | Ranked actions with rupees at stake; repeating patterns with a plan           |
+| `/api/v1/reports` (`/catalog`, `/preview`, CRUD, `/:id/result`)       | Report builder: whitelisted descriptions, never raw SQL                       |
 | `GET /api/v1/forecast`                                                | 30-day outlook: run-rate, weighted pipeline, per branch                       |
 | `GET /api/v1/leads`                                                   | Filtered, sorted, paged leads                                                 |
 | `POST /api/v1/files/uploads` (+ `/complete`)                          | Start and finish a signed multipart upload to S3                              |
@@ -69,7 +73,7 @@ Client API types are generated from the server's Swagger: `pnpm --filter client 
 | `POST /api/v1/exports/leads`                                          | Export leads (all matching, or selected ids) as a job                         |
 | `GET /api/v1/jobs`, `/jobs/:id`, `/jobs/:id/download`                 | Job list, progress, signed download link                                      |
 | `GET /api/v1/ai/status`, `POST /ai/briefing`, `/ai/ask`               | AI summaries and questions, answered from computed facts only                 |
-| `GET/PUT /api/v1/settings`                                            | Account settings (stale days, as-of date, manual exchange rates)              |
+| `GET/PUT /api/v1/settings`, `POST /settings/reset/:key`               | Account settings: stale days, as-of date, rates, rules, appearance, layout    |
 | `GET /api/v1/currency/rates`                                          | Live exchange rates from rupees, cached 12 hours                              |
 
 Filters on the metrics endpoints: `from`, `to`, `asOf`, `branchId`, `repId`, `source`, `model`, `staleDays`.
