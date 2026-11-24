@@ -1,20 +1,35 @@
 import { Route, Routes } from 'react-router-dom';
 import { NAV_ITEMS } from '@/config/routes';
+import { BranchPage } from '@/features/branches/BranchPage';
+import { BranchesPage } from '@/features/branches/BranchesPage';
+import { FunnelPage } from '@/features/funnel/FunnelPage';
+import { ActionsPage } from '@/features/insights/ActionsPage';
+import { OverviewPage } from '@/features/overview/OverviewPage';
+import { RepPage } from '@/features/reps/RepPage';
+import { RepsPage } from '@/features/reps/RepsPage';
+import { DataGate } from './DataGate';
 import { AppShell } from './layout/AppShell';
 import { PlaceholderPage } from './pages/PlaceholderPage';
+
+/** Screens that exist; the rest of the menu shows a placeholder until its phase. */
+const BUILT = new Set(['/', '/actions', '/branches', '/reps', '/funnel']);
 
 export function App() {
     return (
         <Routes>
             <Route element={<AppShell />}>
-                {NAV_ITEMS.map((item) => (
-                    <Route
-                        key={item.path}
-                        index={item.path === '/'}
-                        path={item.path === '/' ? undefined : item.path}
-                        element={<PlaceholderPage />}
-                    />
-                ))}
+                <Route element={<DataGate />}>
+                    <Route index element={<OverviewPage />} />
+                    <Route path="/actions" element={<ActionsPage />} />
+                    <Route path="/branches" element={<BranchesPage />} />
+                    <Route path="/branches/:id" element={<BranchPage />} />
+                    <Route path="/reps" element={<RepsPage />} />
+                    <Route path="/reps/:id" element={<RepPage />} />
+                    <Route path="/funnel" element={<FunnelPage />} />
+                    {NAV_ITEMS.filter((i) => !BUILT.has(i.path)).map((item) => (
+                        <Route key={item.path} path={item.path} element={<PlaceholderPage />} />
+                    ))}
+                </Route>
                 <Route path="*" element={<PlaceholderPage />} />
             </Route>
         </Routes>
