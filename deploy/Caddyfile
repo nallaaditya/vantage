@@ -1,0 +1,5 @@
+# Caddy asks Let's Encrypt for a certificate for this name on first start (ports 80 and 443 must be open).
+{$API_HOST} {
+    encode zstd gzip
+    reverse_proxy api:3000
+}

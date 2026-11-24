@@ -2,14 +2,15 @@
 
 Dealership performance dashboard: what is healthy, what is not, and what to do next. Built for the Industrial IQ take-home.
 
-> Status: **Phase 2** (dashboard UI). First-run data load, Overview, branch and rep drill-down, Funnel and Action Center are built. Leads explorer, import wizard, exports, forecast, settings and AI come next.
+> Status: dashboard, drill-down, Action Center, Funnel, Forecast, Leads explorer, Excel import, exports, Downloads, Settings and eight languages are built. AI briefings come last. Design and trade-offs are in [DECISIONS.md](DECISIONS.md).
 
 ## Layout
 
 ```
 client/   React + Vite + TypeScript + Tailwind (design tokens in src/design-system/tokens.css)
 server/   NestJS 11 + Fastify + TypeScript (Swagger at /docs)
-docs/     prerequisites, architecture notes
+deploy/   compose file, Caddyfile and script that run on the EC2 box
+docs/     AWS setup, deploy steps, data notes, prerequisites
 ```
 
 ## Requirements
@@ -38,23 +39,36 @@ pnpm dev:client                         # http://localhost:5173
 | Reps, Rep page        | Sales officers ranked; one rep's KPIs and funnel                                                     |
 | Funnel                | Where leads drop out and why they were lost (fixable reasons highlighted)                            |
 | Action Center         | Every ranked action with rupees at stake and a next step                                             |
+| Forecast              | Next 30 days from run-rate and the stage-weighted pipeline, per branch, plus what-if sliders         |
+| Leads                 | Search, filters, infinite scroll, select rows or everything matching, export to Excel or JSON        |
+| Import                | Excel to S3 in signed parts, column mapping wizard, dry run, background job, rejected rows as Excel  |
+| Downloads             | Exports and rejected-rows files, with progress, kept 7 days                                          |
+| Settings              | Theme, language (8), display currency with live rates, stale-lead days, as-of date                   |
 
 Filters (period, branch, source, model) are in the address bar, so any view can be shared as a link.
 Client API types are generated from the server's Swagger: `pnpm --filter client gen:api` (server running).
 
 ## API (Swagger at `/docs`)
 
-| Endpoint                                    | Purpose                                                                       |
-| ------------------------------------------- | ----------------------------------------------------------------------------- |
-| `GET /api/v1/health`                        | App and database status                                                       |
-| `GET /api/v1/ingest/status`                 | Is there data, and when was it last imported                                  |
-| `POST /api/v1/ingest/sample`                | Load the assignment dataset (safe to repeat)                                  |
-| `GET /api/v1/ingest/connectors`, `/batches` | Data sources and import history                                               |
-| `DELETE /api/v1/ingest/data`                | Demo reset (blocked when `ALLOW_DATA_RESET=false`)                            |
-| `GET /api/v1/metrics/meta`                  | Filter options and date bounds                                                |
-| `GET /api/v1/metrics/overview`              | KPIs, trend, branch league, headline. Add `branchId` or `repId` to drill down |
-| `GET /api/v1/metrics/reps`, `/funnel`       | Rep ranking; funnel and loss reasons                                          |
-| `GET /api/v1/insights`                      | Ranked actions with rupees at stake                                           |
+| Endpoint                                                              | Purpose                                                                       |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `GET /api/v1/health`                                                  | App and database status                                                       |
+| `GET /api/v1/ingest/status`                                           | Is there data, and when was it last imported                                  |
+| `POST /api/v1/ingest/sample`                                          | Load the assignment dataset (safe to repeat)                                  |
+| `GET /api/v1/ingest/connectors`, `/batches`                           | Data sources and import history                                               |
+| `DELETE /api/v1/ingest/data`                                          | Demo reset (blocked when `ALLOW_DATA_RESET=false`)                            |
+| `GET /api/v1/metrics/meta`                                            | Filter options and date bounds                                                |
+| `GET /api/v1/metrics/overview`                                        | KPIs, trend, branch league, headline. Add `branchId` or `repId` to drill down |
+| `GET /api/v1/metrics/reps`, `/funnel`                                 | Rep ranking; funnel and loss reasons                                          |
+| `GET /api/v1/insights`                                                | Ranked actions with rupees at stake                                           |
+| `GET /api/v1/forecast`                                                | 30-day outlook: run-rate, weighted pipeline, per branch                       |
+| `GET /api/v1/leads`                                                   | Filtered, sorted, paged leads                                                 |
+| `POST /api/v1/files/uploads` (+ `/complete`)                          | Start and finish a signed multipart upload to S3                              |
+| `GET /api/v1/imports/fields`, `POST /inspect`, `/preview`, `/imports` | Excel import: fields, read the workbook, dry run, start the job               |
+| `POST /api/v1/exports/leads`                                          | Export leads (all matching, or selected ids) as a job                         |
+| `GET /api/v1/jobs`, `/jobs/:id`, `/jobs/:id/download`                 | Job list, progress, signed download link                                      |
+| `GET/PUT /api/v1/settings`                                            | Account settings (stale days, as-of date, manual exchange rates)              |
+| `GET /api/v1/currency/rates`                                          | Live exchange rates from rupees, cached 12 hours                              |
 
 Filters on the metrics endpoints: `from`, `to`, `asOf`, `branchId`, `repId`, `source`, `model`, `staleDays`.
 See `docs/data-notes.md` for how each number is defined.
@@ -81,8 +95,10 @@ docker run --rm -p 3000:3000 --network vantage_default \
   -e DATABASE_URL=postgresql://vantage:vantage@vantage-db:5432/vantage vantage-api:dev
 ```
 
-Runs as a non-root user and applies migrations at startup. Pushing to ECR is in `docs/prerequisites.md`.
+Runs as a non-root user and applies migrations at startup. Pushing to ECR and running it on EC2 is in `docs/deploy.md`.
 
-## Deployment (planned)
+## Deployment
 
-Client on Vercel. API as a Docker image pushed to AWS ECR and run on EC2 behind Caddy (HTTPS). Database on AWS RDS PostgreSQL. Files in S3 with signed multipart upload and signed download links. See `docs/prerequisites.md`.
+Client on Vercel. API as a Docker image pushed to AWS ECR and run on EC2 behind Caddy (HTTPS). Database on AWS RDS PostgreSQL. Files in S3 with signed multipart upload and signed download links. Create the AWS pieces with `docs/aws-setup.md`, then follow `docs/deploy.md`.
+
+Uploads need `S3_BUCKET` in `server/.env`; without it the rest of the app works and uploads answer with a clear "storage not set up" message.

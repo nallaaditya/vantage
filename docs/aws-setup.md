@@ -351,8 +351,8 @@ The answer must be `EC2_IP`.
 3. Settings on the import screen:
    - **Root Directory:** `client`
    - Framework preset: **Vite** (auto)
-   - Build command and output: leave the defaults (I will add a `vercel.json` with the SPA rewrite so deep links such as `/branches/B3` do not 404)
-   - **Environment variables:** `VITE_API_URL` = `https://vantage-aditya.duckdns.org/api/v1`
+   - Build command and output: leave the defaults (`client/vercel.json` already has the SPA rewrite so deep links such as `/branches/B3` do not 404)
+   - **Environment variables:** `VITE_API_URL` = `https://vantage-aditya.duckdns.org` (just the host: the app adds `/api/v1` itself)
 4. Deploy. It may fail on the first try if the API address is not reachable yet; that is fine, the website still builds.
 5. Copy the production URL (`https://YOUR-APP.vercel.app`).
 6. Go back to **S3 CORS (1.2)** and put this exact URL in `AllowedOrigins`.
