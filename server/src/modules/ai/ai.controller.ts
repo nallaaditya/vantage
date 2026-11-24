@@ -16,6 +16,12 @@ export class AiController {
         return this.ai.status();
     }
 
+    @Get('models')
+    @ApiOperation({ summary: 'Models each configured key can use (to fix a wrong model name)' })
+    models() {
+        return this.ai.models();
+    }
+
     @Post('briefing')
     @HttpCode(HttpStatus.OK)
     @ApiOperation({

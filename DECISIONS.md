@@ -79,6 +79,7 @@ The model never queries data and never does arithmetic.
 - **Checked afterwards.** Every number in the answer is compared with the pack. A figure the model could not have copied (a sum it worked out, or a slip) is listed under the answer as "check these figures". An answer can still be wrong in words, which is why every answer says what it was written from and when.
 - **Data caveats travel with the facts.** The pack tells the model that targets in this dataset are far above sales, so it does not call a branch a failure for missing them.
 - **Provider and cost control.** Groq first, Gemini as fallback, plain `fetch`, no SDK. Answers are cached for 10 minutes, there is a shared per-minute cap, and summaries are written only when someone asks, so a free tier is enough. With no key set, no AI screen appears at all.
+- **Model names are config, not code.** Free-tier model lineups change every few months. The defaults (`openai/gpt-oss-120b` on Groq, the `gemini-flash-latest` alias on Gemini) can be overridden in `.env`, and `GET /ai/models` lists what each key can use, so a retired name is a one-minute fix. A failed call returns the provider's own reason.
 - **Not streamed.** Answers arrive whole with a skeleton while they are written. Streaming is a later polish.
 
 ## Things I chose not to do

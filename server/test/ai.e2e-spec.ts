@@ -133,6 +133,11 @@ describe('AI (e2e)', () => {
         fakeProviders(() => 'fail');
         const down = await http().post(`${api}/ai/ask`).send({ question: 'And now?' }).expect(502);
         expect(down.body.error.code).toBe('AI_UNAVAILABLE');
+        expect(down.body.error.details).toEqual([
+            { provider: 'groq', model: 'openai/gpt-oss-120b', reason: 'HTTP 500' },
+            { provider: 'gemini', model: 'gemini-flash-latest', reason: 'HTTP 500' },
+        ]);
+        expect(JSON.stringify(down.body)).not.toContain('"a"');
     });
 
     it('limits how many model calls can be made per minute', async () => {
@@ -148,5 +153,62 @@ describe('AI (e2e)', () => {
         expect(res.body.error.code).toBe('RATE_LIMITED');
         // a repeat of a cached question costs no model call
         await http().post(`${api}/ai/ask`).send({ question: 'second question' }).expect(200);
+    });
+
+    it('lists usable model names and reports a rejected model with the provider reason', async () => {
+        app = await appWith({ GROQ_API_KEY: 'a', GEMINI_API_KEY: 'b' });
+        await http().post(`${api}/ingest/sample`).expect(200);
+        global.fetch = jest.fn(async (input: string | URL) => {
+            const url = String(input);
+            if (url.endsWith('/openai/v1/models')) {
+                return new Response(
+                    JSON.stringify({ data: [{ id: 'openai/gpt-oss-20b' }, { id: 'a-model' }] }),
+                );
+            }
+            if (url.includes('/v1beta/models?')) {
+                return new Response(
+                    JSON.stringify({
+                        models: [
+                            {
+                                name: 'models/gemini-x',
+                                supportedGenerationMethods: ['generateContent'],
+                            },
+                            {
+                                name: 'models/embed-x',
+                                supportedGenerationMethods: ['embedContent'],
+                            },
+                        ],
+                    }),
+                );
+            }
+            return new Response(
+                JSON.stringify({ error: { message: 'The model `old` does not exist' } }),
+                {
+                    status: 404,
+                },
+            );
+        }) as typeof fetch;
+
+        const models = await http().get(`${api}/ai/models`).expect(200);
+        expect(models.body).toEqual([
+            {
+                provider: 'groq',
+                using: 'openai/gpt-oss-120b',
+                available: ['a-model', 'openai/gpt-oss-20b'],
+                error: null,
+            },
+            {
+                provider: 'gemini',
+                using: 'gemini-flash-latest',
+                available: ['gemini-x'],
+                error: null,
+            },
+        ]);
+
+        const res = await http()
+            .post(`${api}/ai/ask`)
+            .send({ question: 'Anything at all?' })
+            .expect(502);
+        expect(res.body.error.details[0].reason).toBe('HTTP 404 The model `old` does not exist');
     });
 });

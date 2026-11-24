@@ -70,6 +70,29 @@ export class AiService {
         };
     }
 
+    /** What each configured key can use right now, so a wrong model name is fixed by copying one from here. */
+    async models() {
+        return Promise.all(
+            this.providers.map(async (p) => {
+                try {
+                    return {
+                        provider: p.id,
+                        using: p.model,
+                        available: await p.listModels(),
+                        error: null,
+                    };
+                } catch (err) {
+                    return {
+                        provider: p.id,
+                        using: p.model,
+                        available: [],
+                        error: (err as Error).message,
+                    };
+                }
+            }),
+        );
+    }
+
     briefing(scope: Scope, language: LanguageCode): Promise<Answer> {
         return this.answer(
             scope,
@@ -113,6 +136,7 @@ export class AiService {
         const system = `${rules(language)}\n\nFACTS:\n${factsJson}`;
         const user = task.replace('{scope}', pack.scopeLabel);
 
+        const failures: Array<{ provider: string; model: string; reason: string }> = [];
         for (const provider of this.providers) {
             try {
                 const text = await provider.complete({ system, user, maxTokens: MAX_TOKENS });
@@ -130,10 +154,12 @@ export class AiService {
                 this.remember(key, value);
                 return value;
             } catch (err) {
-                this.logger.warn(`${provider.id} failed: ${(err as Error).message}`);
+                const reason = (err as Error).message;
+                this.logger.warn(`${provider.id} (${provider.model}) failed: ${reason}`);
+                failures.push({ provider: provider.id, model: provider.model, reason });
             }
         }
-        throw new ApiException(ErrorCode.AI_UNAVAILABLE, HttpStatus.BAD_GATEWAY);
+        throw new ApiException(ErrorCode.AI_UNAVAILABLE, HttpStatus.BAD_GATEWAY, failures);
     }
 
     /** Sliding one-minute window shared by everyone, so a burst cannot burn the free quota. */

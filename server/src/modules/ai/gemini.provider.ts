@@ -1,4 +1,4 @@
-import { LlmError, LlmProvider, LlmRequest, postJson } from './llm.provider';
+import { getJson, LlmError, LlmProvider, LlmRequest, postJson } from './llm.provider';
 
 /** Google Gemini through the REST API; the key travels in a header, never in the URL. */
 export class GeminiProvider implements LlmProvider {
@@ -27,5 +27,20 @@ export class GeminiProvider implements LlmProvider {
         const text = parts?.map((p) => p.text ?? '').join('');
         if (!text?.trim()) throw new LlmError('empty answer');
         return text.trim();
+    }
+
+    async listModels(): Promise<string[]> {
+        const body = await getJson(
+            'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
+            { 'x-goog-api-key': this.apiKey },
+            this.timeoutMs,
+        );
+        const models =
+            (body.models as
+                Array<{ name: string; supportedGenerationMethods?: string[] }> | undefined) ?? [];
+        return models
+            .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
+            .map((m) => m.name.replace(/^models\//, ''))
+            .sort();
     }
 }

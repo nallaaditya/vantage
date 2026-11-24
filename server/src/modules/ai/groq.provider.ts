@@ -1,4 +1,4 @@
-import { LlmError, LlmProvider, LlmRequest, postJson } from './llm.provider';
+import { getJson, LlmError, LlmProvider, LlmRequest, postJson } from './llm.provider';
 
 /** Groq serves open models over an OpenAI-compatible API, with a free tier. */
 export class GroqProvider implements LlmProvider {
@@ -29,5 +29,14 @@ export class GroqProvider implements LlmProvider {
             ?.message?.content;
         if (!text?.trim()) throw new LlmError('empty answer');
         return text.trim();
+    }
+
+    async listModels(): Promise<string[]> {
+        const body = await getJson(
+            'https://api.groq.com/openai/v1/models',
+            { Authorization: `Bearer ${this.apiKey}` },
+            this.timeoutMs,
+        );
+        return ((body.data as Array<{ id: string }> | undefined) ?? []).map((m) => m.id).sort();
     }
 }
