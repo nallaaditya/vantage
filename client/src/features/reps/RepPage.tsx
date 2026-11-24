@@ -41,7 +41,7 @@ export function RepPage() {
                 <p className="text-xs text-muted">{t('reps.noTarget')}</p>
             </div>
 
-            <OverviewBody query={query} showLeague={false} hideBranchFilter />
+            <OverviewBody query={query} showLeague={false} hideBranchFilter scope={{ repId: id }} />
 
             <section className="flex flex-col gap-2">
                 <CardHeader title={t('branches.funnel')} />

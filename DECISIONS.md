@@ -49,7 +49,7 @@ The Action Center ranks by **urgency tier first, then rupees**, because a deal t
 - **Types end to end.** The client's API types are generated from the server's Swagger, errors carry a code the client translates, and every user-facing string is an i18n key, so there are no raw server messages on screen.
 - **ECharts, tree-shaken and lazy**, with colours read from the design tokens at draw time so charts follow light and dark.
 - **Deployment.** Client on Vercel. API as a Docker image built on a laptop and pushed to ECR, run on one EC2 box behind Caddy (automatic HTTPS), database on RDS in the same region, S3 for files. The EC2 role gives S3 access, so no AWS keys sit on the server.
-- **Tests.** 87 server tests (metrics, insights, ingest, files, jobs, import, export, forecast, settings, currency) run against a throwaway Postgres; client tests cover screens, the import mapping, uploads, selection and export, formatting, and a check that all eight languages have every key.
+- **Tests.** 95 server tests (metrics, insights, ingest, files, jobs, import, export, forecast, settings, currency, AI) run against a throwaway Postgres; client tests cover screens, the import mapping, uploads, selection and export, formatting, and a check that all eight languages have every key.
 
 ## Patterns in the data
 
@@ -63,13 +63,24 @@ The Action Center ranks by **urgency tier first, then rupees**, because a deal t
 
 ## What I would build next
 
-1. **AI briefings and "ask your data"** (Groq with Gemini as fallback), grounded only on the numbers computed here and never sending customer names, so every sentence can be traced to a metric. Deliberately last: the numbers have to be right before a model talks about them.
-2. **Import sets for branches, reps, targets and deliveries**, each with a template and a mapping, so a group can start from spreadsheets alone. Leads are done first because they carry the value.
-3. **Alerts where managers already are** (WhatsApp, email): "5 leads at Highway have gone quiet" as a message, not a dashboard visit.
-4. **Roles**: a branch manager sees their branch and their reps, a CEO sees all.
-5. **Live connectors** to the dealer management system, so numbers refresh without a file.
-6. **Real queue and materialized views** if data or traffic grows (SQS for jobs, materialized monthly aggregates).
-7. **A knowledge-graph view of a lead's journey** (who touched it, where it stalled) once there is enough history to make it more than a picture.
+1. **Import sets for branches, reps, targets and deliveries**, each with a template and a mapping, so a group can start from spreadsheets alone. Leads are done first because they carry the value.
+2. **Alerts where managers already are** (WhatsApp, email): "5 leads at Highway have gone quiet" as a message, not a dashboard visit.
+3. **Roles**: a branch manager sees their branch and their reps, a CEO sees all.
+4. **Live connectors** to the dealer management system, so numbers refresh without a file.
+5. **Real queue and materialized views** if data or traffic grows (SQS for jobs, materialized monthly aggregates).
+6. **A knowledge-graph view of a lead's journey** (who touched it, where it stalled) once there is enough history to make it more than a picture.
+
+## How the AI is kept honest
+
+The model never queries data and never does arithmetic.
+
+- **Facts, not access.** The server builds one compact pack from what the dashboard already computes (KPIs, branches, reps, sources, funnel, ranked actions, forecast), with every figure pre-formatted the way it appears on screen ("₹38.9 Cr", "7.6%"). The model is told to copy figures exactly and to say so when the data does not answer a question.
+- **No customer data.** The pack has branches, reps and aggregates only; no customer names or phone numbers leave the server. A test checks this against the database.
+- **Checked afterwards.** Every number in the answer is compared with the pack. A figure the model could not have copied (a sum it worked out, or a slip) is listed under the answer as "check these figures". An answer can still be wrong in words, which is why every answer says what it was written from and when.
+- **Data caveats travel with the facts.** The pack tells the model that targets in this dataset are far above sales, so it does not call a branch a failure for missing them.
+- **Provider and cost control.** Groq first, Gemini as fallback, plain `fetch`, no SDK. Answers are cached for 10 minutes, there is a shared per-minute cap, and summaries are written only when someone asks, so a free tier is enough. With no key set, no AI screen appears at all.
+- **Model names are config, not code.** Free-tier model lineups change every few months. The defaults (`openai/gpt-oss-120b` on Groq, the `gemini-flash-latest` alias on Gemini) can be overridden in `.env`, and `GET /ai/models` lists what each key can use, so a retired name is a one-minute fix. A failed call returns the provider's own reason.
+- **Not streamed.** Answers arrive whole with a skeleton while they are written. Streaming is a later polish.
 
 ## Things I chose not to do
 

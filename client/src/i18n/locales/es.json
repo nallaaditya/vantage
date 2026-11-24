@@ -47,7 +47,9 @@
     "FILE_UNREADABLE": "No pudimos leer ese archivo. Sube un archivo Excel (.xlsx) válido.",
     "MAPPING_INVALID": "La asignación de columnas tiene un problema. Revisa los campos resaltados.",
     "JOB_NOT_READY": "Ese archivo todavía no está listo.",
-    "UNSUPPORTED_FILE": "Elige un archivo Excel (.xlsx)."
+    "UNSUPPORTED_FILE": "Elige un archivo Excel (.xlsx).",
+    "AI_NOT_CONFIGURED": "El asistente de IA aún no está activado en este servidor.",
+    "AI_UNAVAILABLE": "El servicio de IA no respondió. Inténtalo de nuevo en un momento."
   },
   "health": {
     "good": "En camino",
@@ -534,6 +536,33 @@
       "split": "{{winBack}} de leads recuperados, {{conversion}} de mayor conversión",
       "share": "Eso es un {{pct}} más sobre el ritmo actual.",
       "assumptions": "Un escenario, no una predicción. Los leads recuperados se valoran por el valor de su operación (financiación no aprobada, sin respuesta tras el seguimiento). Las conversiones adicionales se valoran por el ingreso medio de cada auto entregado. Ambos usan el ritmo de todo el periodo de datos, llevado a 30 días."
+    }
+  },
+  "ai": {
+    "title": "Asistente de IA",
+    "subtitle": "Pregunta sobre tu concesionario con palabras sencillas. Las respuestas solo usan las cifras que esta aplicación ya calcula.",
+    "try": "Prueba a preguntar",
+    "suggest": {
+      "worst": "¿Qué sucursal necesita más ayuda y por qué?",
+      "fixable": "¿Cuántas ventas perdimos por motivos corregibles?",
+      "cold": "¿Qué leads se están enfriando y quién los lleva?",
+      "source": "¿Qué origen de leads convierte mejor?"
+    },
+    "placeholder": "Haz una pregunta sobre tus datos",
+    "send": "Preguntar",
+    "thinking": "Preparando la respuesta",
+    "disclaimer": "La IA puede leer mal las cifras. Las cifras que no se encuentran en los datos se marcan. Los nombres y teléfonos de clientes nunca se envían al modelo.",
+    "off": {
+      "title": "La IA no está activada",
+      "hint": "Añade una clave de Groq o Gemini en los ajustes del servidor (GROQ_API_KEY o GEMINI_API_KEY) y reinícialo."
+    },
+    "basis": "Basado en las cifras al {{date}}.",
+    "unverified": "Revisa estas cifras, no están en los datos: {{figures}}",
+    "briefing": {
+      "title": "Resumen de IA",
+      "generate": "Escribir un resumen",
+      "again": "Escribir de nuevo",
+      "hint": "Una lectura breve de las cifras de esta página, con lo único que hacer esta semana."
     }
   }
 }

@@ -2,6 +2,8 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import type { ApiParams } from '../filters/filters';
 import { api } from './client';
 import type {
+    AiAnswer,
+    AiStatus,
     Batches,
     Connectors,
     FieldList,
@@ -229,3 +231,29 @@ export const useForecast = (asOf: string | null | undefined, enabled = true) =>
         enabled,
         queryFn: () => api.get<Forecast>('/forecast', { asOf }),
     });
+
+export const useAiStatus = () =>
+    useQuery({
+        queryKey: ['ai-status'],
+        queryFn: () => api.get<AiStatus>('/ai/status'),
+        staleTime: 5 * 60 * 1000,
+    });
+
+export interface BriefingRequest {
+    branchId?: string;
+    repId?: string;
+    language: string;
+}
+
+/** A written summary, made only when asked for: each one uses the shared free-tier quota. */
+export const useBriefing = () =>
+    useMutation({ mutationFn: (r: BriefingRequest) => api.post<AiAnswer>('/ai/briefing', r) });
+
+export interface AskRequest {
+    question: string;
+    history: Array<{ role: 'user' | 'assistant'; text: string }>;
+    language: string;
+}
+
+export const useAsk = () =>
+    useMutation({ mutationFn: (r: AskRequest) => api.post<AiAnswer>('/ai/ask', r) });

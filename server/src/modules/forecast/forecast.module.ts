@@ -6,5 +6,6 @@ import { ForecastService } from './forecast.service';
 @Module({
     controllers: [ForecastController],
     providers: [ForecastService, ForecastRepository],
+    exports: [ForecastService],
 })
 export class ForecastModule {}

@@ -47,7 +47,9 @@
     "FILE_UNREADABLE": "Nous n’avons pas pu lire ce fichier. Veuillez téléverser un fichier Excel (.xlsx) valide.",
     "MAPPING_INVALID": "La correspondance des colonnes pose problème. Vérifiez les champs signalés.",
     "JOB_NOT_READY": "Ce fichier n’est pas encore prêt.",
-    "UNSUPPORTED_FILE": "Veuillez choisir un fichier Excel (.xlsx)."
+    "UNSUPPORTED_FILE": "Veuillez choisir un fichier Excel (.xlsx).",
+    "AI_NOT_CONFIGURED": "L’assistant IA n’est pas encore activé sur ce serveur.",
+    "AI_UNAVAILABLE": "Le service d’IA n’a pas répondu. Veuillez réessayer dans un instant."
   },
   "health": {
     "good": "Dans les clous",
@@ -534,6 +536,33 @@
       "split": "{{winBack}} grâce aux prospects récupérés, {{conversion}} grâce à une meilleure conversion",
       "share": "Soit {{pct}} de plus que le rythme actuel.",
       "assumptions": "Un scénario, pas une prédiction. Les prospects récupérés sont valorisés à la valeur de leur affaire (financement refusé, sans réponse après relance). Les conversions supplémentaires sont valorisées au chiffre d’affaires moyen par voiture livrée. Les deux utilisent le rythme de toute la période de données, ramené à 30 jours."
+    }
+  },
+  "ai": {
+    "title": "Assistant IA",
+    "subtitle": "Posez vos questions sur votre concession en langage courant. Les réponses n’utilisent que les chiffres que cette application calcule déjà.",
+    "try": "Essayez de demander",
+    "suggest": {
+      "worst": "Quelle agence a le plus besoin d’aide, et pourquoi ?",
+      "fixable": "Combien de ventes avons-nous perdues pour des raisons corrigeables ?",
+      "cold": "Quels prospects refroidissent et qui les suit ?",
+      "source": "Quelle source de prospects convertit le mieux ?"
+    },
+    "placeholder": "Posez une question sur vos données",
+    "send": "Demander",
+    "thinking": "Réponse en cours de rédaction",
+    "disclaimer": "L’IA peut mal lire des chiffres. Les chiffres introuvables dans les données sont signalés. Les noms et numéros de téléphone des clients ne sont jamais envoyés au modèle.",
+    "off": {
+      "title": "L’IA n’est pas activée",
+      "hint": "Ajoutez une clé Groq ou Gemini dans les paramètres du serveur (GROQ_API_KEY ou GEMINI_API_KEY) puis redémarrez-le."
+    },
+    "basis": "Basé sur les chiffres au {{date}}.",
+    "unverified": "À vérifier, ces chiffres ne figurent pas dans les données : {{figures}}",
+    "briefing": {
+      "title": "Résumé IA",
+      "generate": "Rédiger un résumé",
+      "again": "Rédiger à nouveau",
+      "hint": "Une courte lecture des chiffres de cette page, avec l’action à mener cette semaine."
     }
   }
 }
