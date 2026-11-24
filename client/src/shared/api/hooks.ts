@@ -5,6 +5,7 @@ import type {
     Batches,
     Connectors,
     FieldList,
+    Forecast,
     Funnel,
     Inspect,
     Job,
@@ -220,4 +221,11 @@ export const useLeads = (p: Record<string, string | undefined>, enabled = true) 
             api.get<LeadList>('/leads', { ...p, offset: pageParam, limit: LEADS_PAGE_SIZE }),
         getNextPageParam: (last) =>
             last.offset + last.limit < last.total ? last.offset + last.limit : undefined,
+    });
+
+export const useForecast = (asOf: string | null | undefined, enabled = true) =>
+    useQuery({
+        queryKey: ['forecast', asOf ?? null],
+        enabled,
+        queryFn: () => api.get<Forecast>('/forecast', { asOf }),
     });

@@ -488,5 +488,52 @@
     "clear": "Clear selection",
     "loadMore": "Load more",
     "end": "That is every lead for these filters."
+  },
+  "forecast": {
+    "title": "Forecast",
+    "subtitle": "Outlook for the 30 days after {{date}}, from the last {{days}} days of deliveries and what is open now.",
+    "kpi": {
+      "runRate": "Next 30 days at current pace",
+      "runRateHint": "based on the last {{days}} days",
+      "pipeline": "Open pipeline, weighted",
+      "pipelineHint": "of {{open}} open",
+      "coverage": "Pipeline cover",
+      "months_one": "{{n}} month",
+      "months_other": "{{n}} months",
+      "coverageHint": "of run-rate the pipeline would fill",
+      "target": "Monthly target",
+      "targetHint": "average of the last three months"
+    },
+    "chart": {
+      "title": "Revenue by month and the next 30 days",
+      "subtitle": "Solid bars are delivered revenue. The light bar is the outlook at the current pace.",
+      "actual": "Delivered",
+      "outlook": "Outlook",
+      "next": "Next 30d"
+    },
+    "branches": {
+      "title": "By branch",
+      "branch": "Branch",
+      "runRate": "Next 30 days",
+      "open": "Open pipeline",
+      "weighted": "Weighted",
+      "coverage": "Cover",
+      "target": "Monthly target",
+      "leads_one": "{{count}} lead",
+      "leads_other": "{{count}} leads",
+      "groupOdds": "Group odds"
+    },
+    "method": "Weighted pipeline gives each open lead the share of past leads that reached the same stage and ended in a delivery. A branch uses its own history once 10 settled leads reached that stage, otherwise the group’s (marked Group odds). Targets in the sample data are far above actual sales, so read target comparisons with care.",
+    "whatIf": {
+      "title": "What if…",
+      "subtitle": "Two levers the dealership controls. Move them to see what each is worth over 30 days.",
+      "winBack": "Win back leads lost to fixable reasons",
+      "lift": "Convert more of the leads that arrive (now {{now}})",
+      "points": "points",
+      "result": "Extra revenue in 30 days",
+      "split": "{{winBack}} from won-back leads, {{conversion}} from higher conversion",
+      "share": "That is {{pct}} on top of the current pace.",
+      "assumptions": "Scenario, not a prediction. Won-back leads are valued at their deal value (financing not approved, unresponsive after follow-up). Extra conversions are valued at the average revenue per delivered car. Both use the pace of the whole data period, scaled to 30 days."
+    }
   }
 }

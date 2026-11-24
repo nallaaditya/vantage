@@ -346,6 +346,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/forecast': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Next-30-day outlook: run-rate and stage-weighted pipeline, per branch */
+        get: operations['ForecastController_get'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/metrics/meta': {
         parameters: {
             query?: never;
@@ -757,6 +774,61 @@ export interface components {
                 rate: number;
                 /** @description True when a manual rate from Settings is used */
                 overridden: boolean;
+            }[];
+        };
+        ForecastDto_Output: {
+            asOf: string;
+            outlookDays: number;
+            /** @description Days of delivered revenue the run-rate was measured on */
+            runRateDays: number;
+            group: {
+                id: string;
+                name: string;
+                /** @description Revenue expected in the next 30 days if the recent pace holds */
+                runRate: number;
+                openCount: number;
+                openValue: number;
+                /** @description Open pipeline value, each lead weighted by its stage’s chance of delivery */
+                weightedPipeline: number;
+                /**
+                 * @description Whether the branch’s own history or the group’s set the odds
+                 * @enum {string}
+                 */
+                basis: 'own' | 'group';
+                /** @description Average monthly revenue target of the last three target months */
+                avgMonthlyTarget: number | null;
+                /** @description Months of run-rate the weighted pipeline would cover */
+                coverage: number | null;
+            };
+            branches: {
+                id: string;
+                name: string;
+                /** @description Revenue expected in the next 30 days if the recent pace holds */
+                runRate: number;
+                openCount: number;
+                openValue: number;
+                /** @description Open pipeline value, each lead weighted by its stage’s chance of delivery */
+                weightedPipeline: number;
+                /**
+                 * @description Whether the branch’s own history or the group’s set the odds
+                 * @enum {string}
+                 */
+                basis: 'own' | 'group';
+                /** @description Average monthly revenue target of the last three target months */
+                avgMonthlyTarget: number | null;
+                /** @description Months of run-rate the weighted pipeline would cover */
+                coverage: number | null;
+            }[];
+            history: {
+                month: string;
+                revenue: number;
+            }[];
+            stageRates: {
+                status: string;
+                reached: number;
+                delivered: number;
+                /** @description Share of settled leads that reached this stage and were delivered */
+                rate: number;
             }[];
         };
         MetaDto_Output: {
@@ -1472,6 +1544,27 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['RatesDto_Output'];
+                };
+            };
+        };
+    };
+    ForecastController_get: {
+        parameters: {
+            query?: {
+                asOf?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ForecastDto_Output'];
                 };
             };
         };

@@ -25,6 +25,8 @@ export type Lead = LeadList['items'][number];
 export type Mapping = Inspect['sheets'][number]['suggested'];
 export type ImportField = FieldList['fields'][number];
 
+export type Forecast = S['ForecastDto_Output'];
+export type ForecastRow = Forecast['group'];
 export type Settings = S['SettingsDto_Output'];
 export type Rates = S['RatesDto_Output'];
 

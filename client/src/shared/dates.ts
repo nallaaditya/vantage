@@ -9,3 +9,8 @@ export function addDays(d: string, n: number): string {
 export function monthStart(d: string): string {
     return `${d.slice(0, 7)}-01`;
 }
+
+/** Days from a to b (b - a). */
+export function diffDays(a: string, b: string): number {
+    return Math.round((toMs(b) - toMs(a)) / DAY_MS);
+}

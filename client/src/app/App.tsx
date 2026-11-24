@@ -4,6 +4,7 @@ import { BranchPage } from '@/features/branches/BranchPage';
 import { BranchesPage } from '@/features/branches/BranchesPage';
 import { DownloadsPage } from '@/features/downloads/DownloadsPage';
 import { ImportPage } from '@/features/import/ImportPage';
+import { ForecastPage } from '@/features/forecast/ForecastPage';
 import { FunnelPage } from '@/features/funnel/FunnelPage';
 import { ActionsPage } from '@/features/insights/ActionsPage';
 import { OverviewPage } from '@/features/overview/OverviewPage';
@@ -43,6 +44,7 @@ export function App() {
                     <Route path="/downloads" element={<DownloadsPage />} />
                     <Route path="/settings" element={<SettingsPage />} />
                     <Route path="/leads" element={<LeadsPage />} />
+                    <Route path="/forecast" element={<ForecastPage />} />
                     {NAV_ITEMS.filter((i) => !BUILT.has(i.path)).map((item) => (
                         <Route key={item.path} path={item.path} element={<PlaceholderPage />} />
                     ))}
