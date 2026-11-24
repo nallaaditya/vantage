@@ -404,5 +404,57 @@
     "excel": "Excel workbook",
     "csv": "CSV file",
     "restErp": "ERP / DMS REST API"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Make the app work the way you do.",
+    "saved": "Settings saved.",
+    "save": "Save",
+    "scope": {
+      "device": "This device",
+      "account": "Everyone"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "hint": "Theme and language are remembered on this device only.",
+      "language": "Language"
+    },
+    "currency": {
+      "title": "Currency",
+      "hint": "Amounts are recorded in rupees. Choose another currency to see them converted at the latest rate.",
+      "show": "Show money in",
+      "base": "Rupees are the currency the data is recorded in.",
+      "rate": "1 {{code}} = ₹{{rupees}}",
+      "noRate": "No exchange rate is available right now, so amounts stay in rupees.",
+      "live": "live rate for {{date}}",
+      "manual": "Manual rate",
+      "override": "Set your own rate (₹ per 1 {{code}})",
+      "useLive": "Use live rate",
+      "names": {
+        "INR": "Indian rupee",
+        "USD": "US dollar",
+        "EUR": "Euro",
+        "GBP": "Pound sterling",
+        "JPY": "Japanese yen",
+        "CNY": "Chinese yuan",
+        "KRW": "Korean won",
+        "AED": "UAE dirham"
+      }
+    },
+    "analysis": {
+      "title": "Analysis",
+      "hint": "These change the numbers everyone sees.",
+      "staleDays": "A lead is stale after (days)",
+      "asOf": "Treat this date as today",
+      "asOfHint": "Leave the date empty to use the latest activity in the data. The sample data ends on 31 Dec 2025, which is why that day counts as today."
+    },
+    "data": {
+      "title": "Data",
+      "hint": "Start again with an empty workspace.",
+      "reset": "Remove all data",
+      "confirm": "This deletes every lead, branch and rep. It cannot be undone.",
+      "yes": "Yes, delete everything",
+      "cancel": "Cancel"
+    }
   }
 }

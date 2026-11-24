@@ -66,5 +66,6 @@ async function request<T>(
 export const api = {
     get: <T>(path: string, params?: Params) => request<T>('GET', path, params),
     post: <T>(path: string, body?: unknown) => request<T>('POST', path, undefined, body),
+    put: <T>(path: string, body?: unknown) => request<T>('PUT', path, undefined, body),
     delete: <T>(path: string) => request<T>('DELETE', path),
 };

@@ -10,6 +10,8 @@ import type {
     Job,
     Mapping,
     Preview,
+    Rates,
+    Settings,
     IngestSummary,
     Insights,
     Meta,
@@ -182,3 +184,25 @@ export function useDownloadJobFile() {
         },
     });
 }
+
+export const useSettings = () =>
+    useQuery({ queryKey: ['settings'], queryFn: () => api.get<Settings>('/settings') });
+
+/** Saves account settings, then refreshes everything computed from them (stale counts, as-of date). */
+export function useUpdateSettings() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (patch: Partial<Settings>) => api.put<Settings>('/settings', patch),
+        onSuccess: () => {
+            toast.success('settings.saved');
+            return qc.invalidateQueries();
+        },
+    });
+}
+
+export const useRates = () =>
+    useQuery({
+        queryKey: ['rates'],
+        queryFn: () => api.get<Rates>('/currency/rates'),
+        staleTime: 60 * 60 * 1000,
+    });

@@ -25,6 +25,9 @@ export type Lead = LeadList['items'][number];
 export type Mapping = Inspect['sheets'][number]['suggested'];
 export type ImportField = FieldList['fields'][number];
 
+export type Settings = S['SettingsDto_Output'];
+export type Rates = S['RatesDto_Output'];
+
 export type Metric = Overview['kpis']['revenue'];
 export type BranchRow = Overview['branches'][number];
 export type RepRow = Reps['items'][number];

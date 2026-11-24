@@ -311,6 +311,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/settings': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Account settings shared by everyone in the workspace */
+        get: operations['SettingsController_get'];
+        /** Change one or more account settings */
+        put: operations['SettingsController_update'];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/currency/rates': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exchange rates from rupees (live, cached 12 hours, manual overrides applied) */
+        get: operations['CurrencyController_rates'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/metrics/meta': {
         parameters: {
             query?: never;
@@ -695,6 +730,34 @@ export interface components {
         ExportStartedDto_Output: {
             /** Format: uuid */
             jobId: string;
+        };
+        SettingsDto_Output: {
+            staleDays: number;
+            asOf: string | null;
+            currencyOverrides: {
+                [key: string]: number;
+            };
+        };
+        SettingsPatchDto: {
+            staleDays?: number;
+            asOf?: string | null;
+            currencyOverrides?: {
+                [key: string]: number;
+            };
+        };
+        RatesDto_Output: {
+            /** @enum {string} */
+            base: 'INR';
+            /** @description Day the live rates are for */
+            date: string | null;
+            source: string | null;
+            items: {
+                code: string;
+                /** @description Units of this currency per 1 rupee */
+                rate: number;
+                /** @description True when a manual rate from Settings is used */
+                overridden: boolean;
+            }[];
         };
         MetaDto_Output: {
             asOf: string | null;
@@ -1348,6 +1411,67 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['ExportStartedDto_Output'];
+                };
+            };
+        };
+    };
+    SettingsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['SettingsDto_Output'];
+                };
+            };
+        };
+    };
+    SettingsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['SettingsPatchDto'];
+            };
+        };
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['SettingsDto_Output'];
+                };
+            };
+        };
+    };
+    CurrencyController_rates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['RatesDto_Output'];
                 };
             };
         };

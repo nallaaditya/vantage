@@ -5,7 +5,19 @@ import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 
 /** Answers fetch calls by path. Keys are matched against the request path (after /api/v1). */
-export function mockApi(routes: Record<string, unknown>) {
+const BASE_ROUTES: Record<string, unknown> = {
+    'GET /settings': { staleDays: 7, asOf: null, currencyOverrides: {} },
+    'GET /currency/rates': {
+        base: 'INR',
+        date: null,
+        source: null,
+        items: [{ code: 'INR', rate: 1, overridden: false }],
+    },
+    'GET /jobs': { items: [] },
+};
+
+export function mockApi(extra: Record<string, unknown>) {
+    const routes = { ...BASE_ROUTES, ...extra };
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
         const url = new URL(String(input));
         const path = url.pathname.replace('/api/v1', '');
