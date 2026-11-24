@@ -8,6 +8,22 @@ types.setTypeParser(1700, (v) => parseFloat(v));
 types.setTypeParser(20, (v) => parseInt(v, 10));
 types.setTypeParser(1082, (v) => v);
 
+/**
+ * RDS requires TLS but its certificate is not in Node's trust store, and newer `pg` treats
+ * `sslmode=require` as full verification. So the flag is read here: encrypted, chain not verified.
+ * ponytail: ship the RDS CA bundle and verify the chain if this ever holds real customer data.
+ */
+export function poolConfig(url: string): {
+    connectionString: string;
+    ssl?: { rejectUnauthorized: false };
+} {
+    const parsed = new URL(url);
+    const mode = parsed.searchParams.get('sslmode');
+    if (!mode || mode === 'disable') return { connectionString: url };
+    parsed.searchParams.delete('sslmode');
+    return { connectionString: parsed.toString(), ssl: { rejectUnauthorized: false } };
+}
+
 export type Queryable = Pick<Pool | PoolClient, 'query'>;
 
 @Injectable()
@@ -17,7 +33,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
     constructor(@Inject(APP_ENV) private readonly env: AppEnv) {
         this.pool = new Pool({
-            connectionString: env.DATABASE_URL,
+            ...poolConfig(env.DATABASE_URL),
             max: env.DB_POOL_MAX,
             connectionTimeoutMillis: env.DB_CONNECT_TIMEOUT_MS,
         });

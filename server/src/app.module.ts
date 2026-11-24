@@ -5,7 +5,9 @@ import { LoggerModule } from 'nestjs-pino';
 import { ConfigModule } from './config/config.module';
 import { APP_ENV, AppEnv } from './config/env';
 import { DatabaseModule } from './core/database/database.module';
+import { StorageModule } from './core/storage/storage.module';
 import { AllExceptionsFilter } from './core/http/all-exceptions.filter';
+import { FilesModule } from './modules/files/files.module';
 import { HealthModule } from './modules/health/health.module';
 import { IngestModule } from './modules/ingest/ingest.module';
 import { InsightsModule } from './modules/insights/insights.module';
@@ -15,6 +17,7 @@ import { MetricsModule } from './modules/metrics/metrics.module';
     imports: [
         ConfigModule,
         DatabaseModule,
+        StorageModule,
         LoggerModule.forRootAsync({
             inject: [APP_ENV],
             useFactory: (env: AppEnv) => ({
@@ -29,6 +32,7 @@ import { MetricsModule } from './modules/metrics/metrics.module';
             }),
         }),
         HealthModule,
+        FilesModule,
         IngestModule,
         MetricsModule,
         InsightsModule,
