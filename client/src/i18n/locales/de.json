@@ -37,12 +37,9 @@
   "errors": {
     "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
     "VALIDATION_FAILED": "Einige Angaben sind ungültig.",
-    "NOT_FOUND": "Wir konnten nicht finden, wonach Sie gefragt haben.",
     "RATE_LIMITED": "Zu viele Anfragen. Bitte warten Sie einen Moment.",
     "BAD_REQUEST": "Die Anfrage konnte nicht verstanden werden.",
-    "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "NO_DATA": "Es sind noch keine Daten vorhanden. Laden Sie einen Datensatz, um zu beginnen.",
-    "FORBIDDEN": "Dazu haben Sie keine Berechtigung.",
     "STORAGE_NOT_CONFIGURED": "Der Dateispeicher ist auf diesem Server noch nicht eingerichtet.",
     "FILE_TOO_LARGE": "Die Datei ist zu groß. Das Limit beträgt 100 MB.",
     "UPLOAD_INCOMPLETE": "Der Upload wurde nicht abgeschlossen. Bitte laden Sie die Datei erneut hoch.",
@@ -51,7 +48,10 @@
     "JOB_NOT_READY": "Diese Datei ist noch nicht bereit.",
     "UNSUPPORTED_FILE": "Bitte wählen Sie eine Excel-Datei (.xlsx).",
     "AI_NOT_CONFIGURED": "Der KI-Assistent ist auf diesem Server noch nicht eingeschaltet.",
-    "AI_UNAVAILABLE": "Der KI-Dienst hat nicht geantwortet. Bitte versuchen Sie es gleich noch einmal."
+    "AI_UNAVAILABLE": "Der KI-Dienst hat nicht geantwortet. Bitte versuchen Sie es gleich noch einmal.",
+    "NOT_FOUND": "Der angeforderte Eintrag wurde nicht gefunden.",
+    "NETWORK_ERROR": "Der Server ist nicht erreichbar. Netzwerkverbindung prüfen und erneut versuchen.",
+    "FORBIDDEN": "Für diese Aktion ist eine Berechtigung erforderlich."
   },
   "health": {
     "good": "Auf Kurs",
@@ -155,15 +155,14 @@
       "stale": "Werden kalt"
     },
     "cumulative": "Bisheriger Umsatz gegen Ziel",
-    "cumulativeSub": "Laufende Summe des gelieferten Umsatzes gegenüber dem Soll laut Ziel.",
     "pace": {
       "title": "Erreichen wir die Zahl?",
       "day": "Tag {{elapsed}} von {{total}}",
-      "should": "Sie sollten bei {{expected}} des Ziels liegen",
-      "actual": "Sie liegen bei {{actual}}",
       "aria": "{{actual}} % des Ziels erreicht, bisher erwartet {{expected}} %",
-      "landing": "In diesem Tempo endet der Monat bei {{amount}}, also {{pct}} des Ziels.",
-      "landingNoTarget": "In diesem Tempo endet der Monat bei {{amount}}. Es gibt kein Ziel zum Vergleich."
+      "landingNoTarget": "In diesem Tempo endet der Monat bei {{amount}}. Es gibt kein Ziel zum Vergleich.",
+      "should": "Bisher erwartet: {{expected}} des Ziels",
+      "actual": "Erreicht: {{actual}}",
+      "landing": "Bei diesem Tempo wird der Monat voraussichtlich mit {{amount}} abgeschlossen, das sind {{pct}} des Ziels."
     },
     "drivers": {
       "title": "Woher kommt die Abweichung?",
@@ -188,7 +187,8 @@
       "sub": "Nur Ausreißer sind eingefärbt. Klicken Sie eine Filiale für Details.",
       "branch": "Filiale",
       "attainment": "Zielerreichung"
-    }
+    },
+    "cumulativeSub": "Laufende Summe des gelieferten Umsatzes gegenüber dem kumulierten Ziel des Zeitraums."
   },
   "severity": {
     "high": "Hoch",
@@ -307,12 +307,12 @@
     "summary_one": "{{count}} Aktion",
     "stake": "Wert auf dem Spiel",
     "recoverable": "Realistisch zurückholbar",
-    "recoverableHint": "Wert auf dem Spiel mal einer Rückholquote, die Sie in den Einstellungen ändern.",
     "rankBy": "Rangfolge nach",
     "rank": {
       "urgency": "Dringlichkeit",
       "recoverable": "Zurückholbar ₹"
-    }
+    },
+    "recoverableHint": "Wert auf dem Spiel mal einer Rückholquote, die in den Einstellungen geändert werden kann."
   },
   "status": {
     "new": "Neu",
@@ -353,7 +353,6 @@
   },
   "import": {
     "title": "Import",
-    "subtitle": "Bringen Sie Ihre eigenen Daten mit: Excel-Datei hochladen, Spalten zuordnen und Leads laden.",
     "tabsLabel": "Import-Bereiche",
     "tabs": {
       "upload": "Excel hochladen",
@@ -425,7 +424,6 @@
     },
     "run": {
       "working": "Import läuft im Hintergrund",
-      "leaveHint": "Sie können diese Seite verlassen. Der Fortschritt erscheint auch unter Downloads.",
       "done": "Import abgeschlossen",
       "failed": "Der Import wurde nicht abgeschlossen",
       "saved_one": "{{formatted}} Lead gespeichert",
@@ -433,7 +431,8 @@
       "rejected_one": "{{formatted}} Zeile abgelehnt",
       "rejected_other": "{{formatted}} Zeilen abgelehnt",
       "viewDashboard": "Zum Dashboard",
-      "another": "Weitere Datei importieren"
+      "another": "Weitere Datei importieren",
+      "leaveHint": "Diese Seite kann geschlossen werden. Der Fortschritt erscheint auch unter Downloads."
     },
     "connectors": {
       "hint": "Quellen, die den Arbeitsbereich speisen können. Excel ist bereit, die anderen schließen über dieselbe Konnektor-Schnittstelle an.",
@@ -447,7 +446,8 @@
       "file": "Datei",
       "saved": "Gespeichert",
       "rejected": "Abgelehnt"
-    }
+    },
+    "subtitle": "Excel-Datei hochladen, Spalten zuordnen und die Leads laden."
   },
   "connectors": {
     "jsonFile": "JSON-Datei (Beispieldatensatz)",
@@ -457,7 +457,6 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "subtitle": "Passen Sie die App an Ihre Arbeitsweise an.",
     "saved": "Einstellungen gespeichert.",
     "save": "Speichern",
     "scope": {
@@ -466,11 +465,8 @@
     },
     "appearance": {
       "language": "Sprache",
-      "title": "Statusnamen und Farben",
-      "hint": "Benennen Sie Status um und wählen Sie Farben. Leer lassen behält den Standard.",
-      "name": "Name",
-      "colour": "Farbe",
-      "useTheme": "Themenfarbe"
+      "title": "Darstellung",
+      "hint": "Design und Sprache werden nur auf diesem Gerät gespeichert."
     },
     "currency": {
       "title": "Währung",
@@ -481,7 +477,6 @@
       "noRate": "Derzeit ist kein Wechselkurs verfügbar, daher bleiben Beträge in Rupien.",
       "live": "Live-Kurs vom {{date}}",
       "manual": "Manueller Kurs",
-      "override": "Eigenen Kurs festlegen (₹ je 1 {{code}})",
       "useLive": "Live-Kurs verwenden",
       "names": {
         "INR": "Indische Rupie",
@@ -492,7 +487,8 @@
         "CNY": "Chinesischer Yuan",
         "KRW": "Südkoreanischer Won",
         "AED": "VAE-Dirham"
-      }
+      },
+      "override": "Manuellen Kurs festlegen (₹ je 1 {{code}})"
     },
     "analysis": {
       "title": "Analyse",
@@ -531,6 +527,13 @@
       "topN": "Wie viele Beste angezeigt werden",
       "bottomN": "Wie viele Schwächste angezeigt werden"
     },
+    "statusStyle": {
+      "title": "Statusnamen und Farben",
+      "name": "Name",
+      "colour": "Farbe",
+      "useTheme": "Themenfarbe",
+      "hint": "Status umbenennen und Farben wählen. Ein leeres Feld behält den Standard."
+    },
     "dashboard": {
       "title": "Layout der Übersicht",
       "hint": "Wählen Sie, welche Karten und Kennzahlen die Übersicht zeigt und in welcher Reihenfolge.",
@@ -544,13 +547,14 @@
     },
     "ai": {
       "title": "KI-Schreibstil",
-      "hint": "Legen Sie fest, wie lang Antworten sein dürfen, was eine Zusammenfassung verlangt und welchen eigenen Stil Sie wünschen. Die KI nutzt weiterhin nur berechnete Zahlen, egal was hier steht.",
       "maxWords": "Längste Antwort (Wörter, 100 bis 1500)",
       "briefing": "Was eine Zusammenfassung verlangt",
       "briefingHint": "Schreiben Sie {scope} an die Stelle, an der Filiale, Berater oder Gruppe stehen soll.",
       "extra": "Hausstil (optional)",
-      "extraHint": "Zum Beispiel: „Immer mit dem schwächsten Autohaus beginnen\" oder „Kurze Sätze\". Die Genauigkeitsregeln lassen sich nicht überschreiben."
-    }
+      "extraHint": "Zum Beispiel: „Immer mit dem schwächsten Autohaus beginnen\" oder „Kurze Sätze\". Die Genauigkeitsregeln lassen sich nicht überschreiben.",
+      "hint": "Längste Antwort, Inhalt einer Zusammenfassung und Hausstil festlegen. Die KI verwendet unabhängig von dieser Eingabe nur berechnete Zahlen der Anwendung."
+    },
+    "subtitle": "Einstellungen für dieses Gerät und Regeln für den gesamten Arbeitsbereich."
   },
   "leads": {
     "title": "Leads",
@@ -633,7 +637,6 @@
   },
   "ai": {
     "title": "KI-Assistent",
-    "subtitle": "Fragen Sie in einfachen Worten nach Ihrem Autohaus. Antworten nutzen nur Zahlen, die diese App bereits berechnet.",
     "try": "Zum Beispiel fragen",
     "suggest": {
       "worst": "Welche Filiale braucht die meiste Hilfe, und warum?",
@@ -641,7 +644,6 @@
       "cold": "Welche Leads werden kalt und wer betreut sie?",
       "source": "Welche Lead-Quelle konvertiert am besten?"
     },
-    "placeholder": "Stellen Sie eine Frage zu Ihren Daten",
     "send": "Fragen",
     "thinking": "Antwort wird erstellt",
     "disclaimer": "KI kann Zahlen falsch lesen. Zahlen, die nicht in den Daten stehen, werden markiert. Kundennamen und Telefonnummern werden nie an das Modell gesendet.",
@@ -656,7 +658,9 @@
       "generate": "Zusammenfassung schreiben",
       "again": "Neu schreiben",
       "hint": "Ein kurzer Blick auf die Zahlen dieser Seite, mit der einen Aufgabe für diese Woche."
-    }
+    },
+    "subtitle": "Fragen zum Autohaus in einfachen Worten stellen. Antworten nutzen nur Zahlen, die die Anwendung bereits berechnet hat.",
+    "placeholder": "Frage zu den Daten stellen"
   },
   "insightType": {
     "stale_leads": "Erkaltende Leads",
@@ -669,7 +673,6 @@
   },
   "compare": {
     "title": "Zeiträume vergleichen",
-    "subtitle": "Stellen Sie beliebige Zeiträume gegenüber: diesen Monat gegen den letzten, dieses Jahr gegen das letzte oder eigene Daten.",
     "preset": "Vergleich",
     "presets": {
       "monthOnMonth": "Dieser Monat gegen Vormonat",
@@ -692,7 +695,8 @@
     "thisPeriod": "Dieser Zeitraum",
     "thatPeriod": "Verglichen mit",
     "change": "Veränderung",
-    "noEarlier": "Im Vergleichszeitraum gibt es keine Daten, daher ist kein Vergleich möglich."
+    "noEarlier": "Im Vergleichszeitraum gibt es keine Daten, daher ist kein Vergleich möglich.",
+    "subtitle": "Beliebige zwei Zeiträume gegenüberstellen: dieser Monat gegen den letzten, dieses Jahr gegen das letzte oder eigene Daten."
   },
   "rank": {
     "measure": "Kennzahl",
@@ -730,12 +734,9 @@
   },
   "reports": {
     "title": "Berichte",
-    "subtitle": "Erstellen Sie eigene Diagramme und Tabellen, speichern Sie sie und wählen Sie, welche in der Übersicht erscheinen.",
     "new": "Neuer Bericht",
     "edit": "Bericht bearbeiten",
     "editShort": "Bearbeiten",
-    "builderSubtitle": "Wählen Sie, was dargestellt, wonach gruppiert und was berechnet wird. Die Vorschau aktualisiert sich laufend.",
-    "empty": "Noch keine Berichte. Erstellen Sie den ersten.",
     "saved": "Bericht gespeichert.",
     "name": "Name",
     "description": "Beschreibung (optional)",
@@ -811,7 +812,10 @@
       "min": "Minimum",
       "max": "Maximum",
       "rate": "Quote"
-    }
+    },
+    "subtitle": "Diagramme und Tabellen erstellen, speichern und auswählen, welche in der Übersicht erscheinen.",
+    "builderSubtitle": "Darstellung, Gruppierung und Berechnung festlegen. Die Vorschau aktualisiert sich automatisch.",
+    "empty": "Noch keine Berichte. Den ersten Bericht erstellen."
   },
   "patterns": {
     "title": "Muster, die sich wiederholen",

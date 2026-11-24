@@ -69,12 +69,7 @@ function ReportRow({ report }: { report: Report }) {
                     </Button>
                 </div>
             </div>
-            <ReportChart
-                title={report.name}
-                config={report.config}
-                result={result.data}
-                height={220}
-            />
+            <ReportChart config={report.config} result={result.data} height={220} />
         </Card>
     );
 }

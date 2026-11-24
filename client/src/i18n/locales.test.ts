@@ -21,6 +21,13 @@ const NO_SINGULAR = new Set(['ja', 'zh', 'ko']);
 const base = flat(en as Tree);
 
 describe('translations', () => {
+    it('keeps the English wording formal and impersonal: no "you" or "your"', () => {
+        const informal = Object.entries(base).filter(([, v]) =>
+            /\b(you|your|yours|you're)\b/i.test(v),
+        );
+        expect(informal.map(([k]) => k)).toEqual([]);
+    });
+
     it('offers every language the settings page lists', () => {
         for (const { code } of LANGUAGES) expect(files[`./locales/${code}.json`]).toBeDefined();
     });

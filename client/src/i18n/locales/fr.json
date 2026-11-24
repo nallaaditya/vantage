@@ -37,12 +37,9 @@
   "errors": {
     "INTERNAL_ERROR": "Un problème est survenu de notre côté. Veuillez réessayer.",
     "VALIDATION_FAILED": "Certaines informations ne sont pas valides.",
-    "NOT_FOUND": "Nous n’avons pas trouvé ce que vous demandez.",
     "RATE_LIMITED": "Trop de requêtes. Veuillez patienter un instant.",
     "BAD_REQUEST": "La requête n’a pas pu être comprise.",
-    "NETWORK_ERROR": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
     "NO_DATA": "Il n’y a pas encore de données. Chargez un jeu de données pour commencer.",
-    "FORBIDDEN": "Vous n’avez pas l’autorisation de faire cela.",
     "STORAGE_NOT_CONFIGURED": "Le stockage de fichiers n’est pas encore configuré sur ce serveur.",
     "FILE_TOO_LARGE": "Ce fichier est trop volumineux. La limite est de 100 Mo.",
     "UPLOAD_INCOMPLETE": "Le téléversement ne s’est pas terminé. Veuillez téléverser à nouveau le fichier.",
@@ -51,7 +48,10 @@
     "JOB_NOT_READY": "Ce fichier n’est pas encore prêt.",
     "UNSUPPORTED_FILE": "Veuillez choisir un fichier Excel (.xlsx).",
     "AI_NOT_CONFIGURED": "L’assistant IA n’est pas encore activé sur ce serveur.",
-    "AI_UNAVAILABLE": "Le service d’IA n’a pas répondu. Veuillez réessayer dans un instant."
+    "AI_UNAVAILABLE": "Le service d’IA n’a pas répondu. Veuillez réessayer dans un instant.",
+    "NOT_FOUND": "L'élément demandé est introuvable.",
+    "NETWORK_ERROR": "Le serveur est inaccessible. Vérifier la connexion réseau puis réessayer.",
+    "FORBIDDEN": "Une autorisation est requise pour cette action."
   },
   "health": {
     "good": "Dans les clous",
@@ -155,15 +155,14 @@
       "stale": "Qui refroidissent"
     },
     "cumulative": "Chiffre d'affaires cumulé et objectif",
-    "cumulativeSub": "Total cumulé du chiffre d'affaires livré face au niveau attendu selon l'objectif.",
     "pace": {
       "title": "Atteignons-nous l'objectif ?",
       "day": "Jour {{elapsed}} sur {{total}}",
-      "should": "Vous devriez être à {{expected}} de l'objectif",
-      "actual": "vous êtes à {{actual}}",
       "aria": "{{actual}} % de l'objectif atteint, {{expected}} % attendu à ce stade",
-      "landing": "À ce rythme, le mois se termine à {{amount}}, soit {{pct}} de l'objectif.",
-      "landingNoTarget": "À ce rythme, le mois se termine à {{amount}}. Aucun objectif à comparer."
+      "landingNoTarget": "À ce rythme, le mois se termine à {{amount}}. Aucun objectif à comparer.",
+      "should": "Attendu à ce jour : {{expected}} de l'objectif",
+      "actual": "Réalisé : {{actual}}",
+      "landing": "Au rythme actuel, le mois devrait se clôturer à {{amount}}, soit {{pct}} de l'objectif."
     },
     "drivers": {
       "title": "Pourquoi cet écart ?",
@@ -188,7 +187,8 @@
       "sub": "Seules les valeurs atypiques sont colorées. Cliquez sur une succursale pour détailler.",
       "branch": "Succursale",
       "attainment": "Objectif atteint"
-    }
+    },
+    "cumulativeSub": "Total cumulé du chiffre d'affaires livré, comparé à l'objectif cumulé de la période."
   },
   "severity": {
     "high": "Élevée",
@@ -307,12 +307,12 @@
     "summary_one": "{{count}} action",
     "stake": "Valeur en jeu",
     "recoverable": "Récupérable de façon réaliste",
-    "recoverableHint": "Valeur en jeu multipliée par un taux de récupération modifiable dans les réglages.",
     "rankBy": "Classer par",
     "rank": {
       "urgency": "Urgence",
       "recoverable": "₹ récupérable"
-    }
+    },
+    "recoverableHint": "Valeur en jeu multipliée par un taux de récupération modifiable dans les réglages."
   },
   "status": {
     "new": "Nouveau",
@@ -353,7 +353,6 @@
   },
   "import": {
     "title": "Import",
-    "subtitle": "Apportez vos propres données : téléversez un fichier Excel, faites correspondre ses colonnes et chargez les prospects.",
     "tabsLabel": "Sections d’import",
     "tabs": {
       "upload": "Téléverser Excel",
@@ -425,7 +424,6 @@
     },
     "run": {
       "working": "Import en arrière-plan",
-      "leaveHint": "Vous pouvez quitter cette page. La progression apparaît aussi dans Téléchargements.",
       "done": "Import terminé",
       "failed": "L’import ne s’est pas terminé",
       "saved_one": "{{formatted}} prospect enregistré",
@@ -433,7 +431,8 @@
       "rejected_one": "{{formatted}} ligne rejetée",
       "rejected_other": "{{formatted}} lignes rejetées",
       "viewDashboard": "Voir le tableau de bord",
-      "another": "Importer un autre fichier"
+      "another": "Importer un autre fichier",
+      "leaveHint": "Cette page peut être fermée. La progression apparaît aussi dans Téléchargements."
     },
     "connectors": {
       "hint": "Sources pouvant alimenter l’espace de travail. Excel est prêt ; les autres se branchent via la même interface de connecteur.",
@@ -447,7 +446,8 @@
       "file": "Fichier",
       "saved": "Enregistrées",
       "rejected": "Rejetées"
-    }
+    },
+    "subtitle": "Téléverser un fichier Excel, associer ses colonnes et charger les leads."
   },
   "connectors": {
     "jsonFile": "Fichier JSON (jeu de données exemple)",
@@ -457,7 +457,6 @@
   },
   "settings": {
     "title": "Paramètres",
-    "subtitle": "Adaptez l’application à votre façon de travailler.",
     "saved": "Paramètres enregistrés.",
     "save": "Enregistrer",
     "scope": {
@@ -466,11 +465,8 @@
     },
     "appearance": {
       "language": "Langue",
-      "title": "Noms et couleurs des statuts",
-      "hint": "Renommez les statuts et choisissez vos couleurs. Laissez vide pour garder la valeur par défaut.",
-      "name": "Nom",
-      "colour": "Couleur",
-      "useTheme": "Couleur du thème"
+      "title": "Apparence",
+      "hint": "Le thème et la langue sont mémorisés uniquement sur cet appareil."
     },
     "currency": {
       "title": "Devise",
@@ -481,7 +477,6 @@
       "noRate": "Aucun taux de change n’est disponible pour le moment, les montants restent donc en roupies.",
       "live": "taux en direct du {{date}}",
       "manual": "Taux manuel",
-      "override": "Définir votre propre taux (₹ pour 1 {{code}})",
       "useLive": "Utiliser le taux en direct",
       "names": {
         "INR": "Roupie indienne",
@@ -492,7 +487,8 @@
         "CNY": "Yuan chinois",
         "KRW": "Won sud-coréen",
         "AED": "Dirham des Émirats"
-      }
+      },
+      "override": "Définir un taux manuel (₹ pour 1 {{code}})"
     },
     "analysis": {
       "title": "Analyse",
@@ -531,6 +527,13 @@
       "topN": "Nombre de meilleurs à afficher",
       "bottomN": "Nombre de plus faibles à afficher"
     },
+    "statusStyle": {
+      "title": "Noms et couleurs des statuts",
+      "name": "Nom",
+      "colour": "Couleur",
+      "useTheme": "Couleur du thème",
+      "hint": "Renommer les statuts et choisir les couleurs. Un champ vide conserve la valeur par défaut."
+    },
     "dashboard": {
       "title": "Disposition de l'aperçu",
       "hint": "Choisissez les cartes et les chiffres clés affichés dans l'aperçu, et leur ordre.",
@@ -544,13 +547,14 @@
     },
     "ai": {
       "title": "Rédaction de l'IA",
-      "hint": "Choisissez la longueur des réponses, ce que demande un résumé et votre propre style. L'IA n'utilise toujours que les chiffres calculés par l'application, quoi que vous écriviez.",
       "maxWords": "Réponse la plus longue (mots, 100 à 1500)",
       "briefing": "Ce que demande un résumé",
       "briefingHint": "Écrivez {scope} à l'endroit où doit figurer la succursale, le conseiller ou le groupe.",
       "extra": "Style maison (facultatif)",
-      "extraHint": "Par exemple : « Commencer par la succursale la plus faible » ou « Phrases courtes ». Cela ne peut pas contourner les règles d'exactitude."
-    }
+      "extraHint": "Par exemple : « Commencer par la succursale la plus faible » ou « Phrases courtes ». Cela ne peut pas contourner les règles d'exactitude.",
+      "hint": "Définir la longueur maximale des réponses, la demande d'un résumé et un style maison. L'IA n'utilise que les chiffres calculés par l'application, quel que soit le texte saisi."
+    },
+    "subtitle": "Préférences de cet appareil et règles de tout l'espace de travail."
   },
   "leads": {
     "title": "Prospects",
@@ -633,7 +637,6 @@
   },
   "ai": {
     "title": "Assistant IA",
-    "subtitle": "Posez vos questions sur votre concession en langage courant. Les réponses n’utilisent que les chiffres que cette application calcule déjà.",
     "try": "Essayez de demander",
     "suggest": {
       "worst": "Quelle agence a le plus besoin d’aide, et pourquoi ?",
@@ -641,7 +644,6 @@
       "cold": "Quels prospects refroidissent et qui les suit ?",
       "source": "Quelle source de prospects convertit le mieux ?"
     },
-    "placeholder": "Posez une question sur vos données",
     "send": "Demander",
     "thinking": "Réponse en cours de rédaction",
     "disclaimer": "L’IA peut mal lire des chiffres. Les chiffres introuvables dans les données sont signalés. Les noms et numéros de téléphone des clients ne sont jamais envoyés au modèle.",
@@ -656,7 +658,9 @@
       "generate": "Rédiger un résumé",
       "again": "Rédiger à nouveau",
       "hint": "Une courte lecture des chiffres de cette page, avec l’action à mener cette semaine."
-    }
+    },
+    "subtitle": "Poser des questions sur la concession en langage courant. Les réponses n'utilisent que les chiffres déjà calculés par l'application.",
+    "placeholder": "Poser une question sur les données"
   },
   "insightType": {
     "stale_leads": "Leads qui refroidissent",
@@ -669,7 +673,6 @@
   },
   "compare": {
     "title": "Comparer des périodes",
-    "subtitle": "Comparez deux périodes au choix : ce mois et le mois dernier, cette année et la précédente, ou vos dates.",
     "preset": "Comparaison",
     "presets": {
       "monthOnMonth": "Ce mois et le mois dernier",
@@ -692,7 +695,8 @@
     "thisPeriod": "Cette période",
     "thatPeriod": "Comparée à",
     "change": "Variation",
-    "noEarlier": "Aucune donnée sur la période comparée : rien à comparer."
+    "noEarlier": "Aucune donnée sur la période comparée : rien à comparer.",
+    "subtitle": "Comparer deux périodes au choix : ce mois et le mois dernier, cette année et la précédente, ou des dates personnalisées."
   },
   "rank": {
     "measure": "Mesure",
@@ -730,12 +734,9 @@
   },
   "reports": {
     "title": "Rapports",
-    "subtitle": "Créez vos graphiques et tableaux, enregistrez-les et choisissez ceux qui apparaissent dans l'aperçu.",
     "new": "Nouveau rapport",
     "edit": "Modifier le rapport",
     "editShort": "Modifier",
-    "builderSubtitle": "Choisissez ce qu'il faut tracer, regrouper et calculer. L'aperçu se met à jour au fur et à mesure.",
-    "empty": "Aucun rapport pour l'instant. Créez le premier.",
     "saved": "Rapport enregistré.",
     "name": "Nom",
     "description": "Description (facultatif)",
@@ -811,7 +812,10 @@
       "min": "Minimum",
       "max": "Maximum",
       "rate": "Taux"
-    }
+    },
+    "subtitle": "Créer des graphiques et des tableaux, les enregistrer et choisir ceux affichés dans l'aperçu.",
+    "builderSubtitle": "Choisir ce qui est tracé, regroupé et calculé. L'aperçu se met à jour automatiquement.",
+    "empty": "Aucun rapport pour l'instant. Créer le premier."
   },
   "patterns": {
     "title": "Schémas qui se répètent",

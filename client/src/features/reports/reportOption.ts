@@ -22,13 +22,13 @@ export function reportOption(
                 trigger: 'item',
                 valueFormatter: (v: number) => formatMeasure(first, v),
             },
-            legend: { ...base.legend, type: 'scroll', bottom: 0 },
+            legend: { ...base.legend, type: 'scroll', top: 'auto', bottom: 0 },
             series: [
                 {
                     name: names[0],
                     type: 'pie',
                     radius: ['40%', '68%'],
-                    center: ['50%', '45%'],
+                    center: ['50%', '42%'],
                     color: t.palette,
                     label: { color: t.fg },
                     data: result.labels.map((l, i) => ({

@@ -348,21 +348,13 @@ export function ReportBuilder() {
                 </Card>
 
                 <Card className="xl:col-span-2">
-                    <CardHeader
-                        title={t('reports.preview')}
-                        subtitle={name || t('reports.untitled')}
-                    />
+                    <CardHeader title={t('reports.preview')} />
                     {preview.isError ? (
                         <ErrorState error={preview.error} onRetry={() => preview.refetch()} />
                     ) : !ready ? (
                         <p className="text-sm text-muted">{t('reports.scatterNeedsTwo')}</p>
                     ) : (
-                        <ReportChart
-                            title={name || t('reports.untitled')}
-                            config={previewConfig}
-                            result={preview.data}
-                            height={360}
-                        />
+                        <ReportChart config={previewConfig} result={preview.data} height={360} />
                     )}
                 </Card>
             </div>

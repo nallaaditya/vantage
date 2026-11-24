@@ -247,8 +247,8 @@ export function AppearanceSection({ settings }: { settings: Settings }) {
 
     return (
         <Section
-            title={t('settings.appearance.title')}
-            hint={t('settings.appearance.hint')}
+            title={t('settings.statusStyle.title')}
+            hint={t('settings.statusStyle.hint')}
             scope="account"
         >
             <div className="flex flex-col gap-3">
@@ -258,7 +258,7 @@ export function AppearanceSection({ settings }: { settings: Settings }) {
                             <Badge tone={s}>{labels[s] || t(`health.${s}`)}</Badge>
                         </span>
                         <input
-                            aria-label={`${t('settings.appearance.name')}: ${t(`health.${s}`)}`}
+                            aria-label={`${t('settings.statusStyle.name')}: ${t(`health.${s}`)}`}
                             value={labels[s] ?? ''}
                             maxLength={24}
                             placeholder={t(`health.${s}`)}
@@ -269,14 +269,14 @@ export function AppearanceSection({ settings }: { settings: Settings }) {
                             <>
                                 <input
                                     type="color"
-                                    aria-label={`${t('settings.appearance.colour')}: ${t(`health.${s}`)}`}
+                                    aria-label={`${t('settings.statusStyle.colour')}: ${t(`health.${s}`)}`}
                                     value={colors[s] ?? '#808080'}
                                     onChange={(e) => setColors({ ...colors, [s]: e.target.value })}
                                     className="h-9 w-12 cursor-pointer rounded-md border border-line bg-surface"
                                 />
                                 {colors[s] && (
                                     <Button onClick={() => setColors({ ...colors, [s]: null })}>
-                                        {t('settings.appearance.useTheme')}
+                                        {t('settings.statusStyle.useTheme')}
                                     </Button>
                                 )}
                             </>

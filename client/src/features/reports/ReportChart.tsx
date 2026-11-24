@@ -15,13 +15,14 @@ function strength(r: number): 'strong' | 'moderate' | 'weak' {
 }
 
 export function ReportChart({
-    title,
+    title = '',
     subtitle,
     config,
     result,
     height = 300,
 }: {
-    title: string;
+    /** Leave out when the surrounding card already has a heading */
+    title?: string;
     subtitle?: string;
     config: ReportConfig;
     result: ReportResult | undefined;
@@ -50,7 +51,6 @@ export function ReportChart({
         <div className="flex flex-col gap-2">
             {config.chart === 'table' ? (
                 <div className="-mx-4 overflow-x-auto px-4">
-                    <p className="text-md font-semibold">{title}</p>
                     <table className="mt-2 w-full min-w-[420px] text-left text-sm">
                         <thead className="text-xs text-muted">
                             <tr>
@@ -80,10 +80,11 @@ export function ReportChart({
                 </div>
             ) : (
                 <ChartCard
+                    bare
                     title={title}
                     subtitle={subtitle}
                     option={option}
-                    ariaLabel={title}
+                    ariaLabel={title || t('reports.title')}
                     height={height}
                 />
             )}

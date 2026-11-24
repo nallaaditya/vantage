@@ -37,12 +37,9 @@
   "errors": {
     "INTERNAL_ERROR": "我们这边出了点问题，请重试。",
     "VALIDATION_FAILED": "部分信息无效。",
-    "NOT_FOUND": "找不到您请求的内容。",
     "RATE_LIMITED": "请求过多，请稍候。",
     "BAD_REQUEST": "无法理解该请求。",
-    "NETWORK_ERROR": "无法连接到服务器。请检查网络后重试。",
     "NO_DATA": "还没有数据。请先加载数据集。",
-    "FORBIDDEN": "您没有执行此操作的权限。",
     "STORAGE_NOT_CONFIGURED": "此服务器尚未配置文件存储。",
     "FILE_TOO_LARGE": "文件过大，上限为 100 MB。",
     "UPLOAD_INCOMPLETE": "上传未完成，请重新上传文件。",
@@ -51,7 +48,10 @@
     "JOB_NOT_READY": "该文件尚未准备好。",
     "UNSUPPORTED_FILE": "请选择 Excel (.xlsx) 文件。",
     "AI_NOT_CONFIGURED": "此服务器尚未开启 AI 助手。",
-    "AI_UNAVAILABLE": "AI 服务没有响应，请稍后再试。"
+    "AI_UNAVAILABLE": "AI 服务没有响应，请稍后再试。",
+    "NOT_FOUND": "未找到所请求的内容。",
+    "NETWORK_ERROR": "无法连接到服务器。请检查网络连接后重试。",
+    "FORBIDDEN": "此操作需要相应权限。"
   },
   "health": {
     "good": "正常",
@@ -153,15 +153,14 @@
       "stale": "正在变冷"
     },
     "cumulative": "累计收入与目标",
-    "cumulativeSub": "已交付收入的累计值,对比目标应达到的进度。",
     "pace": {
       "title": "我们能达成目标吗?",
       "day": "第 {{elapsed}} 天,共 {{total}} 天",
-      "should": "您应已完成目标的 {{expected}}",
-      "actual": "目前为 {{actual}}",
       "aria": "已完成目标的 {{actual}}%,当前应达 {{expected}}%",
-      "landing": "按此节奏,本月将收于 {{amount}},为目标的 {{pct}}。",
-      "landingNoTarget": "按此节奏,本月将收于 {{amount}}。没有可对比的目标。"
+      "landingNoTarget": "按此节奏,本月将收于 {{amount}}。没有可对比的目标。",
+      "should": "当前应达:目标的 {{expected}}",
+      "actual": "实际达成:{{actual}}",
+      "landing": "按当前节奏,本月预计收于 {{amount}},为目标的 {{pct}}。"
     },
     "drivers": {
       "title": "差距从何而来?",
@@ -186,7 +185,8 @@
       "sub": "仅异常值着色。点击分店查看详情。",
       "branch": "分店",
       "attainment": "目标达成"
-    }
+    },
+    "cumulativeSub": "已交付收入累计值与本期累计目标的对比。"
   },
   "severity": {
     "high": "高",
@@ -300,12 +300,12 @@
     "summary_other": "共 {{count}} 项行动，最紧急的在前",
     "stake": "涉及金额",
     "recoverable": "现实可挽回金额",
-    "recoverableHint": "涉及金额乘以可在设置中修改的挽回率。",
     "rankBy": "排序依据",
     "rank": {
       "urgency": "紧急程度",
       "recoverable": "可挽回金额"
-    }
+    },
+    "recoverableHint": "涉及金额乘以可在设置中修改的挽回率。"
   },
   "status": {
     "new": "新建",
@@ -343,7 +343,6 @@
   },
   "import": {
     "title": "导入",
-    "subtitle": "导入您自己的数据：上传 Excel 文件，匹配列，然后加载线索。",
     "tabsLabel": "导入分区",
     "tabs": {
       "upload": "上传 Excel",
@@ -414,13 +413,13 @@
     },
     "run": {
       "working": "正在后台导入",
-      "leaveHint": "您可以离开此页面，进度也会显示在下载中。",
       "done": "导入完成",
       "failed": "导入未能完成",
       "saved_other": "已保存 {{formatted}} 条线索",
       "rejected_other": "已拒绝 {{formatted}} 行",
       "viewDashboard": "查看仪表盘",
-      "another": "导入另一个文件"
+      "another": "导入另一个文件",
+      "leaveHint": "可以关闭此页面。进度也会显示在“下载”中。"
     },
     "connectors": {
       "hint": "可以为工作区提供数据的来源。Excel 已就绪，其他来源将通过同一连接器接口接入。",
@@ -434,7 +433,8 @@
       "file": "文件",
       "saved": "已保存",
       "rejected": "已拒绝"
-    }
+    },
+    "subtitle": "上传 Excel 文件,匹配列并导入线索。"
   },
   "connectors": {
     "jsonFile": "JSON 文件（示例数据集）",
@@ -444,7 +444,6 @@
   },
   "settings": {
     "title": "设置",
-    "subtitle": "让应用贴合您的工作方式。",
     "saved": "设置已保存。",
     "save": "保存",
     "scope": {
@@ -453,11 +452,8 @@
     },
     "appearance": {
       "language": "语言",
-      "title": "状态名称与颜色",
-      "hint": "重命名状态并选择喜欢的颜色。留空则保持默认。",
-      "name": "名称",
-      "colour": "颜色",
-      "useTheme": "使用主题色"
+      "title": "外观",
+      "hint": "主题和语言仅保存在此设备上。"
     },
     "currency": {
       "title": "货币",
@@ -468,7 +464,6 @@
       "noRate": "目前没有可用汇率，因此金额仍以卢比显示。",
       "live": "{{date}} 的实时汇率",
       "manual": "手动汇率",
-      "override": "设置自己的汇率（每 1 {{code}} 对应 ₹）",
       "useLive": "使用实时汇率",
       "names": {
         "INR": "印度卢比",
@@ -479,7 +474,8 @@
         "CNY": "人民币",
         "KRW": "韩元",
         "AED": "阿联酋迪拉姆"
-      }
+      },
+      "override": "设置手动汇率(每 1 {{code}} 对应 ₹)"
     },
     "analysis": {
       "title": "分析",
@@ -518,6 +514,13 @@
       "topN": "显示前几名",
       "bottomN": "显示后几名"
     },
+    "statusStyle": {
+      "title": "状态名称与颜色",
+      "name": "名称",
+      "colour": "颜色",
+      "useTheme": "使用主题色",
+      "hint": "可重命名状态并选择颜色。留空则保持默认。"
+    },
     "dashboard": {
       "title": "概览布局",
       "hint": "选择概览页显示哪些卡片和核心数字,以及显示顺序。",
@@ -531,13 +534,14 @@
     },
     "ai": {
       "title": "AI 写作设置",
-      "hint": "设置回答的长度、摘要的要求以及您自己的行文风格。无论在此填写什么,AI 都只会使用应用已计算出的数字。",
       "maxWords": "回答最大字数(100 至 1500)",
       "briefing": "摘要的要求",
       "briefingHint": "在应出现分店、顾问或集团名称的位置写 {scope}。",
       "extra": "行文风格(可选)",
-      "extraHint": "例如:“总是先说最弱的展厅”或“句子要短”。这些设置无法覆盖准确性规则。"
-    }
+      "extraHint": "例如:“总是先说最弱的展厅”或“句子要短”。这些设置无法覆盖准确性规则。",
+      "hint": "设置回答的最大长度、摘要的要求和行文风格。无论此处填写什么,AI 都只会使用应用已计算出的数字。"
+    },
+    "subtitle": "本设备的偏好设置和整个工作区的规则。"
   },
   "leads": {
     "title": "线索",
@@ -616,7 +620,6 @@
   },
   "ai": {
     "title": "AI 助手",
-    "subtitle": "用日常语言询问您的经销商情况。回答只使用本应用已计算出的数字。",
     "try": "试试这样问",
     "suggest": {
       "worst": "哪家门店最需要帮助，原因是什么？",
@@ -624,7 +627,6 @@
       "cold": "哪些线索正在变冷，由谁负责？",
       "source": "哪个线索来源转化率最高？"
     },
-    "placeholder": "就您的数据提问",
     "send": "提问",
     "thinking": "正在生成回答",
     "disclaimer": "AI 可能会读错数字。数据中找不到的数字会被标出。客户姓名和电话号码绝不会发送给模型。",
@@ -639,7 +641,9 @@
       "generate": "撰写摘要",
       "again": "重新撰写",
       "hint": "对本页数字的简短解读，以及本周要做的一件事。"
-    }
+    },
+    "subtitle": "用日常语言询问经销商的情况。回答仅基于本应用已计算出的数字。",
+    "placeholder": "就数据提问"
   },
   "insightType": {
     "stale_leads": "变冷线索",
@@ -652,7 +656,6 @@
   },
   "compare": {
     "title": "周期对比",
-    "subtitle": "并排对比任意两个周期:本月对上月、今年对去年,或自定义日期。",
     "preset": "对比方式",
     "presets": {
       "monthOnMonth": "本月对上月",
@@ -675,7 +678,8 @@
     "thisPeriod": "本期",
     "thatPeriod": "对比期",
     "change": "变化",
-    "noEarlier": "对比期内没有数据,因此无法对比。"
+    "noEarlier": "对比期内没有数据,因此无法对比。",
+    "subtitle": "并排对比任意两个周期:本月对上月、今年对去年,或自定义日期。"
   },
   "rank": {
     "measure": "指标",
@@ -713,12 +717,9 @@
   },
   "reports": {
     "title": "报表",
-    "subtitle": "自建图表和表格并保存,选择哪些显示在概览页。",
     "new": "新建报表",
     "edit": "编辑报表",
     "editShort": "编辑",
-    "builderSubtitle": "选择要绘制的图表、分组方式和计算内容。预览会实时更新。",
-    "empty": "还没有报表。创建第一个吧。",
     "saved": "报表已保存。",
     "name": "名称",
     "description": "说明(可选)",
@@ -794,7 +795,10 @@
       "min": "最小值",
       "max": "最大值",
       "rate": "比率"
-    }
+    },
+    "subtitle": "创建并保存图表和表格,选择显示在概览页的内容。",
+    "builderSubtitle": "选择要绘制的图表、分组方式和计算内容。预览会自动更新。",
+    "empty": "暂无报表。请创建第一个报表。"
   },
   "patterns": {
     "title": "反复出现的规律",

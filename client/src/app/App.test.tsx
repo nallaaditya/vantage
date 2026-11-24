@@ -58,7 +58,7 @@ describe('App', () => {
     it('shows a translated error with a retry when the API is down', async () => {
         vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
         renderApp(<App />);
-        expect(await screen.findByText(/Cannot reach the server/)).toBeInTheDocument();
+        expect(await screen.findByText(/The server cannot be reached/)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
     });
 
