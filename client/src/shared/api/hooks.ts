@@ -22,6 +22,7 @@ import type {
     Overview,
     Rank,
     Compare,
+    Patterns,
     Report,
     ReportCatalog,
     ReportConfig,
@@ -56,6 +57,13 @@ export const useOverview = (p: ApiParams, enabled = true) =>
     useQuery({
         queryKey: keys.overview(p),
         queryFn: () => api.get<Overview>('/metrics/overview', p),
+        enabled,
+    });
+
+export const usePatterns = (p: ApiParams, enabled = true) =>
+    useQuery({
+        queryKey: ['patterns', p],
+        queryFn: () => api.get<Patterns>('/insights/patterns', p),
         enabled,
     });
 

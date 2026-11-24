@@ -307,7 +307,12 @@
     "summary_one": "{{count}} acción",
     "stake": "Valor en juego",
     "recoverable": "Recuperable de forma realista",
-    "recoverableHint": "Valor en juego por una tasa de recuperación que puedes cambiar en Ajustes."
+    "recoverableHint": "Valor en juego por una tasa de recuperación que puedes cambiar en Ajustes.",
+    "rankBy": "Ordenar por",
+    "rank": {
+      "urgency": "Urgencia",
+      "recoverable": "₹ recuperable"
+    }
   },
   "status": {
     "new": "Nuevo",
@@ -797,6 +802,50 @@
       "min": "Mínimo",
       "max": "Máximo",
       "rate": "Tasa"
+    }
+  },
+  "patterns": {
+    "title": "Patrones que se repiten",
+    "sub": "Detectados en operaciones pasadas. Cada uno indica en cuántas se basa, qué está en juego y qué hacer.",
+    "none": "No se encontraron patrones repetidos en este periodo.",
+    "seen": "Visto en {{n}} operaciones pasadas",
+    "plan": "Qué hacer",
+    "seasonal": "Los patrones estacionales requieren 12 meses o más de historial. Estos datos cubren {{months}} meses, así que no se afirma ninguno.",
+    "confidence": {
+      "high": "Confianza alta",
+      "medium": "Confianza media",
+      "low": "Confianza baja"
+    },
+    "loss_concentration": {
+      "title": "{{branch}} sigue perdiendo operaciones por «{{reason}}»",
+      "summary": "El {{share}}% de las operaciones perdidas de {{branch}} dan este motivo, frente al {{groupShare}}% del grupo."
+    },
+    "weak_source": {
+      "title": "{{source}} trae leads pero pocas entregas",
+      "summary": "{{leads}} leads convirtieron al {{conversion}}% frente al {{groupConversion}}% del grupo: unas {{missedUnits}} ventas perdidas."
+    },
+    "slow_model": {
+      "title": "{{model}} tarda más en entregarse",
+      "summary": "{{units}} entregas tardaron {{days}} días de media, frente a {{groupDays}} días en todos los modelos."
+    },
+    "steps": {
+      "altLenders": "Volver a presentar a otras financieras",
+      "longerTenure": "Ofrecer un plazo de préstamo más largo",
+      "financeDesk": "Revisar cómo gestiona las aprobaciones el área de financiación",
+      "otherChannel": "Probar otro canal, como WhatsApp o una visita",
+      "callList": "Preparar una lista de llamadas por valor y antigüedad",
+      "reassign": "Reasignar a asesores con capacidad libre",
+      "counterOffer": "Hacer una contraoferta dentro de los límites aprobados",
+      "valueSelling": "Entrenar al equipo para vender valor, no solo precio",
+      "reviewPricing": "Comparar precios con concesionarios cercanos",
+      "testDriveReview": "Revisar cómo se hacen las pruebas de manejo",
+      "pairWithTop": "Emparejar con un mejor asesor y revisar las operaciones juntos",
+      "followUpFast": "Hacer seguimiento en el día posterior a la prueba",
+      "reviewLosses": "Revisar con el equipo estas operaciones perdidas",
+      "shiftSpend": "Mover el gasto de marketing hacia los orígenes que entregan",
+      "routeToBest": "Dirigir estos leads a los asesores que mejor los convierten",
+      "checkStock": "Revisar el stock y la asignación de este modelo",
+      "checkFinance": "Revisar los retrasos de financiación y papeleo de este modelo"
     }
   }
 }

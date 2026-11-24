@@ -664,6 +664,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/insights/patterns': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What keeps repeating in the history, how many past deals show it, and what to do */
+        get: operations['InsightsController_patterns'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1801,6 +1818,43 @@ export interface components {
                 };
             }[];
         };
+        PatternsDto_Output: {
+            asOf: string;
+            range: {
+                from: string;
+                to: string;
+            };
+            notes: {
+                /** @description Whole months of history in the data */
+                months: number;
+                /** @description Seasonal patterns need a year or more of history */
+                seasonalityReliable: boolean;
+            };
+            items: {
+                id: string;
+                /** @enum {string} */
+                type: 'loss_concentration' | 'weak_source' | 'slow_model';
+                /**
+                 * @description From how many past deals the pattern rests on
+                 * @enum {string}
+                 */
+                confidence: 'high' | 'medium' | 'low';
+                /** @description Past leads or deliveries the pattern is seen in */
+                evidenceCount: number;
+                valueAtStake: number;
+                recoverable: number;
+                owner: {
+                    /** @enum {string} */
+                    kind: 'branch' | 'team';
+                    name: string | null;
+                };
+                /** @description Ranked mitigation steps, as keys of patterns.steps.<key> */
+                steps: string[];
+                params: {
+                    [key: string]: string | number;
+                };
+            }[];
+        };
     };
     responses: never;
     parameters: never;
@@ -2804,6 +2858,37 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['InsightsDto_Output'];
+                };
+            };
+        };
+    };
+    InsightsController_patterns: {
+        parameters: {
+            query?: {
+                /** @description Start of the period (default: first lead in the data) */
+                from?: string;
+                /** @description End of the period (default: asOf) */
+                to?: string;
+                /** @description "Today" for stale and pipeline checks (default: latest activity in the data) */
+                asOf?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                staleDays?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PatternsDto_Output'];
                 };
             };
         };

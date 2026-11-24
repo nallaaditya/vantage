@@ -307,7 +307,12 @@
     "summary_one": "{{count}} action",
     "stake": "Value at stake",
     "recoverable": "Realistically recoverable",
-    "recoverableHint": "Value at stake times a recovery rate you can change in Settings."
+    "recoverableHint": "Value at stake times a recovery rate you can change in Settings.",
+    "rankBy": "Rank by",
+    "rank": {
+      "urgency": "Urgency",
+      "recoverable": "Recoverable ₹"
+    }
   },
   "status": {
     "new": "New",
@@ -797,6 +802,50 @@
       "min": "Lowest",
       "max": "Highest",
       "rate": "Rate"
+    }
+  },
+  "patterns": {
+    "title": "Patterns that keep repeating",
+    "sub": "Found in past deals. Each one shows how many deals it rests on, what is at stake and what to do.",
+    "none": "No repeating patterns found in this period.",
+    "seen": "Seen in {{n}} past deals",
+    "plan": "What to do",
+    "seasonal": "Seasonal patterns need 12 or more months of history. This data covers {{months}} months, so none are claimed.",
+    "confidence": {
+      "high": "High confidence",
+      "medium": "Medium confidence",
+      "low": "Low confidence"
+    },
+    "loss_concentration": {
+      "title": "{{branch}} keeps losing deals to \"{{reason}}\"",
+      "summary": "{{share}}% of {{branch}}'s lost deals give this reason, against {{groupShare}}% across the group."
+    },
+    "weak_source": {
+      "title": "{{source}} brings leads but few deliveries",
+      "summary": "{{leads}} leads converted at {{conversion}}% against {{groupConversion}}% for the group: about {{missedUnits}} cars missed."
+    },
+    "slow_model": {
+      "title": "{{model}} takes longer to deliver",
+      "summary": "{{units}} deliveries averaged {{days}} days against {{groupDays}} days for all models."
+    },
+    "steps": {
+      "altLenders": "Resubmit to alternate lenders",
+      "longerTenure": "Offer a longer loan tenure",
+      "financeDesk": "Review how the finance desk handles approvals",
+      "otherChannel": "Try a different channel, such as WhatsApp or a visit",
+      "callList": "Build a call list sorted by value and recency",
+      "reassign": "Reassign to reps with free capacity",
+      "counterOffer": "Offer a counter within approval limits",
+      "valueSelling": "Coach the team to sell value, not just price",
+      "reviewPricing": "Review pricing against nearby dealers",
+      "testDriveReview": "Review how test drives are run",
+      "pairWithTop": "Pair with a top performer and review the deals together",
+      "followUpFast": "Follow up within a day of the test drive",
+      "reviewLosses": "Review these lost deals with the team",
+      "shiftSpend": "Shift marketing spend towards sources that deliver",
+      "routeToBest": "Route these leads to the reps who convert them best",
+      "checkStock": "Check stock and allotment for this model",
+      "checkFinance": "Check finance and paperwork delays for this model"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react';
-import { funnel, insights, meta, overview, reps, status } from '@/test/fixtures';
+import { funnel, insights, meta, overview, patterns, reps, status } from '@/test/fixtures';
 import { mockApi, renderApp } from '@/test/utils';
 import { App } from './App';
 
@@ -13,6 +13,7 @@ const routes = {
     'GET /metrics/reps': reps,
     'GET /metrics/funnel': funnel,
     'GET /insights': insights,
+    'GET /insights/patterns': patterns,
 };
 
 describe('drill-down', () => {
@@ -71,6 +72,15 @@ describe('drill-down', () => {
             'href',
             '/branches/B3',
         );
+        // what keeps repeating, with the evidence and a plan
+        expect(
+            await screen.findByText('Social media brings leads but few deliveries'),
+        ).toBeInTheDocument();
+        expect(screen.getByText('Seen in 72 past deals')).toBeInTheDocument();
+        expect(
+            screen.getByText('Shift marketing spend towards sources that deliver'),
+        ).toBeInTheDocument();
+        expect(screen.getByText(/Seasonal patterns need 12 or more months/)).toBeInTheDocument();
     });
 
     it('Funnel page shows stage reach and loss totals', async () => {

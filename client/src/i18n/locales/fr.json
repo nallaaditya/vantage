@@ -307,7 +307,12 @@
     "summary_one": "{{count}} action",
     "stake": "Valeur en jeu",
     "recoverable": "Récupérable de façon réaliste",
-    "recoverableHint": "Valeur en jeu multipliée par un taux de récupération modifiable dans les réglages."
+    "recoverableHint": "Valeur en jeu multipliée par un taux de récupération modifiable dans les réglages.",
+    "rankBy": "Classer par",
+    "rank": {
+      "urgency": "Urgence",
+      "recoverable": "₹ récupérable"
+    }
   },
   "status": {
     "new": "Nouveau",
@@ -797,6 +802,50 @@
       "min": "Minimum",
       "max": "Maximum",
       "rate": "Taux"
+    }
+  },
+  "patterns": {
+    "title": "Schémas qui se répètent",
+    "sub": "Repérés dans les ventes passées. Chacun indique sur combien de dossiers il repose, ce qui est en jeu et quoi faire.",
+    "none": "Aucun schéma récurrent trouvé sur cette période.",
+    "seen": "Observé dans {{n}} dossiers passés",
+    "plan": "Que faire",
+    "seasonal": "Les schémas saisonniers demandent au moins 12 mois d'historique. Ces données couvrent {{months}} mois : aucun n'est avancé.",
+    "confidence": {
+      "high": "Confiance élevée",
+      "medium": "Confiance moyenne",
+      "low": "Confiance faible"
+    },
+    "loss_concentration": {
+      "title": "{{branch}} perd sans cesse des ventes pour « {{reason}} »",
+      "summary": "{{share}} % des ventes perdues de {{branch}} citent ce motif, contre {{groupShare}} % pour le groupe."
+    },
+    "weak_source": {
+      "title": "{{source}} amène des leads mais peu de livraisons",
+      "summary": "{{leads}} leads convertis à {{conversion}} % contre {{groupConversion}} % pour le groupe : environ {{missedUnits}} voitures manquées."
+    },
+    "slow_model": {
+      "title": "{{model}} est plus long à livrer",
+      "summary": "{{units}} livraisons en {{days}} jours en moyenne, contre {{groupDays}} jours pour tous les modèles."
+    },
+    "steps": {
+      "altLenders": "Soumettre à d'autres prêteurs",
+      "longerTenure": "Proposer une durée de prêt plus longue",
+      "financeDesk": "Revoir le traitement des accords par le service financement",
+      "otherChannel": "Essayer un autre canal, comme WhatsApp ou une visite",
+      "callList": "Dresser une liste d'appels triée par valeur et ancienneté",
+      "reassign": "Réaffecter aux conseillers disponibles",
+      "counterOffer": "Faire une contre-offre dans les limites autorisées",
+      "valueSelling": "Coacher l'équipe à vendre la valeur, pas seulement le prix",
+      "reviewPricing": "Comparer les prix avec les concessions voisines",
+      "testDriveReview": "Revoir le déroulement des essais",
+      "pairWithTop": "Associer à un meilleur conseiller et revoir les dossiers ensemble",
+      "followUpFast": "Relancer dans la journée qui suit l'essai",
+      "reviewLosses": "Passer en revue ces ventes perdues avec l'équipe",
+      "shiftSpend": "Réorienter le budget marketing vers les sources qui livrent",
+      "routeToBest": "Orienter ces leads vers les conseillers qui les convertissent le mieux",
+      "checkStock": "Vérifier le stock et l'allocation de ce modèle",
+      "checkFinance": "Vérifier les retards de financement et de papiers pour ce modèle"
     }
   }
 }

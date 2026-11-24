@@ -300,7 +300,12 @@
     "summary_other": "アクション{{count}}件（緊急度の高い順）",
     "stake": "危険にさらされた金額",
     "recoverable": "現実的に回収できる額",
-    "recoverableHint": "危険金額に、設定で変更できる回収率を掛けた値。"
+    "recoverableHint": "危険金額に、設定で変更できる回収率を掛けた値。",
+    "rankBy": "並び替え",
+    "rank": {
+      "urgency": "緊急度",
+      "recoverable": "回収見込み額"
+    }
   },
   "status": {
     "new": "新規",
@@ -780,6 +785,50 @@
       "min": "最小",
       "max": "最大",
       "rate": "率"
+    }
+  },
+  "patterns": {
+    "title": "繰り返し起きているパターン",
+    "sub": "過去の商談から見つけたものです。根拠の件数、金額、取るべき対応を示します。",
+    "none": "この期間に繰り返しパターンは見つかりませんでした。",
+    "seen": "過去{{n}}件の商談で確認",
+    "plan": "取るべき対応",
+    "seasonal": "季節パターンの判定には12か月以上の履歴が必要です。このデータは{{months}}か月分のため、判定していません。",
+    "confidence": {
+      "high": "信頼度: 高",
+      "medium": "信頼度: 中",
+      "low": "信頼度: 低"
+    },
+    "loss_concentration": {
+      "title": "{{branch}}は「{{reason}}」で失注し続けています",
+      "summary": "{{branch}}の失注の{{share}}%がこの理由で、全体では{{groupShare}}%です。"
+    },
+    "weak_source": {
+      "title": "{{source}}はリードが多いのに納車が少ない",
+      "summary": "リード{{leads}}件の成約率は{{conversion}}%で、全体は{{groupConversion}}%。約{{missedUnits}}台を逃しています。"
+    },
+    "slow_model": {
+      "title": "{{model}}は納車に時間がかかります",
+      "summary": "{{units}}台の納車は平均{{days}}日で、全モデル平均は{{groupDays}}日です。"
+    },
+    "steps": {
+      "altLenders": "別の金融機関に再申請する",
+      "longerTenure": "より長い返済期間を提案する",
+      "financeDesk": "ファイナンス窓口の承認の流れを見直す",
+      "otherChannel": "WhatsAppや訪問など別の手段を試す",
+      "callList": "金額と最近の接触順で架電リストを作る",
+      "reassign": "余力のある担当者に振り分ける",
+      "counterOffer": "承認範囲内で対抗オファーを出す",
+      "valueSelling": "価格だけでなく価値で売るよう指導する",
+      "reviewPricing": "近隣ディーラーと価格を比較する",
+      "testDriveReview": "試乗の進め方を見直す",
+      "pairWithTop": "成績上位者と組ませ、商談を一緒に見直す",
+      "followUpFast": "試乗の翌日までにフォローする",
+      "reviewLosses": "これらの失注をチームで振り返る",
+      "shiftSpend": "納車につながるリード獲得元へ広告費を移す",
+      "routeToBest": "このリードは成約率の高い担当者に回す",
+      "checkStock": "このモデルの在庫と割当を確認する",
+      "checkFinance": "このモデルの融資・書類の遅れを確認する"
     }
   }
 }

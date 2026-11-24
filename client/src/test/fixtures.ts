@@ -176,3 +176,28 @@ export const funnel: Funnel = {
         byStageReason: [{ status: 'new', reason: 'Financing not approved', count: 10 }],
     },
 };
+
+export const patterns = {
+    asOf: '2025-12-31',
+    range: overview.range,
+    notes: { months: 7, seasonalityReliable: false },
+    items: [
+        {
+            id: 'weak_source:social_media',
+            type: 'weak_source' as const,
+            confidence: 'high' as const,
+            evidenceCount: 72,
+            valueAtStake: 31_000_000,
+            recoverable: 7_896_688,
+            owner: { kind: 'team' as const, name: null },
+            steps: ['shiftSpend', 'routeToBest'],
+            params: {
+                source: 'social_media',
+                leads: 72,
+                conversion: 13.9,
+                groupConversion: 31.4,
+                missedUnits: 13,
+            },
+        },
+    ],
+};

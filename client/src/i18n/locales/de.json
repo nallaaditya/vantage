@@ -307,7 +307,12 @@
     "summary_one": "{{count}} Aktion",
     "stake": "Wert auf dem Spiel",
     "recoverable": "Realistisch zurückholbar",
-    "recoverableHint": "Wert auf dem Spiel mal einer Rückholquote, die Sie in den Einstellungen ändern."
+    "recoverableHint": "Wert auf dem Spiel mal einer Rückholquote, die Sie in den Einstellungen ändern.",
+    "rankBy": "Rangfolge nach",
+    "rank": {
+      "urgency": "Dringlichkeit",
+      "recoverable": "Zurückholbar ₹"
+    }
   },
   "status": {
     "new": "Neu",
@@ -797,6 +802,50 @@
       "min": "Minimum",
       "max": "Maximum",
       "rate": "Quote"
+    }
+  },
+  "patterns": {
+    "title": "Muster, die sich wiederholen",
+    "sub": "Aus vergangenen Abschlüssen erkannt. Jedes zeigt, auf wie vielen Fällen es beruht, was auf dem Spiel steht und was zu tun ist.",
+    "none": "In diesem Zeitraum wurden keine sich wiederholenden Muster gefunden.",
+    "seen": "In {{n}} früheren Fällen beobachtet",
+    "plan": "Was zu tun ist",
+    "seasonal": "Saisonale Muster brauchen mindestens 12 Monate Historie. Diese Daten umfassen {{months}} Monate, daher werden keine behauptet.",
+    "confidence": {
+      "high": "Hohe Sicherheit",
+      "medium": "Mittlere Sicherheit",
+      "low": "Geringe Sicherheit"
+    },
+    "loss_concentration": {
+      "title": "{{branch}} verliert immer wieder wegen „{{reason}}\"",
+      "summary": "{{share}} % der verlorenen Abschlüsse von {{branch}} nennen diesen Grund, in der Gruppe sind es {{groupShare}} %."
+    },
+    "weak_source": {
+      "title": "{{source}} bringt Leads, aber wenig Auslieferungen",
+      "summary": "{{leads}} Leads wurden zu {{conversion}} % umgesetzt, die Gruppe zu {{groupConversion}} %: etwa {{missedUnits}} Fahrzeuge entgangen."
+    },
+    "slow_model": {
+      "title": "{{model}} wird langsamer geliefert",
+      "summary": "{{units}} Auslieferungen dauerten im Schnitt {{days}} Tage, alle Modelle {{groupDays}} Tage."
+    },
+    "steps": {
+      "altLenders": "Bei alternativen Kreditgebern erneut einreichen",
+      "longerTenure": "Eine längere Laufzeit anbieten",
+      "financeDesk": "Den Genehmigungsablauf des Finanzteams prüfen",
+      "otherChannel": "Anderen Kanal versuchen, etwa WhatsApp oder einen Besuch",
+      "callList": "Anrufliste nach Wert und Aktualität erstellen",
+      "reassign": "Beratern mit freier Kapazität zuweisen",
+      "counterOffer": "Gegenangebot im Rahmen der Freigabe machen",
+      "valueSelling": "Das Team schulen, Wert statt nur Preis zu verkaufen",
+      "reviewPricing": "Preise mit nahen Händlern vergleichen",
+      "testDriveReview": "Ablauf der Probefahrten prüfen",
+      "pairWithTop": "Mit einem Top-Berater koppeln und die Fälle gemeinsam prüfen",
+      "followUpFast": "Innerhalb eines Tages nach der Probefahrt nachfassen",
+      "reviewLosses": "Diese verlorenen Abschlüsse im Team besprechen",
+      "shiftSpend": "Marketingbudget zu Quellen verschieben, die liefern",
+      "routeToBest": "Diese Leads an die Berater mit der besten Quote geben",
+      "checkStock": "Bestand und Zuteilung dieses Modells prüfen",
+      "checkFinance": "Verzögerungen bei Finanzierung und Papieren prüfen"
     }
   }
 }

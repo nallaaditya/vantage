@@ -300,7 +300,12 @@
     "summary_other": "액션 {{count}}건, 긴급한 순",
     "stake": "위험 금액",
     "recoverable": "현실적으로 회수 가능한 금액",
-    "recoverableHint": "위험 금액에 설정에서 바꿀 수 있는 회수율을 곱한 값."
+    "recoverableHint": "위험 금액에 설정에서 바꿀 수 있는 회수율을 곱한 값.",
+    "rankBy": "정렬 기준",
+    "rank": {
+      "urgency": "긴급도",
+      "recoverable": "회수 가능 금액"
+    }
   },
   "status": {
     "new": "신규",
@@ -780,6 +785,50 @@
       "min": "최소",
       "max": "최대",
       "rate": "비율"
+    }
+  },
+  "patterns": {
+    "title": "반복되는 패턴",
+    "sub": "과거 거래에서 찾아낸 것입니다. 근거 건수, 위험 금액, 해야 할 일을 보여줍니다.",
+    "none": "이 기간에는 반복되는 패턴이 없습니다.",
+    "seen": "과거 거래 {{n}}건에서 확인",
+    "plan": "해야 할 일",
+    "seasonal": "계절 패턴에는 12개월 이상의 이력이 필요합니다. 이 데이터는 {{months}}개월이라 판단하지 않았습니다.",
+    "confidence": {
+      "high": "신뢰도 높음",
+      "medium": "신뢰도 보통",
+      "low": "신뢰도 낮음"
+    },
+    "loss_concentration": {
+      "title": "{{branch}}이(가) \"{{reason}}\" 때문에 계속 실주합니다",
+      "summary": "{{branch}} 실주의 {{share}}%가 이 사유이며, 그룹 전체는 {{groupShare}}%입니다."
+    },
+    "weak_source": {
+      "title": "{{source}}은(는) 리드는 많지만 인도가 적습니다",
+      "summary": "리드 {{leads}}건의 전환율은 {{conversion}}%로 그룹 {{groupConversion}}%보다 낮아 약 {{missedUnits}}대를 놓쳤습니다."
+    },
+    "slow_model": {
+      "title": "{{model}}은(는) 인도가 더 오래 걸립니다",
+      "summary": "{{units}}건 인도에 평균 {{days}}일이 걸려 전체 모델 평균 {{groupDays}}일보다 깁니다."
+    },
+    "steps": {
+      "altLenders": "다른 금융사에 재신청",
+      "longerTenure": "더 긴 대출 기간 제안",
+      "financeDesk": "금융 데스크의 승인 절차 점검",
+      "otherChannel": "WhatsApp이나 방문 등 다른 채널 시도",
+      "callList": "금액과 최근 접촉 순으로 연락 목록 만들기",
+      "reassign": "여유 있는 담당자에게 재배정",
+      "counterOffer": "승인 한도 내에서 맞대응 제안",
+      "valueSelling": "가격뿐 아니라 가치를 파는 법 코칭",
+      "reviewPricing": "인근 딜러와 가격 비교",
+      "testDriveReview": "시승 진행 방식 점검",
+      "pairWithTop": "우수 담당자와 짝지어 거래를 함께 복기",
+      "followUpFast": "시승 후 하루 안에 후속 연락",
+      "reviewLosses": "이 실주 건들을 팀과 함께 검토",
+      "shiftSpend": "인도로 이어지는 출처로 마케팅 비용 이동",
+      "routeToBest": "이런 리드는 가장 잘 전환하는 담당자에게 배정",
+      "checkStock": "이 모델의 재고와 배정 확인",
+      "checkFinance": "이 모델의 금융·서류 지연 확인"
     }
   }
 }

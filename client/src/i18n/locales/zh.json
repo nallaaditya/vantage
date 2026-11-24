@@ -300,7 +300,12 @@
     "summary_other": "共 {{count}} 项行动，最紧急的在前",
     "stake": "涉及金额",
     "recoverable": "现实可挽回金额",
-    "recoverableHint": "涉及金额乘以可在设置中修改的挽回率。"
+    "recoverableHint": "涉及金额乘以可在设置中修改的挽回率。",
+    "rankBy": "排序依据",
+    "rank": {
+      "urgency": "紧急程度",
+      "recoverable": "可挽回金额"
+    }
   },
   "status": {
     "new": "新建",
@@ -780,6 +785,50 @@
       "min": "最小值",
       "max": "最大值",
       "rate": "比率"
+    }
+  },
+  "patterns": {
+    "title": "反复出现的规律",
+    "sub": "从过往订单中发现。每条都标明依据的订单数、涉及金额和应对措施。",
+    "none": "本期内未发现反复出现的规律。",
+    "seen": "在过往 {{n}} 笔订单中出现",
+    "plan": "应对措施",
+    "seasonal": "季节性规律需要 12 个月以上的历史数据。当前数据仅 {{months}} 个月,因此不作判断。",
+    "confidence": {
+      "high": "置信度高",
+      "medium": "置信度中",
+      "low": "置信度低"
+    },
+    "loss_concentration": {
+      "title": "{{branch}} 总是因“{{reason}}”丢单",
+      "summary": "{{branch}} 流失订单中有 {{share}}% 是这个原因,整体为 {{groupShare}}%。"
+    },
+    "weak_source": {
+      "title": "{{source}} 线索多但交付少",
+      "summary": "{{leads}} 条线索转化率 {{conversion}}%,整体为 {{groupConversion}}%:约少卖 {{missedUnits}} 辆车。"
+    },
+    "slow_model": {
+      "title": "{{model}} 交付较慢",
+      "summary": "{{units}} 次交付平均 {{days}} 天,全部车型平均 {{groupDays}} 天。"
+    },
+    "steps": {
+      "altLenders": "改向其他放贷机构重新申请",
+      "longerTenure": "提供更长的贷款期限",
+      "financeDesk": "检查金融柜台的审批流程",
+      "otherChannel": "换个渠道,如 WhatsApp 或上门拜访",
+      "callList": "按金额和最近联系时间建立回访名单",
+      "reassign": "分配给有空闲的顾问",
+      "counterOffer": "在审批权限内提出还价方案",
+      "valueSelling": "辅导团队卖价值而不只是价格",
+      "reviewPricing": "对照周边经销商检查定价",
+      "testDriveReview": "检查试驾的组织方式",
+      "pairWithTop": "与顶尖顾问结对,一起复盘订单",
+      "followUpFast": "试驾后一天内跟进",
+      "reviewLosses": "与团队一起复盘这些流失订单",
+      "shiftSpend": "把营销预算转向能带来交付的渠道",
+      "routeToBest": "把这类线索分给转化最好的顾问",
+      "checkStock": "检查该车型的库存与配额",
+      "checkFinance": "检查该车型的融资和手续延误"
     }
   }
 }

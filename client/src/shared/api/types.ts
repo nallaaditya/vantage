@@ -32,6 +32,9 @@ export type AiStatus = S['AiStatusDto_Output'];
 export type Settings = S['SettingsDto_Output'];
 export type Rates = S['RatesDto_Output'];
 
+export type Patterns = S['PatternsDto_Output'];
+export type Pattern = Patterns['items'][number];
+
 export type Report = S['ReportDto_Output'];
 export type ReportConfig = Report['config'];
 export type ReportResult = S['ReportResultDto_Output'];
