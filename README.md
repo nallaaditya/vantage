@@ -2,7 +2,7 @@
 
 Dealership performance dashboard: what is healthy, what is not, and what to do next. Built for the Industrial IQ take-home.
 
-> Status: **Phase 1** (backend core). The API loads the dealership data and serves metrics and insights; screens are still placeholders.
+> Status: **Phase 2** (dashboard UI). First-run data load, Overview, branch and rep drill-down, Funnel and Action Center are built. Leads explorer, import wizard, exports, forecast, settings and AI come next.
 
 ## Layout
 
@@ -27,6 +27,20 @@ pnpm dev:server                         # http://localhost:3000/api/v1/health , 
 curl -X POST localhost:3000/api/v1/ingest/sample   # load the dataset
 pnpm dev:client                         # http://localhost:5173
 ```
+
+## Screens
+
+| Screen                | What it answers                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| First run             | Empty workspace: three-step story (data, analytics, intelligence) and one button to load the dataset |
+| Overview              | One-line headline, six KPIs with change and target, monthly revenue, top actions, branch league      |
+| Branches, Branch page | Compare branches; one branch's KPIs, reps and funnel                                                 |
+| Reps, Rep page        | Sales officers ranked; one rep's KPIs and funnel                                                     |
+| Funnel                | Where leads drop out and why they were lost (fixable reasons highlighted)                            |
+| Action Center         | Every ranked action with rupees at stake and a next step                                             |
+
+Filters (period, branch, source, model) are in the address bar, so any view can be shared as a link.
+Client API types are generated from the server's Swagger: `pnpm --filter client gen:api` (server running).
 
 ## API (Swagger at `/docs`)
 
