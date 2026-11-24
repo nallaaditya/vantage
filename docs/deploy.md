@@ -21,7 +21,7 @@ aws ecr get-login-password --region ap-south-1 --profile default \
   | docker login --username AWS --password-stdin ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com
 
 docker buildx build --platform linux/amd64 -f server/Dockerfile \
-  -t ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/vantage-api:v1 --push .
+  -t ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/vantage:v1 --push .
 ```
 
 Tags are immutable: the next release is `v2`.

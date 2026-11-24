@@ -10,7 +10,7 @@ Everything is in region **ap-south-1 (Mumbai)**. Never paste keys into chat or c
 | 4   | Gemini API key (Google AI Studio)                                                               | Backup AI provider          |
 | 5   | AWS: root MFA, admin user, CLI user (`vantage-cli`), budget                                     | Safe daily access           |
 | 6   | S3 buckets: `vantage-files-<digits>` (prod), `vantage-files-dev-<digits>` (dev)                 | Uploads and exports         |
-| 7   | ECR repository `vantage-api`                                                                    | Stores the API Docker image |
+| 7   | ECR repository `vantage`                                                                        | Stores the API Docker image |
 | 8   | EC2 (Ubuntu 24.04, free-plan eligible type), key pair `vantage-key`, security group, Elastic IP | Runs the API                |
 | 9   | RDS PostgreSQL (db.t4g.micro, private, SG allows 5432 from the EC2 group only)                  | Production database         |
 | 10  | DuckDNS name `vantage-api.duckdns.org` → Elastic IP                                             | HTTPS hostname for the API  |
@@ -51,7 +51,7 @@ Replace the Vercel wildcard with the exact production address when known.
 export AWS_PROFILE=vantage
 ACR=<ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com
 aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin $ACR
-docker buildx build --platform linux/amd64 -t $ACR/vantage-api:v1 --push ./server
+docker buildx build --platform linux/amd64 -t $ACR/vantage:v1 --push ./server
 ```
 
 Use `linux/arm64` if the EC2 type is Graviton (t4g).
@@ -61,7 +61,7 @@ Use `linux/arm64` if the EC2 type is Graviton (t4g).
 ```bash
 aws sts get-caller-identity
 aws s3api get-bucket-cors --bucket <dev-bucket>
-aws ecr describe-repositories --repository-names vantage-api
+aws ecr describe-repositories --repository-names vantage
 ssh -i ~/.ssh/vantage-key.pem ubuntu@<ELASTIC_IP> 'docker --version'
 dig +short vantage-api.duckdns.org
 ```

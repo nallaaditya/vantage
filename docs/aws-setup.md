@@ -112,14 +112,14 @@ Copy the bucket name. It goes in `server/.env` as `S3_BUCKET`.
 Console → **Elastic Container Registry** → **Create repository**.
 
 - Visibility: **Private**
-- Name: `vantage-api`
+- Name: `vantage`
 - Tag immutability: **Enabled** (a tag like `v3` can never be overwritten by accident)
 - Encryption: default
 - **Create**
 
 Then add a cleanup rule: repository → **Lifecycle policy** → **Create rule** → priority 1, **Image status: Any**, **Match criteria: Image count more than 5** → action **Expire**. This keeps the last 5 images so storage stays free.
 
-Copy the repository URI: `ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/vantage-api`.
+Copy the repository URI: `ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/vantage`.
 
 Push test (you can do it after I finish the deploy files, or now with the current code):
 
@@ -128,7 +128,7 @@ aws ecr get-login-password --region ap-south-1 --profile vantage \
   | docker login --username AWS --password-stdin ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com
 
 docker buildx build --platform linux/amd64 -f server/Dockerfile \
-  -t ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/vantage-api:v1 --push .
+  -t ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/vantage:v1 --push .
 ```
 
 Build with `linux/amd64` because the EC2 type in Part 5 is Intel/AMD. Your laptop may be ARM, and an ARM image will not start on it.
@@ -370,7 +370,7 @@ When done, paste the output of these. **Never paste passwords, the DuckDNS token
 aws sts get-caller-identity --profile vantage
 aws s3api get-bucket-cors --bucket BUCKET --profile vantage
 aws s3api get-public-access-block --bucket BUCKET --profile vantage
-aws ecr describe-repositories --repository-names vantage-api --region ap-south-1 --profile vantage
+aws ecr describe-repositories --repository-names vantage --region ap-south-1 --profile vantage
 aws rds describe-db-instances --db-instance-identifier vantage-db --region ap-south-1 --profile vantage \
   --query 'DBInstances[0].[DBInstanceStatus,Engine,EngineVersion,DBInstanceClass,PubliclyAccessible]'
 aws ec2 describe-instances --filters Name=tag:Name,Values=vantage-api --region ap-south-1 --profile vantage \
