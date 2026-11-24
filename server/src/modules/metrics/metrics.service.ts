@@ -11,7 +11,7 @@ import {
 } from '../../shared/dates';
 import { ErrorCode } from '../../shared/enums/error-code.enum';
 import { FUNNEL_STAGES } from '../../shared/enums/lead.enum';
-import { MetricsQuery } from './metrics.dto';
+import { CompareQuery, MetricsQuery, RankQuery } from './metrics.dto';
 import { SettingsService } from '../settings/settings.service';
 import type { Rules } from '../settings/settings.registry';
 import { missedSalesValue } from '../insights/insights.rules';
@@ -21,6 +21,7 @@ import {
     gapDrivers,
     Health,
     healthFor,
+    measure,
     pacing,
     ratio,
     relativeHealth,
@@ -288,6 +289,115 @@ export class MetricsService {
             openValue: b.openValue,
             staleCount: b.staleCount,
             staleValue: b.staleValue,
+        };
+    }
+
+    /** Everyone in a dimension ranked on one measure, best first. Too-small samples are kept apart. */
+    async rank(q: RankQuery) {
+        const { range, filters, rules } = await this.resolve(q);
+        const [rows, total] = await Promise.all([
+            this.repo.byDimension(range, q.dimension, filters),
+            this.repo.totals(range, filters),
+        ]);
+        const minLeads = q.dimension === 'rep' ? rules.minLeadsRep : rules.minLeadsBranch;
+        const noisy = q.metric === 'conversion';
+        const items = rows.map((r) => {
+            const value = measure(r, q.metric);
+            return {
+                key: r.key,
+                label: r.label,
+                value: value === null ? null : round(Number(value), 4),
+                leads: Number(r.leads),
+                units: Number(r.units),
+                revenue: Number(r.revenue),
+                conversion: round(ratio(Number(r.cohortDelivered), Number(r.leads))),
+                avgDaysToDeliver: round(r.avgDays === null ? null : Number(r.avgDays), 1),
+                eligible: value !== null && (!noisy || Number(r.leads) >= minLeads),
+            };
+        });
+        const lowerIsBetter = q.metric === 'avgDays';
+        items.sort(
+            (a, b) =>
+                Number(b.eligible) - Number(a.eligible) ||
+                (lowerIsBetter ? 1 : -1) * ((a.value ?? 0) - (b.value ?? 0)),
+        );
+        const groupValue = measure(
+            {
+                leads: Number(total.leads),
+                cohortDelivered: Number(total.cohortDelivered),
+                units: Number(total.units),
+                revenue: Number(total.revenue),
+                avgDays: total.avgDays === null ? null : Number(total.avgDays),
+            },
+            q.metric,
+        );
+        return {
+            dimension: q.dimension,
+            metric: q.metric,
+            range,
+            groupValue: groupValue === null ? null : round(groupValue, 4),
+            rows: items,
+        };
+    }
+
+    /** The same measure for two periods side by side: this month against last month, this year against last. */
+    async compare(q: CompareQuery) {
+        const filters: LeadFilters = {
+            branchId: q.branchId,
+            repId: q.repId,
+            source: q.source,
+            model: q.model,
+        };
+        const a = { from: q.aFrom, to: q.aTo };
+        const b = { from: q.bFrom, to: q.bTo };
+        const [rowsA, rowsB, totalA, totalB] = await Promise.all([
+            this.repo.byDimension(a, q.dimension, filters),
+            this.repo.byDimension(b, q.dimension, filters),
+            this.repo.totals(a, filters),
+            this.repo.totals(b, filters),
+        ]);
+        const num = (r: {
+            leads: number;
+            cohortDelivered: number;
+            units: number;
+            revenue: number;
+            avgDays: number | null;
+        }) =>
+            measure(
+                {
+                    leads: Number(r.leads),
+                    cohortDelivered: Number(r.cohortDelivered),
+                    units: Number(r.units),
+                    revenue: Number(r.revenue),
+                    avgDays: r.avgDays === null ? null : Number(r.avgDays),
+                },
+                q.metric,
+            );
+        const keys = new Map<string, string>();
+        for (const r of [...rowsA, ...rowsB]) keys.set(r.key, r.label);
+        const byKeyA = new Map(rowsA.map((r) => [r.key, r]));
+        const byKeyB = new Map(rowsB.map((r) => [r.key, r]));
+        const pair = (x: number | null, y: number | null) => ({
+            a: x === null ? null : round(x, 4),
+            b: y === null ? null : round(y, 4),
+            deltaPct: deltaPct(x, y),
+        });
+        const rows = [...keys].map(([key, label]) => ({
+            key,
+            label,
+            ...pair(
+                byKeyA.has(key) ? num(byKeyA.get(key)!) : null,
+                byKeyB.has(key) ? num(byKeyB.get(key)!) : null,
+            ),
+        }));
+        rows.sort((x, y) => (y.a ?? 0) - (x.a ?? 0) || (y.b ?? 0) - (x.b ?? 0));
+        return {
+            dimension: q.dimension,
+            metric: q.metric,
+            a,
+            b,
+            totals: pair(num(totalA), num(totalB)),
+            rows,
         };
     }
 

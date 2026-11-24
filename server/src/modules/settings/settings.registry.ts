@@ -52,6 +52,9 @@ export const rulesSchema = z.object({
         delivery_delays: z.number().min(0).max(1),
         behind_target: z.number().min(0).max(1),
     }),
+    /** How many best / weakest performers the top and bottom views show. */
+    topN: z.number().int().min(1).max(10),
+    bottomN: z.number().int().min(1).max(10),
     /** Loss reasons the dealership can influence. */
     fixableLossReasons: z.array(z.string().trim().min(1).max(80)).max(30),
 });
@@ -100,6 +103,8 @@ export const SETTING_DEFAULTS: Settings = {
         minLeadsRep: MIN_LEADS_FOR_REP_COMPARISON,
         severity: { high: 10_000_000, medium: 3_000_000 },
         highDelayShare: 0.4,
+        topN: 3,
+        bottomN: 3,
         staleShare: { warn: 0.25, bad: 0.5 },
         recoveryRates: {
             stale_leads: 0.3,

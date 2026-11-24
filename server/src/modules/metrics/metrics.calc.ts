@@ -169,3 +169,28 @@ export function gapDrivers(
         total: cur.revenue - prev.revenue,
     };
 }
+
+export type RankMetric = 'revenue' | 'units' | 'conversion' | 'avgDays';
+
+/** One measure out of a group's totals. Conversion and days to deliver can be missing. */
+export function measure(
+    row: {
+        leads: number;
+        cohortDelivered: number;
+        units: number;
+        revenue: number;
+        avgDays: number | null;
+    },
+    metric: RankMetric,
+): number | null {
+    switch (metric) {
+        case 'revenue':
+            return row.revenue;
+        case 'units':
+            return row.units;
+        case 'conversion':
+            return ratio(row.cohortDelivered, row.leads);
+        case 'avgDays':
+            return row.avgDays;
+    }
+}

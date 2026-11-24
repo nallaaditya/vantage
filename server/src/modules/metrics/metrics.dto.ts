@@ -196,3 +196,68 @@ export class MetaDto extends createZodDto(
         models: z.array(z.string()),
     }),
 ) {}
+
+const dimension = z.enum(['branch', 'rep', 'source', 'model']);
+const rankMetric = z.enum(['revenue', 'units', 'conversion', 'avgDays']);
+
+export const rankQuerySchema = metricsQuerySchema.extend({
+    dimension: dimension.default('branch'),
+    metric: rankMetric.default('revenue'),
+});
+export class RankQueryDto extends createZodDto(rankQuerySchema) {}
+export type RankQuery = z.output<typeof rankQuerySchema>;
+
+export const compareQuerySchema = metricsQuerySchema
+    .omit({ from: true, to: true })
+    .extend({
+        dimension: dimension.default('branch'),
+        metric: rankMetric.default('revenue'),
+        aFrom: date,
+        aTo: date,
+        bFrom: date,
+        bTo: date,
+    })
+    .refine((q) => q.aFrom <= q.aTo && q.bFrom <= q.bTo, {
+        message: 'a period must not end before it starts',
+    });
+export class CompareQueryDto extends createZodDto(compareQuerySchema) {}
+export type CompareQuery = z.output<typeof compareQuerySchema>;
+
+export class RankDto extends createZodDto(
+    z.object({
+        dimension,
+        metric: rankMetric,
+        range,
+        groupValue: nullableNumber.describe('The same measure for everyone together'),
+        rows: z
+            .array(
+                z.object({
+                    key: z.string(),
+                    label: z.string(),
+                    value: nullableNumber,
+                    leads: z.number(),
+                    units: z.number(),
+                    revenue: z.number(),
+                    conversion: nullableNumber,
+                    avgDaysToDeliver: nullableNumber,
+                    eligible: z
+                        .boolean()
+                        .describe('False when there are too few leads to rank on this measure'),
+                }),
+            )
+            .describe('Best first. Ineligible rows come last.'),
+    }),
+) {}
+
+const periodValue = z.object({ a: nullableNumber, b: nullableNumber, deltaPct: nullableNumber });
+
+export class CompareDto extends createZodDto(
+    z.object({
+        dimension,
+        metric: rankMetric,
+        a: range,
+        b: range,
+        totals: periodValue,
+        rows: z.array(periodValue.extend({ key: z.string(), label: z.string() })),
+    }),
+) {}
