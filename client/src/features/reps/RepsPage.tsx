@@ -3,6 +3,7 @@ import { ErrorState } from '@/design-system/components/ErrorState';
 import { FilterBar } from '@/features/filters/FilterBar';
 import { useReps } from '@/shared/api/hooks';
 import { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
+import { RankPanel } from '@/features/rank/RankPanel';
 import { RepsTable } from './RepsTable';
 
 export function RepsPage() {
@@ -20,7 +21,10 @@ export function RepsPage() {
             {reps.isError ? (
                 <ErrorState error={reps.error} onRetry={() => reps.refetch()} />
             ) : (
-                <RepsTable reps={reps.data} />
+                <>
+                    <RankPanel dimension="rep" params={query.params} ready={query.ready} />
+                    <RepsTable reps={reps.data} />
+                </>
             )}
         </div>
     );

@@ -4,6 +4,7 @@ import { Badge } from '@/design-system/components/Badge';
 import { Card } from '@/design-system/components/Card';
 import { Skeleton } from '@/design-system/components/Skeleton';
 import type { Reps } from '@/shared/api/types';
+import { useRules, type Rules } from '@/shared/settings/rules';
 import { formatDays, formatMoney, formatNumber, formatPercent } from '@/shared/format';
 
 interface RepsTableProps {
@@ -11,13 +12,24 @@ interface RepsTableProps {
     showBranch?: boolean;
 }
 
-/** A rep is lagging when their conversion is under half the group's and they have enough leads to judge. */
-function isLagging(conversion: number | null, group: number | null, leads: number): boolean {
-    return conversion !== null && group !== null && leads >= 8 && conversion < group * 0.5;
+/** A rep is lagging when conversion is under the set share of the group's and there are enough leads to judge. */
+function isLagging(
+    conversion: number | null,
+    group: number | null,
+    leads: number,
+    rules: Rules,
+): boolean {
+    return (
+        conversion !== null &&
+        group !== null &&
+        leads >= rules.minLeadsRep &&
+        conversion < group * rules.laggingRatio
+    );
 }
 
 export function RepsTable({ reps, showBranch = true }: RepsTableProps) {
     const { t } = useTranslation();
+    const rules = useRules();
     const { search } = useLocation();
     const navigate = useNavigate();
 
@@ -93,6 +105,7 @@ export function RepsTable({ reps, showBranch = true }: RepsTableProps) {
                                                 r.conversion,
                                                 reps.groupConversion,
                                                 r.leads,
+                                                rules,
                                             ) && <Badge tone="bad">{t('reps.lagging')}</Badge>}
                                         </div>
                                     </td>

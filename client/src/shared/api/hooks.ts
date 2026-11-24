@@ -20,6 +20,13 @@ import type {
     Insights,
     Meta,
     Overview,
+    Rank,
+    Compare,
+    Patterns,
+    Report,
+    ReportCatalog,
+    ReportConfig,
+    ReportResult,
     Reps,
     WorkspaceStatus,
 } from './types';
@@ -53,6 +60,81 @@ export const useOverview = (p: ApiParams, enabled = true) =>
         enabled,
     });
 
+export const usePatterns = (p: ApiParams, enabled = true) =>
+    useQuery({
+        queryKey: ['patterns', p],
+        queryFn: () => api.get<Patterns>('/insights/patterns', p),
+        enabled,
+    });
+
+export const useReportCatalog = () =>
+    useQuery({
+        queryKey: ['reports', 'catalog'],
+        queryFn: () => api.get<ReportCatalog>('/reports/catalog'),
+        staleTime: Infinity,
+    });
+
+export const useReports = () =>
+    useQuery({
+        queryKey: ['reports', 'list'],
+        queryFn: () => api.get<{ items: Report[] }>('/reports'),
+    });
+
+export const useReportPreview = (config: ReportConfig | null) =>
+    useQuery({
+        queryKey: ['reports', 'preview', config],
+        queryFn: () => api.post<ReportResult>('/reports/preview', config),
+        enabled: config !== null,
+        placeholderData: (previous) => previous,
+    });
+
+export const useReportResult = (id: string) =>
+    useQuery({
+        queryKey: ['reports', 'result', id],
+        queryFn: () => api.get<ReportResult>(`/reports/${id}/result`),
+    });
+
+export interface ReportInput {
+    name: string;
+    description: string | null;
+    config: ReportConfig;
+    showOnDashboard: boolean;
+}
+
+export function useSaveReport(id?: string) {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (body: ReportInput) =>
+            id ? api.put<Report>(`/reports/${id}`, body) : api.post<Report>('/reports', body),
+        onSuccess: () => {
+            toast.success('reports.saved');
+            return qc.invalidateQueries({ queryKey: ['reports'] });
+        },
+    });
+}
+
+export function useDeleteReport() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (id: string) => api.delete<void>(`/reports/${id}`),
+        onSuccess: () => qc.invalidateQueries({ queryKey: ['reports'] }),
+    });
+}
+
+export const useRank = (p: Record<string, string | undefined>, enabled = true) =>
+    useQuery({
+        queryKey: ['rank', p],
+        queryFn: () => api.get<Rank>('/metrics/rank', p),
+        enabled,
+    });
+
+export const useCompare = (p: Record<string, string | undefined>, enabled = true) =>
+    useQuery({
+        queryKey: ['compare', p],
+        queryFn: () => api.get<Compare>('/metrics/compare', p),
+        enabled,
+    });
+
 export const useFunnel = (p: ApiParams, enabled = true) =>
     useQuery({
         queryKey: keys.funnel(p),
@@ -79,14 +161,6 @@ export function useLoadSample() {
     const qc = useQueryClient();
     return useMutation({
         mutationFn: () => api.post<IngestSummary>('/ingest/sample'),
-        onSuccess: () => qc.invalidateQueries(),
-    });
-}
-
-export function useResetData() {
-    const qc = useQueryClient();
-    return useMutation({
-        mutationFn: () => api.delete<void>('/ingest/data'),
         onSuccess: () => qc.invalidateQueries(),
     });
 }
@@ -197,6 +271,18 @@ export function useUpdateSettings() {
     const qc = useQueryClient();
     return useMutation({
         mutationFn: (patch: Partial<Settings>) => api.put<Settings>('/settings', patch),
+        onSuccess: () => {
+            toast.success('settings.saved');
+            return qc.invalidateQueries();
+        },
+    });
+}
+
+/** Puts one account setting back to its default. */
+export function useResetSetting() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (key: keyof Settings) => api.post<Settings>(`/settings/reset/${key}`),
         onSuccess: () => {
             toast.success('settings.saved');
             return qc.invalidateQueries();

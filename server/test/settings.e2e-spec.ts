@@ -35,9 +35,71 @@ describe('settings and currency (e2e)', () => {
         }) as typeof fetch;
     }
 
+    it('keeps a corrupt value from resetting the other settings, and can reset one key', async () => {
+        await http().put(`${api}/settings`).send({ staleDays: 21 }).expect(200);
+        await db.query(
+            `INSERT INTO app_settings (key, value) VALUES ('rules', '{"health":"bad"}'::jsonb)
+             ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
+        );
+        const res = await http().get(`${api}/settings`).expect(200);
+        expect(res.body.staleDays).toBe(21);
+        expect(res.body.rules.laggingRatio).toBe(0.5);
+
+        await http()
+            .put(`${api}/settings`)
+            .send({
+                appearance: {
+                    labels: { good: null, warn: null, bad: 'Urgent', neutral: null },
+                    colors: { good: null, warn: null, bad: '#aa0000' },
+                },
+            })
+            .expect(200);
+        const reset = await http().post(`${api}/settings/reset/appearance`).expect(201);
+        expect(reset.body.appearance.labels.bad).toBeNull();
+        expect(reset.body.staleDays).toBe(21);
+        await http().post(`${api}/settings/reset/nope`).expect(400);
+    });
+
+    it('stores the dashboard layout and refuses a malformed one', async () => {
+        const first = (await http().get(`${api}/settings`).expect(200)).body.dashboard;
+        expect(first.widgets.map((w: { id: string }) => w.id)).toContain('heatmap');
+        expect(first.kpis).toHaveLength(6);
+
+        const widgets = [{ id: 'leaks', visible: false, width: 'full' }];
+        const saved = await http()
+            .put(`${api}/settings`)
+            .send({ dashboard: { widgets, kpis: first.kpis } })
+            .expect(200);
+        expect(saved.body.dashboard.widgets).toEqual(widgets);
+
+        await http()
+            .put(`${api}/settings`)
+            .send({ dashboard: { widgets: [{ id: '', visible: true, width: 'wide' }], kpis: [] } })
+            .expect(400);
+        await http().post(`${api}/settings/reset/dashboard`).expect(201);
+    });
+
+    it('rejects rules that contradict each other', async () => {
+        const rules = (await http().get(`${api}/settings`)).body.rules;
+        await http()
+            .put(`${api}/settings`)
+            .send({ rules: { ...rules, health: { good: 0.5, warn: 0.8 } } })
+            .expect(400);
+        await http()
+            .put(`${api}/settings`)
+            .send({
+                appearance: {
+                    labels: { good: null, warn: null, bad: null, neutral: null },
+                    colors: { good: 'green', warn: null, bad: null },
+                },
+            })
+            .expect(400);
+    });
+
     it('returns defaults, saves a patch and rejects bad values', async () => {
         const first = await http().get(`${api}/settings`).expect(200);
-        expect(first.body).toEqual({ staleDays: 7, asOf: null, currencyOverrides: {} });
+        expect(first.body).toMatchObject({ staleDays: 7, asOf: null, currencyOverrides: {} });
+        expect(first.body.rules.health).toEqual({ good: 0.9, warn: 0.6 });
 
         const saved = await http()
             .put(`${api}/settings`)

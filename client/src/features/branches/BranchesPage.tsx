@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ErrorState } from '@/design-system/components/ErrorState';
 import { FilterBar } from '@/features/filters/FilterBar';
+import { RankPanel } from '@/features/rank/RankPanel';
 import { BranchLeague } from '@/features/overview/BranchLeague';
 import { useOverview } from '@/shared/api/hooks';
 import { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
@@ -20,10 +21,13 @@ export function BranchesPage() {
             {overview.isError ? (
                 <ErrorState error={overview.error} onRetry={() => overview.refetch()} />
             ) : (
-                <BranchLeague
-                    branches={overview.data?.branches}
-                    groupConversion={overview.data?.kpis.conversion.value ?? null}
-                />
+                <>
+                    <RankPanel dimension="branch" params={query.params} ready={query.ready} />
+                    <BranchLeague
+                        branches={overview.data?.branches}
+                        groupConversion={overview.data?.kpis.conversion.value ?? null}
+                    />
+                </>
             )}
         </div>
     );

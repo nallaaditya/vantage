@@ -75,3 +75,69 @@ body {
         transition-duration: 0.01ms !important;
     }
 }
+
+/*
+ * Dropdowns: the closed box and the open list share one look (font, spacing, radius, colours).
+ * Browsers with customisable selects (Chrome, Edge) style the list too; others keep their own list.
+ */
+@supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+        appearance: base-select;
+    }
+
+    select {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        cursor: pointer;
+    }
+
+    select::picker-icon {
+        color: var(--muted);
+        transition: rotate 120ms;
+    }
+
+    select:open::picker-icon {
+        rotate: 180deg;
+    }
+
+    ::picker(select) {
+        margin-top: 4px;
+        padding: 4px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        color: var(--fg);
+        box-shadow: 0 8px 24px rgb(15 27 45 / 0.14);
+        max-height: min(22rem, 60vh);
+    }
+
+    option {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.625rem;
+        border-radius: var(--radius-sm);
+        font: inherit;
+        color: var(--fg);
+    }
+
+    option:hover,
+    option:focus-visible {
+        background: var(--accent-soft);
+        outline: none;
+    }
+
+    option:checked {
+        font-weight: 600;
+        background: var(--surface-2);
+    }
+
+    option::checkmark {
+        order: 1;
+        margin-left: auto;
+        color: var(--accent);
+    }
+}

@@ -14,7 +14,14 @@ export async function configureApp(app: NestFastifyApplication, env: AppEnv): Pr
     app.useLogger(app.get(Logger));
     app.setGlobalPrefix(API_PREFIX);
     app.enableShutdownHooks();
-    app.enableCors({ origin: env.CORS_ORIGINS, credentials: false, maxAge: 600 });
+    // The default allows only GET, HEAD and POST: saving settings or reports (PUT) and deleting (DELETE)
+    // would be refused by every browser on a different origin, such as Vercel talking to the API.
+    app.enableCors({
+        origin: env.CORS_ORIGINS,
+        methods: ['GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+        credentials: false,
+        maxAge: 600,
+    });
 
     // CSP is off so Swagger UI's inline scripts work; the API serves JSON only.
     await app.register(helmet, { contentSecurityPolicy: false });

@@ -1,14 +1,29 @@
+import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KpiTile, KpiTileSkeleton } from '@/design-system/components/KpiTile';
 import type { Overview } from '@/shared/api/types';
+import { useDashboardLayout } from '@/shared/settings/layout';
+import { useRules } from '@/shared/settings/rules';
 import { formatDays, formatMoney, formatNumber, formatPercent } from '@/shared/format';
 
+const COLUMNS: Record<number, string> = {
+    1: 'xl:grid-cols-1',
+    2: 'xl:grid-cols-2',
+    3: 'xl:grid-cols-3',
+    4: 'xl:grid-cols-4',
+    5: 'xl:grid-cols-5',
+    6: 'xl:grid-cols-6',
+};
+
 export function KpiStrip({ overview }: { overview: Overview | undefined }) {
+    const rules = useRules();
     const { t } = useTranslation();
+    const shown = useDashboardLayout().kpis.filter((k) => k.visible);
+    const columns = COLUMNS[Math.min(Math.max(shown.length, 1), 6)];
     if (!overview) {
         return (
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
-                {Array.from({ length: 6 }, (_, i) => (
+            <div className={`grid gap-3 sm:grid-cols-2 ${columns}`}>
+                {Array.from({ length: shown.length || 6 }, (_, i) => (
                     <KpiTileSkeleton key={i} />
                 ))}
             </div>
@@ -19,8 +34,8 @@ export function KpiStrip({ overview }: { overview: Overview | undefined }) {
     const vs = t('kpi.vsPrevious');
     const staleShare = pipeline.openCount ? pipeline.staleCount / pipeline.openCount : 0;
 
-    return (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
+    const tiles: Record<string, ReactNode> = {
+        revenue: (
             <KpiTile
                 label={t('kpi.revenue')}
                 value={formatMoney(kpis.revenue.value)}
@@ -36,6 +51,8 @@ export function KpiStrip({ overview }: { overview: Overview | undefined }) {
                         : undefined
                 }
             />
+        ),
+        units: (
             <KpiTile
                 label={t('kpi.units')}
                 value={formatNumber(kpis.units.value)}
@@ -51,12 +68,16 @@ export function KpiStrip({ overview }: { overview: Overview | undefined }) {
                         : undefined
                 }
             />
+        ),
+        leads: (
             <KpiTile
                 label={t('kpi.leads')}
                 value={formatNumber(kpis.leads.value)}
                 delta={kpis.leads.deltaPct}
                 deltaLabel={vs}
             />
+        ),
+        conversion: (
             <KpiTile
                 label={t('kpi.conversion')}
                 value={formatPercent(kpis.conversion.value, 1)}
@@ -64,6 +85,8 @@ export function KpiStrip({ overview }: { overview: Overview | undefined }) {
                 deltaLabel={vs}
                 hint={t('kpi.leadsWon')}
             />
+        ),
+        avgDays: (
             <KpiTile
                 label={t('kpi.avgDays')}
                 value={formatDays(kpis.avgDaysToDeliver.value)}
@@ -71,12 +94,28 @@ export function KpiStrip({ overview }: { overview: Overview | undefined }) {
                 higherIsBetter={false}
                 deltaLabel={vs}
             />
+        ),
+        atRisk: (
             <KpiTile
                 label={t('kpi.atRisk')}
                 value={formatNumber(pipeline.staleCount)}
-                status={staleShare > 0.5 ? 'bad' : staleShare > 0.25 ? 'warn' : 'good'}
+                status={
+                    staleShare > rules.staleShare.bad
+                        ? 'bad'
+                        : staleShare > rules.staleShare.warn
+                          ? 'warn'
+                          : 'good'
+                }
                 hint={`${formatMoney(pipeline.staleValue)} · ${t('kpi.quietFor', { days: staleDays })}`}
             />
+        ),
+    };
+
+    return (
+        <div className={`grid gap-3 sm:grid-cols-2 ${columns}`}>
+            {shown.map((k) => (
+                <Fragment key={k.id}>{tiles[k.id]}</Fragment>
+            ))}
         </div>
     );
 }

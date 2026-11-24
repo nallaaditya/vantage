@@ -1,21 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import {
-    FIXABLE_LOSS_REASONS,
-    HEALTH_THRESHOLDS,
-    LAGGING_CONVERSION_RATIO,
-    MIN_LEADS_FOR_COMPARISON,
-    MIN_LEADS_FOR_REP_COMPARISON,
-} from '../../shared/constants/metrics.constants';
 import { InsightType, Severity } from '../../shared/enums/insight.enum';
 import { MetricsService } from '../metrics/metrics.service';
-import { InsightItem, insightsQuerySchema } from './insights.dto';
+import { InsightItem, insightsQuerySchema, RawInsight } from './insights.dto';
 import { InsightsRepository } from './insights.repository';
-import {
-    HIGH_DELAY_SHARE,
-    missedSalesValue,
-    rankInsights,
-    severityForValue,
-} from './insights.rules';
+import { missedSalesValue, rankInsights, severityForValue as severity } from './insights.rules';
 import type { z } from 'zod';
 
 type InsightsQuery = z.output<typeof insightsQuerySchema>;
@@ -34,17 +22,18 @@ export class InsightsService {
     ) {}
 
     async list(q: InsightsQuery) {
-        const { range, asOf, staleDays, filters } = await this.metrics.resolve(q);
+        const { range, asOf, staleDays, filters, rules } = await this.metrics.resolve(q);
+        const severityForValue = (value: number) => severity(value, rules.severity);
         const [overview, reps, stale, overdue, fixable, delays] = await Promise.all([
             this.metrics.overview(q),
             this.metrics.reps(q),
             this.repo.staleByRep(asOf, staleDays, filters),
             this.repo.overdueByBranch(asOf, filters),
-            this.repo.fixableLossesByBranch(range, FIXABLE_LOSS_REASONS, filters),
+            this.repo.fixableLossesByBranch(range, rules.fixableLossReasons, filters),
             this.repo.delays(range, filters),
         ]);
 
-        const items: InsightItem[] = [];
+        const items: RawInsight[] = [];
         const groupConversion = overview.kpis.conversion.value;
         const { value: revenue } = overview.kpis.revenue;
         const units = overview.kpis.units.value;
@@ -87,9 +76,9 @@ export class InsightsService {
         if (groupConversion !== null && groupConversion > 0) {
             for (const b of overview.branches) {
                 if (
-                    b.leads >= MIN_LEADS_FOR_COMPARISON &&
+                    b.leads >= rules.minLeadsBranch &&
                     b.conversion !== null &&
-                    b.conversion < groupConversion * LAGGING_CONVERSION_RATIO
+                    b.conversion < groupConversion * rules.laggingRatio
                 ) {
                     const missed = missedSalesValue(
                         b.leads,
@@ -120,9 +109,9 @@ export class InsightsService {
 
             for (const r of reps.items) {
                 if (
-                    r.leads >= MIN_LEADS_FOR_REP_COMPARISON &&
+                    r.leads >= rules.minLeadsRep &&
                     r.conversion !== null &&
-                    r.conversion < groupConversion * LAGGING_CONVERSION_RATIO
+                    r.conversion < groupConversion * rules.laggingRatio
                 ) {
                     const missed = missedSalesValue(
                         r.leads,
@@ -155,9 +144,10 @@ export class InsightsService {
 
         const rev = overview.kpis.revenue;
         if (
+            rules.healthMode === 'target' &&
             rev.attainment !== null &&
             rev.target !== null &&
-            rev.attainment < HEALTH_THRESHOLDS.warn
+            rev.attainment < rules.health.warn
         ) {
             // Capped at medium: the sample targets are far above what the data could reach, so the gap
             // would otherwise outrank every actionable item.
@@ -199,7 +189,7 @@ export class InsightsService {
                 id: `${InsightType.DeliveryDelays}:all`,
                 type: InsightType.DeliveryDelays,
                 severity:
-                    share >= HIGH_DELAY_SHARE ? Severity.High : severityForValue(summary.value),
+                    share >= rules.highDelayShare ? Severity.High : severityForValue(summary.value),
                 count: summary.delayed,
                 valueAtStake: summary.value,
                 branchId: filters.branchId ?? null,
@@ -215,6 +205,26 @@ export class InsightsService {
             });
         }
 
-        return { asOf, range, items: rankInsights(items).slice(0, q.limit) };
+        const ranked: InsightItem[] = rankInsights(items).map((i) => ({
+            ...i,
+            recoverable: Math.round(i.valueAtStake * rules.recoveryRates[i.type]),
+            owner:
+                typeof i.params.rep === 'string'
+                    ? { kind: 'rep', name: i.params.rep }
+                    : typeof i.params.branch === 'string'
+                      ? { kind: 'branch', name: i.params.branch }
+                      : { kind: 'team', name: null },
+        }));
+        const totals = {
+            valueAtStake: ranked.reduce((n, i) => n + i.valueAtStake, 0),
+            recoverable: ranked.reduce((n, i) => n + i.recoverable, 0),
+            bySeverity: {
+                high: ranked.filter((i) => i.severity === Severity.High).length,
+                medium: ranked.filter((i) => i.severity === Severity.Medium).length,
+                low: ranked.filter((i) => i.severity === Severity.Low).length,
+            },
+        };
+
+        return { asOf, range, summary: totals, items: ranked.slice(0, q.limit) };
     }
 }

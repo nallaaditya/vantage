@@ -1,11 +1,15 @@
-import { Body, Controller, Get, Put } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { createZodDto, ZodResponse } from 'nestjs-zod';
-import { settingsPatchSchema, settingsSchema } from './settings.registry';
+import { z } from 'zod';
+import { settingsPatchSchema, settingsSchema, settingsShape } from './settings.registry';
 import { SettingsService } from './settings.service';
 
 class SettingsDto extends createZodDto(settingsSchema) {}
 class SettingsPatchDto extends createZodDto(settingsPatchSchema) {}
+class ResetParamDto extends createZodDto(
+    z.object({ key: z.enum(Object.keys(settingsShape) as [string, ...string[]]) }),
+) {}
 
 @ApiTags('settings')
 @Controller('settings')
@@ -24,5 +28,12 @@ export class SettingsController {
     @ZodResponse({ type: SettingsDto })
     update(@Body() body: SettingsPatchDto) {
         return this.settings.update(body);
+    }
+
+    @Post('reset/:key')
+    @ApiOperation({ summary: 'Put one setting back to its default' })
+    @ZodResponse({ type: SettingsDto })
+    reset(@Param() params: ResetParamDto) {
+        return this.settings.reset(params.key as keyof typeof settingsShape);
     }
 }

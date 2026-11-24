@@ -1,7 +1,17 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ZodResponse } from 'nestjs-zod';
-import { FunnelDto, MetaDto, MetricsQueryDto, OverviewDto, RepsDto } from './metrics.dto';
+import {
+    CompareDto,
+    CompareQueryDto,
+    FunnelDto,
+    MetaDto,
+    MetricsQueryDto,
+    OverviewDto,
+    RankDto,
+    RankQueryDto,
+    RepsDto,
+} from './metrics.dto';
 import { MetricsService } from './metrics.service';
 
 @ApiTags('metrics')
@@ -41,5 +51,26 @@ export class MetricsController {
     @ZodResponse({ type: FunnelDto })
     funnel(@Query() query: MetricsQueryDto) {
         return this.metrics.funnel(query);
+    }
+
+    @Get('rank')
+    @ApiOperation({
+        summary: 'Branches, reps, sources or models ranked on one measure, best first',
+        description: 'Powers leaderboards and top / bottom performer views.',
+    })
+    @ZodResponse({ type: RankDto })
+    rank(@Query() query: RankQueryDto) {
+        return this.metrics.rank(query);
+    }
+
+    @Get('compare')
+    @ApiOperation({
+        summary: 'One measure for two periods side by side',
+        description:
+            'Any two periods: this month against last month, this year against last year. Periods with no data come back as null.',
+    })
+    @ZodResponse({ type: CompareDto })
+    compare(@Query() query: CompareQueryDto) {
+        return this.metrics.compare(query);
     }
 }

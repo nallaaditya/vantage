@@ -20,7 +20,11 @@
     "import": "가져오기",
     "downloads": "다운로드",
     "settings": "설정",
-    "main": "주 메뉴"
+    "main": "주 메뉴",
+    "compare": "비교",
+    "reports": "리포트",
+    "more": "더보기",
+    "closeMore": "메뉴 닫기"
   },
   "theme": {
     "label": "테마",
@@ -35,12 +39,9 @@
   "errors": {
     "INTERNAL_ERROR": "서버에서 문제가 발생했습니다. 다시 시도해 주세요.",
     "VALIDATION_FAILED": "일부 정보가 올바르지 않습니다.",
-    "NOT_FOUND": "요청하신 항목을 찾을 수 없습니다.",
     "RATE_LIMITED": "요청이 너무 많습니다. 잠시 기다려 주세요.",
     "BAD_REQUEST": "요청을 이해할 수 없습니다.",
-    "NETWORK_ERROR": "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.",
     "NO_DATA": "아직 데이터가 없습니다. 데이터 세트를 불러와 시작하세요.",
-    "FORBIDDEN": "이 작업을 할 권한이 없습니다.",
     "STORAGE_NOT_CONFIGURED": "이 서버에는 아직 파일 저장소가 설정되어 있지 않습니다.",
     "FILE_TOO_LARGE": "파일이 너무 큽니다. 최대 100 MB까지 가능합니다.",
     "UPLOAD_INCOMPLETE": "업로드가 완료되지 않았습니다. 파일을 다시 업로드해 주세요.",
@@ -49,7 +50,10 @@
     "JOB_NOT_READY": "해당 파일이 아직 준비되지 않았습니다.",
     "UNSUPPORTED_FILE": "Excel (.xlsx) 파일을 선택해 주세요.",
     "AI_NOT_CONFIGURED": "이 서버에는 AI 어시스턴트가 아직 켜져 있지 않습니다.",
-    "AI_UNAVAILABLE": "AI 서비스가 응답하지 않았습니다. 잠시 후 다시 시도해 주세요."
+    "AI_UNAVAILABLE": "AI 서비스가 응답하지 않았습니다. 잠시 후 다시 시도해 주세요.",
+    "NOT_FOUND": "요청한 항목을 찾을 수 없습니다.",
+    "NETWORK_ERROR": "서버에 연결할 수 없습니다. 네트워크 연결을 확인한 후 다시 시도하십시오.",
+    "FORBIDDEN": "이 작업에는 권한이 필요합니다."
   },
   "health": {
     "good": "순조로움",
@@ -89,7 +93,6 @@
     "presetAll": "전체 기간",
     "preset30d": "최근 30일",
     "preset90d": "최근 90일",
-    "presetMonth": "이번 달",
     "presetCustom": "직접 지정",
     "from": "시작",
     "to": "종료",
@@ -99,7 +102,9 @@
     "allSources": "모든 유입 경로",
     "model": "모델",
     "allModels": "모든 모델",
-    "asOf": "데이터 기준일 {{date}}"
+    "asOf": "데이터 기준일 {{date}}",
+    "presetMonth": "최근 월({{month}})",
+    "showing": "표시 기간: {{from}} ~ {{to}}"
   },
   "source": {
     "walk_in": "방문",
@@ -149,7 +154,42 @@
       "conversion": "전환율",
       "days": "일수",
       "stale": "식어 가는 중"
-    }
+    },
+    "cumulative": "누적 매출과 목표",
+    "pace": {
+      "title": "목표를 달성하고 있나요?",
+      "day": "{{total}}일 중 {{elapsed}}일째",
+      "aria": "목표의 {{actual}}% 달성, 현재 기대치 {{expected}}%",
+      "landingNoTarget": "이 속도라면 이번 달은 {{amount}}로 마감됩니다. 비교할 목표가 없습니다.",
+      "should": "현재까지 기대치: 목표의 {{expected}}",
+      "actual": "달성: {{actual}}",
+      "landing": "현재 속도라면 이번 달은 {{amount}}, 목표의 {{pct}}로 마감될 전망입니다."
+    },
+    "drivers": {
+      "title": "왜 차이가 날까요?",
+      "sub": "이전 기간 대비 매출 변화를 루피로 나눈 것입니다.",
+      "volume": "리드 수",
+      "conversion": "전환율",
+      "dealValue": "거래 규모",
+      "total": "총 변화",
+      "empty": "이전 기간의 데이터가 부족해 비교할 수 없습니다."
+    },
+    "leaks": {
+      "title": "돈이 어디서 새고 있나요?",
+      "sub": "각 문제로 위험에 처한 금액(루피).",
+      "uncontacted": "한 번도 응대하지 않은 리드",
+      "goingCold": "식어가는 리드",
+      "fixableLosses": "막을 수 있었던 실주",
+      "conversionGap": "부진 지점이 놓친 판매",
+      "total": "위험 총액"
+    },
+    "heat": {
+      "title": "지점별 예외",
+      "sub": "이상치만 색이 표시됩니다. 지점을 누르면 자세히 볼 수 있습니다.",
+      "branch": "지점",
+      "attainment": "목표 달성"
+    },
+    "cumulativeSub": "인도 완료 매출의 누적 합계와 해당 기간 누적 목표의 비교입니다."
   },
   "severity": {
     "high": "높음",
@@ -160,7 +200,10 @@
     "atStake": "걸린 금액",
     "viewBranch": "지점 열기",
     "viewRep": "담당자 열기",
-    "nextStep": "다음 단계"
+    "nextStep": "다음 단계",
+    "owner": "담당",
+    "ownerTeam": "팀 전체",
+    "recoverable": "회수 가능"
   },
   "insights": {
     "stale_leads": {
@@ -257,7 +300,22 @@
     "title": "액션 센터",
     "subtitle": "주의가 필요한 사항을 긴급도와 걸린 금액 순으로 보여 줍니다.",
     "empty": "이 보기에서는 주의가 필요한 사항이 없습니다.",
-    "summary_other": "액션 {{count}}건, 긴급한 순"
+    "summary_other": "액션 {{count}}건, 긴급한 순",
+    "stake": "위험 금액",
+    "recoverable": "현실적으로 회수 가능한 금액",
+    "rankBy": "정렬 기준",
+    "rank": {
+      "urgency": "긴급도",
+      "recoverable": "회수 가능 금액"
+    },
+    "recoverableHint": "위험 금액에 설정에서 변경할 수 있는 회수율을 곱한 값입니다.",
+    "filterBySeverity": "심각도별 필터",
+    "all": "전체",
+    "rankNote": {
+      "urgency": "조치가 시급한 순서, 그다음 위험 금액 순으로 정렬됩니다.",
+      "recoverable": "현실적으로 회수 가능한 금액이 큰 순서로 정렬됩니다."
+    },
+    "showMore": "{{count}}건 더 보기(남은 {{left}}건)"
   },
   "status": {
     "new": "신규",
@@ -295,7 +353,6 @@
   },
   "import": {
     "title": "가져오기",
-    "subtitle": "직접 가진 데이터를 가져옵니다. Excel 파일을 업로드하고 열을 맞춘 뒤 리드를 불러오세요.",
     "tabsLabel": "가져오기 섹션",
     "tabs": {
       "upload": "Excel 업로드",
@@ -366,13 +423,13 @@
     },
     "run": {
       "working": "백그라운드에서 가져오는 중",
-      "leaveHint": "이 페이지를 떠나도 됩니다. 진행 상황은 다운로드에도 표시됩니다.",
       "done": "가져오기 완료",
       "failed": "가져오기를 완료하지 못했습니다",
       "saved_other": "리드 {{formatted}}건 저장됨",
       "rejected_other": "{{formatted}}행 거부됨",
       "viewDashboard": "대시보드 보기",
-      "another": "다른 파일 가져오기"
+      "another": "다른 파일 가져오기",
+      "leaveHint": "이 페이지를 닫아도 됩니다. 진행 상황은 다운로드에서도 확인할 수 있습니다."
     },
     "connectors": {
       "hint": "워크스페이스에 데이터를 공급할 수 있는 소스입니다. Excel은 사용 가능하며, 나머지는 같은 커넥터 인터페이스로 연결됩니다.",
@@ -386,7 +443,8 @@
       "file": "파일",
       "saved": "저장됨",
       "rejected": "거부됨"
-    }
+    },
+    "subtitle": "Excel 파일을 업로드하고 열을 매핑한 뒤 리드를 불러옵니다."
   },
   "connectors": {
     "jsonFile": "JSON 파일 (샘플 데이터 세트)",
@@ -396,7 +454,6 @@
   },
   "settings": {
     "title": "설정",
-    "subtitle": "앱을 나의 업무 방식에 맞추세요.",
     "saved": "설정이 저장되었습니다.",
     "save": "저장",
     "scope": {
@@ -404,9 +461,9 @@
       "account": "모두"
     },
     "appearance": {
+      "language": "언어",
       "title": "화면",
-      "hint": "테마와 언어는 이 기기에만 저장됩니다.",
-      "language": "언어"
+      "hint": "테마와 언어는 이 기기에만 저장됩니다."
     },
     "currency": {
       "title": "통화",
@@ -417,7 +474,6 @@
       "noRate": "현재 사용할 수 있는 환율이 없어 금액은 루피로 유지됩니다.",
       "live": "{{date}} 실시간 환율",
       "manual": "수동 환율",
-      "override": "직접 환율 설정 (1 {{code}}당 ₹)",
       "useLive": "실시간 환율 사용",
       "names": {
         "INR": "인도 루피",
@@ -428,7 +484,8 @@
         "CNY": "중국 위안",
         "KRW": "한국 원",
         "AED": "UAE 디르함"
-      }
+      },
+      "override": "수동 환율 설정({{code}} 1단위당 ₹)"
     },
     "analysis": {
       "title": "분석",
@@ -437,13 +494,63 @@
       "asOf": "이 날짜를 오늘로 간주",
       "asOfHint": "비워 두면 데이터의 가장 최근 활동일을 사용합니다. 샘플 데이터는 2025년 12월 31일에 끝나므로 그날이 오늘로 간주됩니다."
     },
-    "data": {
-      "title": "데이터",
-      "hint": "빈 워크스페이스로 다시 시작합니다.",
-      "reset": "모든 데이터 삭제",
-      "confirm": "모든 리드, 지점, 담당자가 삭제됩니다. 되돌릴 수 없습니다.",
-      "yes": "예, 모두 삭제",
-      "cancel": "취소"
+    "rules": {
+      "title": "규칙",
+      "hint": "수치가 언제 양호하고, 주의가 필요하고, 조치가 필요한지 정합니다. 변경 사항은 모든 화면에 적용됩니다.",
+      "mode": "지점 평가 방식",
+      "modeTarget": "목표 대비",
+      "modeRelative": "지점 간 비교",
+      "good": "양호 기준(목표 대비 %)",
+      "warn": "주의 기준(목표 대비 %)",
+      "lagging": "부진 기준(전체 전환율 대비 %)",
+      "minBranch": "지점 비교에 필요한 최소 리드 수",
+      "minRep": "영업 담당 비교에 필요한 최소 리드 수",
+      "high": "높은 경보 기준(₹)",
+      "medium": "중간 경보 기준(₹)",
+      "delay": "문제로 보는 지연 인도 비율(%)",
+      "staleWarn": "식어가는 리드: 주의(진행 중 리드의 %)",
+      "staleBad": "식어가는 리드: 조치(진행 중 리드의 %)",
+      "fixable": "개선할 수 있는 실주 사유(한 줄에 하나)",
+      "reset": "기본값으로 되돌리기",
+      "recovery": "경보 유형별로 조치해 되찾을 수 있는 금액 비율",
+      "topN": "표시할 상위 수",
+      "bottomN": "표시할 하위 수"
+    },
+    "statusStyle": {
+      "title": "상태 이름과 색상",
+      "name": "이름",
+      "colour": "색상",
+      "useTheme": "테마 색상",
+      "hint": "상태 이름을 바꾸고 색을 선택합니다. 비워 두면 기본값이 사용됩니다."
+    },
+    "dashboard": {
+      "title": "개요 화면 배치",
+      "hint": "개요 화면에 보일 카드와 핵심 수치, 그리고 순서를 고릅니다.",
+      "cards": "카드",
+      "numbers": "핵심 수치",
+      "up": "위로",
+      "down": "아래로",
+      "width": "너비",
+      "half": "절반 너비",
+      "full": "전체 너비"
+    },
+    "ai": {
+      "title": "AI 작성 설정",
+      "maxWords": "최대 답변 길이(단어, 100~1500)",
+      "briefing": "요약에서 요청할 내용",
+      "briefingHint": "지점, 담당자 또는 그룹 이름이 들어갈 자리에 {scope}를 쓰세요.",
+      "extra": "회사 문체(선택)",
+      "extraHint": "예: \"가장 약한 전시장부터 시작\", \"문장은 짧게\". 정확성 규칙은 바꿀 수 없습니다.",
+      "hint": "답변의 최대 길이, 요약 요청 내용, 문체를 설정합니다. 여기에 무엇을 입력하든 AI는 애플리케이션이 계산한 수치만 사용합니다."
+    },
+    "subtitle": "이 기기의 환경설정과 작업 공간 전체의 규칙입니다.",
+    "groups": "설정 구역",
+    "groupNames": {
+      "general": "일반",
+      "analysis": "분석 및 규칙",
+      "statuses": "상태 이름과 색상",
+      "layout": "개요 화면 배치",
+      "ai": "AI 작성 설정"
     }
   },
   "leads": {
@@ -523,7 +630,6 @@
   },
   "ai": {
     "title": "AI 어시스턴트",
-    "subtitle": "딜러십에 대해 쉬운 말로 물어보세요. 답변은 이 앱이 이미 계산한 수치만 사용합니다.",
     "try": "이렇게 물어보세요",
     "suggest": {
       "worst": "어느 지점이 가장 도움이 필요하며, 그 이유는 무엇인가요?",
@@ -531,7 +637,6 @@
       "cold": "식어 가는 리드는 무엇이고 누가 담당하나요?",
       "source": "어떤 유입 경로의 전환율이 가장 높은가요?"
     },
-    "placeholder": "데이터에 대해 질문하세요",
     "send": "질문",
     "thinking": "답변을 작성하는 중",
     "disclaimer": "AI는 수치를 잘못 읽을 수 있습니다. 데이터에서 찾을 수 없는 수치는 표시됩니다. 고객 이름과 전화번호는 모델에 전송되지 않습니다.",
@@ -546,6 +651,209 @@
       "generate": "요약 작성",
       "again": "다시 작성",
       "hint": "이 페이지 수치의 짧은 요약과 이번 주에 할 한 가지 일."
+    },
+    "subtitle": "딜러십에 대해 쉬운 말로 질문할 수 있습니다. 답변은 이 애플리케이션이 이미 계산한 수치만 사용합니다.",
+    "placeholder": "데이터에 대해 질문하기",
+    "empty": "지점, 영업 담당, 실주, 파이프라인에 대해 질문할 수 있습니다. 답변은 이 애플리케이션이 이미 계산한 수치만 사용합니다."
+  },
+  "insightType": {
+    "stale_leads": "식어가는 리드",
+    "overdue_deals": "지연된 거래",
+    "lagging_branch": "부진한 지점",
+    "lagging_rep": "부진한 영업 담당",
+    "fixable_losses": "막을 수 있던 실주",
+    "delivery_delays": "인도 지연",
+    "behind_target": "목표 미달"
+  },
+  "compare": {
+    "title": "기간 비교",
+    "preset": "비교 방식",
+    "presets": {
+      "monthOnMonth": "이번 달과 지난달",
+      "yearOnYear": "이번 달과 작년 같은 달",
+      "last30": "최근 30일과 그 이전 30일",
+      "custom": "날짜 직접 선택"
+    },
+    "by": "비교 기준",
+    "dimension": {
+      "branch": "지점",
+      "rep": "영업 담당",
+      "source": "리드 출처",
+      "model": "모델"
+    },
+    "aFrom": "이번 기간 시작",
+    "aTo": "이번 기간 종료",
+    "bFrom": "비교 기간 시작",
+    "bTo": "비교 기간 종료",
+    "invalid": "기간의 종료일은 시작일보다 앞설 수 없습니다.",
+    "thisPeriod": "이번 기간",
+    "thatPeriod": "비교 대상",
+    "change": "변화",
+    "noEarlier": "비교 기간에 데이터가 없어 비교할 수 없습니다.",
+    "subtitle": "임의의 두 기간을 나란히 비교합니다: 이번 달과 지난달, 올해와 작년, 또는 지정한 날짜."
+  },
+  "rank": {
+    "measure": "지표",
+    "metric": {
+      "revenue": "매출",
+      "units": "인도 대수",
+      "conversion": "전환율",
+      "avgDays": "인도까지 일수"
+    },
+    "branch": {
+      "title": "상위·하위 지점",
+      "sub": "한 지표 기준 상위 {{top}}개와 하위 {{bottom}}개 지점."
+    },
+    "rep": {
+      "title": "영업 순위",
+      "sub": "한 지표 기준 상위 {{top}}명과 하위 {{bottom}}명의 비교."
+    },
+    "best": "상위 {{count}}",
+    "weakest": "하위 {{count}}",
+    "empty": "이 기간에는 순위를 매길 만큼 활동이 충분하지 않습니다.",
+    "minLeads": "리드가 {{count}}건 미만인 사람은 전환율 순위에서 제외됩니다."
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "핵심 문장",
+      "pace": "월간 진행 속도",
+      "kpis": "핵심 수치",
+      "chart": "매출과 목표",
+      "actions": "주의가 필요한 일",
+      "drivers": "매출이 변한 이유",
+      "leaks": "돈이 새는 곳",
+      "heatmap": "지점별 예외",
+      "briefing": "AI 요약"
     }
+  },
+  "reports": {
+    "title": "리포트",
+    "new": "새 리포트",
+    "edit": "리포트 편집",
+    "editShort": "편집",
+    "saved": "리포트를 저장했습니다.",
+    "name": "이름",
+    "description": "설명(선택)",
+    "chart": "차트 유형",
+    "groupBy": "그룹 기준(X축)",
+    "measures": "계산할 항목(Y축)",
+    "fieldLabel": "항목",
+    "aggregateLabel": "방식",
+    "addMeasure": "지표 추가",
+    "removeMeasure": "이 지표 삭제",
+    "scatterNeedsTwo": "산점도에는 축마다 하나씩 지표 두 개가 필요합니다.",
+    "filters": "포함 조건",
+    "status": "리드 상태",
+    "anyStatus": "모든 상태",
+    "sortBy": "정렬 기준",
+    "order": "순서",
+    "limit": "최대 표시 수",
+    "sort": {
+      "value": "값",
+      "label": "이름"
+    },
+    "dir": {
+      "desc": "높은 순",
+      "asc": "낮은 순"
+    },
+    "showOnDashboard": "개요 화면에 표시",
+    "hideFromDashboard": "개요 화면에서 제거",
+    "onDashboard": "개요 화면에 표시 중",
+    "cancel": "취소",
+    "preview": "미리보기",
+    "untitled": "제목 없는 리포트",
+    "delete": "삭제",
+    "confirmDelete": "리포트 \"{{name}}\"을(를) 삭제할까요? 되돌릴 수 없습니다.",
+    "noRows": "선택한 조건에 맞는 데이터가 없습니다.",
+    "measureName": "{{field}}의 {{aggregate}}",
+    "correlation": "상관계수 r = {{r}}: {{strength}} 관계; {{direction}}.",
+    "strength": {
+      "strong": "강한",
+      "moderate": "보통의",
+      "weak": "약한"
+    },
+    "direction": {
+      "up": "함께 늘어납니다",
+      "down": "하나가 늘면 다른 하나는 줄어듭니다"
+    },
+    "chartType": {
+      "bar": "막대",
+      "line": "선",
+      "pie": "원형",
+      "scatter": "산점도(두 지표 비교)",
+      "table": "표"
+    },
+    "dimension": {
+      "branch": "지점",
+      "rep": "영업 담당",
+      "source": "리드 출처",
+      "model": "모델",
+      "status": "리드 상태",
+      "lostReason": "실주 사유",
+      "createdMonth": "리드 유입 월",
+      "deliveredMonth": "인도 월"
+    },
+    "field": {
+      "leads": "리드",
+      "dealValue": "거래 금액",
+      "daysToDeliver": "인도까지 일수",
+      "conversion": "전환율"
+    },
+    "aggregate": {
+      "count": "개수",
+      "sum": "합계",
+      "avg": "평균",
+      "min": "최소",
+      "max": "최대",
+      "rate": "비율"
+    },
+    "subtitle": "차트와 표를 만들어 저장하고, 개요 화면에 표시할 항목을 선택합니다.",
+    "builderSubtitle": "그릴 내용, 그룹 기준, 계산할 항목을 선택합니다. 미리보기는 자동으로 갱신됩니다.",
+    "empty": "아직 리포트가 없습니다. 첫 리포트를 만들어 주십시오."
+  },
+  "patterns": {
+    "title": "반복되는 패턴",
+    "sub": "과거 거래에서 찾아낸 것입니다. 근거 건수, 위험 금액, 해야 할 일을 보여줍니다.",
+    "none": "이 기간에는 반복되는 패턴이 없습니다.",
+    "seen": "과거 거래 {{n}}건에서 확인",
+    "plan": "해야 할 일",
+    "seasonal": "계절 패턴에는 12개월 이상의 이력이 필요합니다. 이 데이터는 {{months}}개월이라 판단하지 않았습니다.",
+    "confidence": {
+      "high": "신뢰도 높음",
+      "medium": "신뢰도 보통",
+      "low": "신뢰도 낮음"
+    },
+    "loss_concentration": {
+      "title": "{{branch}}이(가) \"{{reason}}\" 때문에 계속 실주합니다",
+      "summary": "{{branch}} 실주의 {{share}}%가 이 사유이며, 그룹 전체는 {{groupShare}}%입니다."
+    },
+    "weak_source": {
+      "title": "{{source}}은(는) 리드는 많지만 인도가 적습니다",
+      "summary": "리드 {{leads}}건의 전환율은 {{conversion}}%로 그룹 {{groupConversion}}%보다 낮아 약 {{missedUnits}}대를 놓쳤습니다."
+    },
+    "slow_model": {
+      "title": "{{model}}은(는) 인도가 더 오래 걸립니다",
+      "summary": "{{units}}건 인도에 평균 {{days}}일이 걸려 전체 모델 평균 {{groupDays}}일보다 깁니다."
+    },
+    "steps": {
+      "altLenders": "다른 금융사에 재신청",
+      "longerTenure": "더 긴 대출 기간 제안",
+      "financeDesk": "금융 데스크의 승인 절차 점검",
+      "otherChannel": "WhatsApp이나 방문 등 다른 채널 시도",
+      "callList": "금액과 최근 접촉 순으로 연락 목록 만들기",
+      "reassign": "여유 있는 담당자에게 재배정",
+      "counterOffer": "승인 한도 내에서 맞대응 제안",
+      "valueSelling": "가격뿐 아니라 가치를 파는 법 코칭",
+      "reviewPricing": "인근 딜러와 가격 비교",
+      "testDriveReview": "시승 진행 방식 점검",
+      "pairWithTop": "우수 담당자와 짝지어 거래를 함께 복기",
+      "followUpFast": "시승 후 하루 안에 후속 연락",
+      "reviewLosses": "이 실주 건들을 팀과 함께 검토",
+      "shiftSpend": "인도로 이어지는 출처로 마케팅 비용 이동",
+      "routeToBest": "이런 리드는 가장 잘 전환하는 담당자에게 배정",
+      "checkStock": "이 모델의 재고와 배정 확인",
+      "checkFinance": "이 모델의 금융·서류 지연 확인"
+    },
+    "showMore": "더 보기(남은 {{left}}건)"
   }
 }

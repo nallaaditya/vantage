@@ -66,7 +66,7 @@ export function LeadsTable({
 
     return (
         <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-left text-sm">
+            <table className="w-full text-left text-sm md:min-w-[820px]">
                 <thead className="text-xs text-muted">
                     <tr>
                         <th scope="col" className="w-10 py-2 pl-4">
@@ -86,13 +86,17 @@ export function LeadsTable({
                         </th>
                         <th
                             scope="col"
-                            className="px-3 py-2 font-semibold uppercase tracking-wider"
+                            className="hidden px-3 py-2 font-semibold uppercase tracking-wider md:table-cell"
                         >
                             {t('leads.col.model')}
                         </th>
                         {header('status', t('leads.col.status'))}
-                        {header('createdAt', t('leads.col.created'))}
-                        {header('lastActivityAt', t('leads.col.lastActivity'))}
+                        {header('createdAt', t('leads.col.created'), 'hidden md:table-cell')}
+                        {header(
+                            'lastActivityAt',
+                            t('leads.col.lastActivity'),
+                            'hidden md:table-cell',
+                        )}
                         {header('dealValue', t('leads.col.value'), 'text-right')}
                     </tr>
                 </thead>
@@ -115,12 +119,13 @@ export function LeadsTable({
                                 <div className="font-mono text-xs text-muted">
                                     {l.id} · {sourceLabel(l.source)}
                                 </div>
+                                <div className="text-xs text-muted md:hidden">{l.model}</div>
                             </td>
                             <td className="px-3 py-2">
                                 <div>{l.branchName}</div>
                                 <div className="text-xs text-muted">{l.repName}</div>
                             </td>
-                            <td className="px-3 py-2">{l.model}</td>
+                            <td className="hidden px-3 py-2 md:table-cell">{l.model}</td>
                             <td className="px-3 py-2">
                                 <Badge tone={STATUS_TONE[l.status]}>
                                     {t(`status.${l.status}`)}
@@ -129,8 +134,10 @@ export function LeadsTable({
                                     <div className="mt-0.5 text-xs text-muted">{l.lostReason}</div>
                                 )}
                             </td>
-                            <td className="px-3 py-2">{formatDate(l.createdAt.slice(0, 10))}</td>
-                            <td className="px-3 py-2">
+                            <td className="hidden px-3 py-2 md:table-cell">
+                                {formatDate(l.createdAt.slice(0, 10))}
+                            </td>
+                            <td className="hidden px-3 py-2 md:table-cell">
                                 {formatDate(l.lastActivityAt.slice(0, 10))}
                             </td>
                             <td className="px-3 py-2 text-right font-medium">

@@ -1,5 +1,5 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useChartTheme } from '@/design-system/charts/chartTheme';
@@ -10,14 +10,19 @@ import { Skeleton } from '@/design-system/components/Skeleton';
 import { BriefingCard } from '@/features/ai/BriefingCard';
 import { FilterBar } from '@/features/filters/FilterBar';
 import { InsightCard } from '@/features/insights/InsightCard';
-import { useInsights, useOverview } from '@/shared/api/hooks';
+import { useInsights, useOverview, useReports } from '@/shared/api/hooks';
 import { formatDate } from '@/shared/format';
 import { filtersToSearch } from '@/shared/filters/filters';
+import { useDashboardLayout } from '@/shared/settings/layout';
 import { formatParams } from '@/shared/labels';
 import type { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
-import { BranchLeague } from './BranchLeague';
 import { KpiStrip } from './KpiStrip';
-import { trendOption } from './trendOption';
+import { ReportWidget } from '@/features/reports/ReportWidget';
+import { BranchHeatmap } from './BranchHeatmap';
+import { cumulativeOption } from './cumulativeOption';
+import { DriversCard } from './DriversCard';
+import { LeaksCard } from './LeaksCard';
+import { PacingCard } from './PacingCard';
 
 type Query = ReturnType<typeof useDashboardQuery>;
 
@@ -46,13 +51,57 @@ export function OverviewBody({
     const option = useMemo(
         () =>
             data
-                ? trendOption(theme, data.trend, {
+                ? cumulativeOption(theme, data.cumulative, {
                       revenue: t('overview.revenue'),
                       target: t('overview.target'),
                   })
                 : null,
         [theme, data, t],
     );
+
+    const reports = useReports().data?.items.filter((r) => r.showOnDashboard) ?? [];
+    const layout = useDashboardLayout(
+        reports.map((r) => ({ id: `report:${r.id}`, visible: true, width: 'half' as const })),
+    ).widgets;
+    const parts: Record<string, ReactNode> = {
+        headline: <HeadlineCard data={data} />,
+        pace: data?.pacing ? <PacingCard pacing={data.pacing} /> : null,
+        kpis: (
+            <div className="flex flex-col gap-2">
+                <KpiStrip overview={data} />
+                {data && !!data.kpis.leads.previous && (
+                    <p className="text-xs text-muted">
+                        {t('overview.comparing', {
+                            from: formatDate(data.previousRange.from),
+                            to: formatDate(data.previousRange.to),
+                        })}
+                    </p>
+                )}
+            </div>
+        ),
+        chart: (
+            <ChartCard
+                title={t('overview.cumulative')}
+                subtitle={t('overview.cumulativeSub')}
+                option={option}
+                ariaLabel={t('overview.cumulative')}
+            />
+        ),
+        actions: (
+            <ActionPreview
+                insights={insights.data?.items}
+                loading={insights.isPending}
+                search={`?${filtersToSearch(query.filters)}`}
+            />
+        ),
+        drivers: <DriversCard drivers={data?.drivers ?? null} />,
+        leaks: data ? <LeaksCard leaks={data.leaks} /> : <Skeleton className="h-64 w-full" />,
+        heatmap: showLeague ? <BranchHeatmap overview={data} /> : null,
+        briefing: <BriefingCard branchId={scope.branchId} repId={scope.repId} />,
+        ...Object.fromEntries(
+            reports.map((r) => [`report:${r.id}`, <ReportWidget key={r.id} report={r} />]),
+        ),
+    };
 
     return (
         <div className="flex flex-col gap-4">
@@ -61,40 +110,18 @@ export function OverviewBody({
             {overview.isError ? (
                 <ErrorState error={overview.error} onRetry={() => overview.refetch()} />
             ) : (
-                <>
-                    <HeadlineCard data={data} />
-                    <BriefingCard branchId={scope.branchId} repId={scope.repId} />
-                    <KpiStrip overview={data} />
-                    {data && !!data.kpis.leads.previous && (
-                        <p className="text-xs text-muted">
-                            {t('overview.comparing', {
-                                from: formatDate(data.previousRange.from),
-                                to: formatDate(data.previousRange.to),
-                            })}
-                        </p>
-                    )}
-                    <div className="grid gap-4 xl:grid-cols-3">
-                        <div className="xl:col-span-2">
-                            <ChartCard
-                                title={t('overview.trend')}
-                                subtitle={t('overview.trendSub')}
-                                option={option}
-                                ariaLabel={t('overview.trend')}
-                            />
-                        </div>
-                        <ActionPreview
-                            insights={insights.data?.items}
-                            loading={insights.isPending}
-                            search={`?${filtersToSearch(query.filters)}`}
-                        />
-                    </div>
-                    {showLeague && (
-                        <BranchLeague
-                            branches={data?.branches}
-                            groupConversion={data?.kpis.conversion.value ?? null}
-                        />
-                    )}
-                </>
+                <div className="grid gap-4 xl:grid-cols-2">
+                    {layout
+                        .filter((w) => w.visible && parts[w.id])
+                        .map((w) => (
+                            <div
+                                key={w.id}
+                                className={`min-w-0 ${w.width === 'full' ? 'xl:col-span-2' : ''}`}
+                            >
+                                {parts[w.id]}
+                            </div>
+                        ))}
+                </div>
             )}
         </div>
     );

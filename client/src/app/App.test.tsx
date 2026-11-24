@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { insights, meta, overview, status } from '@/test/fixtures';
 import { mockApi, renderApp } from '@/test/utils';
 import { App } from './App';
@@ -46,6 +46,11 @@ describe('App', () => {
             'href',
             '/branches/B3',
         );
+        expect(screen.getByText('Are we hitting the number?')).toBeInTheDocument();
+        expect(screen.getByText('Day 31 of 31')).toBeInTheDocument();
+        expect(screen.getByText('Why are we off?')).toBeInTheDocument();
+        expect(screen.getByText('Where is the money leaking?')).toBeInTheDocument();
+        expect(screen.getByText('Leads going cold')).toBeInTheDocument();
         // all-time view has no earlier period, so no comparison line is shown
         expect(screen.queryByText(/Compared with/)).not.toBeInTheDocument();
     });
@@ -53,7 +58,7 @@ describe('App', () => {
     it('shows a translated error with a retry when the API is down', async () => {
         vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
         renderApp(<App />);
-        expect(await screen.findByText(/Cannot reach the server/)).toBeInTheDocument();
+        expect(await screen.findByText(/The server cannot be reached/)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
     });
 
@@ -62,5 +67,23 @@ describe('App', () => {
         renderApp(<App />);
         expect(await screen.findByText('Analytics')).toBeInTheDocument();
         expect(screen.getByRole('radiogroup', { name: 'Theme' })).toBeInTheDocument();
+    });
+
+    it('offers every screen on a phone through the More menu', async () => {
+        mockApi(dataRoutes);
+        renderApp(<App />, '/');
+        fireEvent.click(await screen.findByRole('button', { name: 'More' }));
+        for (const name of [
+            'Reps',
+            'Funnel',
+            'Compare',
+            'Forecast',
+            'Reports',
+            'Leads',
+            'Import',
+            'Downloads',
+        ]) {
+            expect(screen.getAllByRole('link', { name }).length).toBeGreaterThan(0);
+        }
     });
 });

@@ -54,6 +54,41 @@ describe('Insights (e2e)', () => {
         expect(list[0].type).toBe('lagging_branch');
     });
 
+    it('names who should act and how much is realistically recoverable', async () => {
+        const { body } = await get('/insights?limit=50').expect(200);
+        const rep = body.items.find((i: { type: string }) => i.type === 'lagging_rep');
+        expect(rep.owner.kind).toBe('rep');
+        expect(rep.owner.name).toEqual(expect.any(String));
+        const stale = body.items.find((i: { type: string }) => i.type === 'stale_leads');
+        expect(stale.recoverable).toBe(Math.round(stale.valueAtStake * 0.3));
+        const behind = body.items.find((i: { type: string }) => i.type === 'behind_target');
+        expect(behind?.recoverable ?? 0).toBe(0);
+        expect(body.summary.recoverable).toBeLessThan(body.summary.valueAtStake);
+        expect(
+            body.summary.bySeverity.high +
+                body.summary.bySeverity.medium +
+                body.summary.bySeverity.low,
+        ).toBe(body.items.length);
+    });
+
+    it('finds repeating patterns with the evidence behind each and a ranked plan', async () => {
+        const { body } = await get('/insights/patterns').expect(200);
+        expect(body.notes.months).toBeLessThan(12);
+        expect(body.notes.seasonalityReliable).toBe(false);
+        for (const p of body.items) {
+            expect(p.evidenceCount).toBeGreaterThan(0);
+            expect(['high', 'medium', 'low']).toContain(p.confidence);
+            expect(p.steps.length).toBeGreaterThan(0);
+            expect(p.recoverable).toBeLessThanOrEqual(p.valueAtStake);
+        }
+        const rec = body.items.map((p: { recoverable: number }) => p.recoverable);
+        expect(rec).toEqual([...rec].sort((a, b) => b - a));
+        const weak = body.items.find((p: { type: string }) => p.type === 'weak_source');
+        expect(weak.params.source).toBe('social_media');
+        expect(weak.params.leads).toBe(72);
+        expect(weak.confidence).toBe('high');
+    });
+
     it('flags Lakeside as the lagging branch with the sales it missed', async () => {
         const lag = (await items()).find((i) => i.type === 'lagging_branch');
         expect(lag).toBeDefined();

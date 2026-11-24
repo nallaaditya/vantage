@@ -20,7 +20,11 @@
     "import": "导入",
     "downloads": "下载",
     "settings": "设置",
-    "main": "主导航"
+    "main": "主导航",
+    "compare": "对比",
+    "reports": "报表",
+    "more": "更多",
+    "closeMore": "关闭菜单"
   },
   "theme": {
     "label": "主题",
@@ -35,12 +39,9 @@
   "errors": {
     "INTERNAL_ERROR": "我们这边出了点问题，请重试。",
     "VALIDATION_FAILED": "部分信息无效。",
-    "NOT_FOUND": "找不到您请求的内容。",
     "RATE_LIMITED": "请求过多，请稍候。",
     "BAD_REQUEST": "无法理解该请求。",
-    "NETWORK_ERROR": "无法连接到服务器。请检查网络后重试。",
     "NO_DATA": "还没有数据。请先加载数据集。",
-    "FORBIDDEN": "您没有执行此操作的权限。",
     "STORAGE_NOT_CONFIGURED": "此服务器尚未配置文件存储。",
     "FILE_TOO_LARGE": "文件过大，上限为 100 MB。",
     "UPLOAD_INCOMPLETE": "上传未完成，请重新上传文件。",
@@ -49,7 +50,10 @@
     "JOB_NOT_READY": "该文件尚未准备好。",
     "UNSUPPORTED_FILE": "请选择 Excel (.xlsx) 文件。",
     "AI_NOT_CONFIGURED": "此服务器尚未开启 AI 助手。",
-    "AI_UNAVAILABLE": "AI 服务没有响应，请稍后再试。"
+    "AI_UNAVAILABLE": "AI 服务没有响应，请稍后再试。",
+    "NOT_FOUND": "未找到所请求的内容。",
+    "NETWORK_ERROR": "无法连接到服务器。请检查网络连接后重试。",
+    "FORBIDDEN": "此操作需要相应权限。"
   },
   "health": {
     "good": "正常",
@@ -89,7 +93,6 @@
     "presetAll": "全部时间",
     "preset30d": "最近 30 天",
     "preset90d": "最近 90 天",
-    "presetMonth": "本月",
     "presetCustom": "自定义",
     "from": "起",
     "to": "止",
@@ -99,7 +102,9 @@
     "allSources": "所有来源",
     "model": "车型",
     "allModels": "所有车型",
-    "asOf": "数据截至 {{date}}"
+    "asOf": "数据截至 {{date}}",
+    "presetMonth": "最近一个月({{month}})",
+    "showing": "显示范围:{{from}} 至 {{to}}"
   },
   "source": {
     "walk_in": "到店",
@@ -149,7 +154,42 @@
       "conversion": "转化率",
       "days": "天数",
       "stale": "正在变冷"
-    }
+    },
+    "cumulative": "累计收入与目标",
+    "pace": {
+      "title": "我们能达成目标吗?",
+      "day": "第 {{elapsed}} 天,共 {{total}} 天",
+      "aria": "已完成目标的 {{actual}}%,当前应达 {{expected}}%",
+      "landingNoTarget": "按此节奏,本月将收于 {{amount}}。没有可对比的目标。",
+      "should": "当前应达:目标的 {{expected}}",
+      "actual": "实际达成:{{actual}}",
+      "landing": "按当前节奏,本月预计收于 {{amount}},为目标的 {{pct}}。"
+    },
+    "drivers": {
+      "title": "差距从何而来?",
+      "sub": "与上一周期相比收入的变化,以卢比计。",
+      "volume": "线索数量",
+      "conversion": "转化率",
+      "dealValue": "单笔金额",
+      "total": "变化合计",
+      "empty": "上一周期数据太少,无法比较。"
+    },
+    "leaks": {
+      "title": "钱漏在哪里?",
+      "sub": "每个问题涉及的金额,以卢比计。",
+      "uncontacted": "从未跟进的线索",
+      "goingCold": "正在变冷的线索",
+      "fixableLosses": "本可挽回的流失",
+      "conversionGap": "落后分店错失的销量",
+      "total": "涉及总额"
+    },
+    "heat": {
+      "title": "各分店异常情况",
+      "sub": "仅异常值着色。点击分店查看详情。",
+      "branch": "分店",
+      "attainment": "目标达成"
+    },
+    "cumulativeSub": "已交付收入累计值与本期累计目标的对比。"
   },
   "severity": {
     "high": "高",
@@ -160,7 +200,10 @@
     "atStake": "涉及金额",
     "viewBranch": "打开门店",
     "viewRep": "打开销售顾问",
-    "nextStep": "下一步"
+    "nextStep": "下一步",
+    "owner": "负责人",
+    "ownerTeam": "整个团队",
+    "recoverable": "可挽回"
   },
   "insights": {
     "stale_leads": {
@@ -257,7 +300,22 @@
     "title": "行动中心",
     "subtitle": "需要关注的事项，按紧急程度和涉及金额排序。",
     "empty": "此视图下没有需要关注的事项。",
-    "summary_other": "共 {{count}} 项行动，最紧急的在前"
+    "summary_other": "共 {{count}} 项行动，最紧急的在前",
+    "stake": "涉及金额",
+    "recoverable": "现实可挽回金额",
+    "rankBy": "排序依据",
+    "rank": {
+      "urgency": "紧急程度",
+      "recoverable": "可挽回金额"
+    },
+    "recoverableHint": "涉及金额乘以可在设置中修改的挽回率。",
+    "filterBySeverity": "按严重程度筛选",
+    "all": "全部",
+    "rankNote": {
+      "urgency": "先按紧急程度,再按涉及金额排序。",
+      "recoverable": "按现实可挽回的金额从高到低排序。"
+    },
+    "showMore": "再显示 {{count}} 条(剩余 {{left}} 条)"
   },
   "status": {
     "new": "新建",
@@ -295,7 +353,6 @@
   },
   "import": {
     "title": "导入",
-    "subtitle": "导入您自己的数据：上传 Excel 文件，匹配列，然后加载线索。",
     "tabsLabel": "导入分区",
     "tabs": {
       "upload": "上传 Excel",
@@ -366,13 +423,13 @@
     },
     "run": {
       "working": "正在后台导入",
-      "leaveHint": "您可以离开此页面，进度也会显示在下载中。",
       "done": "导入完成",
       "failed": "导入未能完成",
       "saved_other": "已保存 {{formatted}} 条线索",
       "rejected_other": "已拒绝 {{formatted}} 行",
       "viewDashboard": "查看仪表盘",
-      "another": "导入另一个文件"
+      "another": "导入另一个文件",
+      "leaveHint": "可以关闭此页面。进度也会显示在“下载”中。"
     },
     "connectors": {
       "hint": "可以为工作区提供数据的来源。Excel 已就绪，其他来源将通过同一连接器接口接入。",
@@ -386,7 +443,8 @@
       "file": "文件",
       "saved": "已保存",
       "rejected": "已拒绝"
-    }
+    },
+    "subtitle": "上传 Excel 文件,匹配列并导入线索。"
   },
   "connectors": {
     "jsonFile": "JSON 文件（示例数据集）",
@@ -396,7 +454,6 @@
   },
   "settings": {
     "title": "设置",
-    "subtitle": "让应用贴合您的工作方式。",
     "saved": "设置已保存。",
     "save": "保存",
     "scope": {
@@ -404,9 +461,9 @@
       "account": "所有人"
     },
     "appearance": {
+      "language": "语言",
       "title": "外观",
-      "hint": "主题和语言仅保存在此设备上。",
-      "language": "语言"
+      "hint": "主题和语言仅保存在此设备上。"
     },
     "currency": {
       "title": "货币",
@@ -417,7 +474,6 @@
       "noRate": "目前没有可用汇率，因此金额仍以卢比显示。",
       "live": "{{date}} 的实时汇率",
       "manual": "手动汇率",
-      "override": "设置自己的汇率（每 1 {{code}} 对应 ₹）",
       "useLive": "使用实时汇率",
       "names": {
         "INR": "印度卢比",
@@ -428,7 +484,8 @@
         "CNY": "人民币",
         "KRW": "韩元",
         "AED": "阿联酋迪拉姆"
-      }
+      },
+      "override": "设置手动汇率(每 1 {{code}} 对应 ₹)"
     },
     "analysis": {
       "title": "分析",
@@ -437,13 +494,63 @@
       "asOf": "将此日期视为今天",
       "asOfHint": "留空则使用数据中的最近活动日期。示例数据截止于 2025 年 12 月 31 日，所以那一天被视为今天。"
     },
-    "data": {
-      "title": "数据",
-      "hint": "以空白工作区重新开始。",
-      "reset": "删除所有数据",
-      "confirm": "这会删除所有线索、门店和销售顾问，且无法撤销。",
-      "yes": "是，全部删除",
-      "cancel": "取消"
+    "rules": {
+      "title": "规则",
+      "hint": "设定数字何时算健康、需要关注或需要立即行动。更改会应用到所有页面。",
+      "mode": "分店评判方式",
+      "modeTarget": "对照各自目标",
+      "modeRelative": "彼此对比",
+      "good": "健康起点(目标的%)",
+      "warn": "关注起点(目标的%)",
+      "lagging": "落后线(整体转化率的%)",
+      "minBranch": "比较分店所需最少线索数",
+      "minRep": "比较销售顾问所需最少线索数",
+      "high": "高级预警金额(₹)",
+      "medium": "中级预警金额(₹)",
+      "delay": "视为问题的延迟交付比例(%)",
+      "staleWarn": "变冷:关注线(未结线索的%)",
+      "staleBad": "变冷:行动线(未结线索的%)",
+      "fixable": "我们能改善的流失原因(每行一个)",
+      "reset": "恢复默认",
+      "recovery": "各类预警采取行动后可挽回的金额比例",
+      "topN": "显示前几名",
+      "bottomN": "显示后几名"
+    },
+    "statusStyle": {
+      "title": "状态名称与颜色",
+      "name": "名称",
+      "colour": "颜色",
+      "useTheme": "使用主题色",
+      "hint": "可重命名状态并选择颜色。留空则保持默认。"
+    },
+    "dashboard": {
+      "title": "概览布局",
+      "hint": "选择概览页显示哪些卡片和核心数字,以及显示顺序。",
+      "cards": "卡片",
+      "numbers": "核心数字",
+      "up": "上移",
+      "down": "下移",
+      "width": "宽度",
+      "half": "半宽",
+      "full": "全宽"
+    },
+    "ai": {
+      "title": "AI 写作设置",
+      "maxWords": "回答最大字数(100 至 1500)",
+      "briefing": "摘要的要求",
+      "briefingHint": "在应出现分店、顾问或集团名称的位置写 {scope}。",
+      "extra": "行文风格(可选)",
+      "extraHint": "例如:“总是先说最弱的展厅”或“句子要短”。这些设置无法覆盖准确性规则。",
+      "hint": "设置回答的最大长度、摘要的要求和行文风格。无论此处填写什么,AI 都只会使用应用已计算出的数字。"
+    },
+    "subtitle": "本设备的偏好设置和整个工作区的规则。",
+    "groups": "设置分区",
+    "groupNames": {
+      "general": "常规",
+      "analysis": "分析与规则",
+      "statuses": "状态名称与颜色",
+      "layout": "概览布局",
+      "ai": "AI 写作设置"
     }
   },
   "leads": {
@@ -523,7 +630,6 @@
   },
   "ai": {
     "title": "AI 助手",
-    "subtitle": "用日常语言询问您的经销商情况。回答只使用本应用已计算出的数字。",
     "try": "试试这样问",
     "suggest": {
       "worst": "哪家门店最需要帮助，原因是什么？",
@@ -531,7 +637,6 @@
       "cold": "哪些线索正在变冷，由谁负责？",
       "source": "哪个线索来源转化率最高？"
     },
-    "placeholder": "就您的数据提问",
     "send": "提问",
     "thinking": "正在生成回答",
     "disclaimer": "AI 可能会读错数字。数据中找不到的数字会被标出。客户姓名和电话号码绝不会发送给模型。",
@@ -546,6 +651,209 @@
       "generate": "撰写摘要",
       "again": "重新撰写",
       "hint": "对本页数字的简短解读，以及本周要做的一件事。"
+    },
+    "subtitle": "用日常语言询问经销商的情况。回答仅基于本应用已计算出的数字。",
+    "placeholder": "就数据提问",
+    "empty": "可询问分店、销售顾问、流失或销售漏斗。回答仅基于本应用已计算的数字。"
+  },
+  "insightType": {
+    "stale_leads": "变冷线索",
+    "overdue_deals": "逾期订单",
+    "lagging_branch": "落后分店",
+    "lagging_rep": "落后销售顾问",
+    "fixable_losses": "可挽回流失",
+    "delivery_delays": "交付延迟",
+    "behind_target": "落后于目标"
+  },
+  "compare": {
+    "title": "周期对比",
+    "preset": "对比方式",
+    "presets": {
+      "monthOnMonth": "本月对上月",
+      "yearOnYear": "本月对去年同月",
+      "last30": "最近30天对之前30天",
+      "custom": "自选日期"
+    },
+    "by": "对比维度",
+    "dimension": {
+      "branch": "分店",
+      "rep": "销售顾问",
+      "source": "线索来源",
+      "model": "车型"
+    },
+    "aFrom": "本期开始",
+    "aTo": "本期结束",
+    "bFrom": "对比期开始",
+    "bTo": "对比期结束",
+    "invalid": "周期的结束不能早于开始。",
+    "thisPeriod": "本期",
+    "thatPeriod": "对比期",
+    "change": "变化",
+    "noEarlier": "对比期内没有数据,因此无法对比。",
+    "subtitle": "并排对比任意两个周期:本月对上月、今年对去年,或自定义日期。"
+  },
+  "rank": {
+    "measure": "指标",
+    "metric": {
+      "revenue": "收入",
+      "units": "交付车辆",
+      "conversion": "转化率",
+      "avgDays": "交付天数"
+    },
+    "branch": {
+      "title": "最强与最弱分店",
+      "sub": "按一项指标列出前 {{top}} 名与后 {{bottom}} 名分店。"
+    },
+    "rep": {
+      "title": "销售排行榜",
+      "sub": "按一项指标对比前 {{top}} 名与后 {{bottom}} 名销售顾问。"
+    },
+    "best": "前 {{count}} 名",
+    "weakest": "后 {{count}} 名",
+    "empty": "本期内没有足够的数据来排名。",
+    "minLeads": "线索少于 {{count}} 条的人员不计入转化率排名。"
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "要点",
+      "pace": "月度进度",
+      "kpis": "核心数字",
+      "chart": "收入与目标",
+      "actions": "需要关注的事项",
+      "drivers": "收入变化的原因",
+      "leaks": "资金流失之处",
+      "heatmap": "各分店异常情况",
+      "briefing": "AI 摘要"
     }
+  },
+  "reports": {
+    "title": "报表",
+    "new": "新建报表",
+    "edit": "编辑报表",
+    "editShort": "编辑",
+    "saved": "报表已保存。",
+    "name": "名称",
+    "description": "说明(可选)",
+    "chart": "图表类型",
+    "groupBy": "分组依据(X 轴)",
+    "measures": "计算内容(Y 轴)",
+    "fieldLabel": "字段",
+    "aggregateLabel": "方式",
+    "addMeasure": "添加指标",
+    "removeMeasure": "移除此指标",
+    "scatterNeedsTwo": "散点图需要两个指标,每个坐标轴一个。",
+    "filters": "仅包含",
+    "status": "线索状态",
+    "anyStatus": "任意状态",
+    "sortBy": "排序依据",
+    "order": "顺序",
+    "limit": "最多显示",
+    "sort": {
+      "value": "数值",
+      "label": "名称"
+    },
+    "dir": {
+      "desc": "从高到低",
+      "asc": "从低到高"
+    },
+    "showOnDashboard": "显示在概览页",
+    "hideFromDashboard": "从概览页移除",
+    "onDashboard": "已在概览页",
+    "cancel": "取消",
+    "preview": "预览",
+    "untitled": "未命名报表",
+    "delete": "删除",
+    "confirmDelete": "删除报表“{{name}}”?此操作无法撤销。",
+    "noRows": "没有符合这些条件的数据。",
+    "measureName": "{{field}}的{{aggregate}}",
+    "correlation": "相关系数 r = {{r}}:{{strength}}关系;{{direction}}。",
+    "strength": {
+      "strong": "强",
+      "moderate": "中等",
+      "weak": "弱"
+    },
+    "direction": {
+      "up": "两者同增",
+      "down": "一个上升另一个下降"
+    },
+    "chartType": {
+      "bar": "柱状图",
+      "line": "折线图",
+      "pie": "饼图",
+      "scatter": "散点图(两项指标关系)",
+      "table": "表格"
+    },
+    "dimension": {
+      "branch": "分店",
+      "rep": "销售顾问",
+      "source": "线索来源",
+      "model": "车型",
+      "status": "线索状态",
+      "lostReason": "流失原因",
+      "createdMonth": "线索进入月份",
+      "deliveredMonth": "交付月份"
+    },
+    "field": {
+      "leads": "线索",
+      "dealValue": "订单金额",
+      "daysToDeliver": "交付天数",
+      "conversion": "转化率"
+    },
+    "aggregate": {
+      "count": "数量",
+      "sum": "总和",
+      "avg": "平均值",
+      "min": "最小值",
+      "max": "最大值",
+      "rate": "比率"
+    },
+    "subtitle": "创建并保存图表和表格,选择显示在概览页的内容。",
+    "builderSubtitle": "选择要绘制的图表、分组方式和计算内容。预览会自动更新。",
+    "empty": "暂无报表。请创建第一个报表。"
+  },
+  "patterns": {
+    "title": "反复出现的规律",
+    "sub": "从过往订单中发现。每条都标明依据的订单数、涉及金额和应对措施。",
+    "none": "本期内未发现反复出现的规律。",
+    "seen": "在过往 {{n}} 笔订单中出现",
+    "plan": "应对措施",
+    "seasonal": "季节性规律需要 12 个月以上的历史数据。当前数据仅 {{months}} 个月,因此不作判断。",
+    "confidence": {
+      "high": "置信度高",
+      "medium": "置信度中",
+      "low": "置信度低"
+    },
+    "loss_concentration": {
+      "title": "{{branch}} 总是因“{{reason}}”丢单",
+      "summary": "{{branch}} 流失订单中有 {{share}}% 是这个原因,整体为 {{groupShare}}%。"
+    },
+    "weak_source": {
+      "title": "{{source}} 线索多但交付少",
+      "summary": "{{leads}} 条线索转化率 {{conversion}}%,整体为 {{groupConversion}}%:约少卖 {{missedUnits}} 辆车。"
+    },
+    "slow_model": {
+      "title": "{{model}} 交付较慢",
+      "summary": "{{units}} 次交付平均 {{days}} 天,全部车型平均 {{groupDays}} 天。"
+    },
+    "steps": {
+      "altLenders": "改向其他放贷机构重新申请",
+      "longerTenure": "提供更长的贷款期限",
+      "financeDesk": "检查金融柜台的审批流程",
+      "otherChannel": "换个渠道,如 WhatsApp 或上门拜访",
+      "callList": "按金额和最近联系时间建立回访名单",
+      "reassign": "分配给有空闲的顾问",
+      "counterOffer": "在审批权限内提出还价方案",
+      "valueSelling": "辅导团队卖价值而不只是价格",
+      "reviewPricing": "对照周边经销商检查定价",
+      "testDriveReview": "检查试驾的组织方式",
+      "pairWithTop": "与顶尖顾问结对,一起复盘订单",
+      "followUpFast": "试驾后一天内跟进",
+      "reviewLosses": "与团队一起复盘这些流失订单",
+      "shiftSpend": "把营销预算转向能带来交付的渠道",
+      "routeToBest": "把这类线索分给转化最好的顾问",
+      "checkStock": "检查该车型的库存与配额",
+      "checkFinance": "检查该车型的融资和手续延误"
+    },
+    "showMore": "显示更多(剩余 {{left}} 条)"
   }
 }

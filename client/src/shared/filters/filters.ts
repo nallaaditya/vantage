@@ -23,7 +23,7 @@ export interface Bounds {
     asOf: string | null;
 }
 
-export const DEFAULT_FILTERS: Filters = { preset: RangePreset.All };
+export const DEFAULT_FILTERS: Filters = { preset: RangePreset.Month };
 
 /** Turns a preset into concrete dates relative to the data's last day. All = let the API default. */
 export function resolveRange(f: Filters, bounds: Bounds): { from?: string; to?: string } {
@@ -62,10 +62,13 @@ export const FILTER_KEYS = ['range', 'from', 'to', 'branch', 'source', 'model'] 
 const PRESETS = new Set<string>(Object.values(RangePreset));
 
 /** URL <-> filters. Keeping filters in the address makes any view linkable. */
-export function filtersFromSearch(search: URLSearchParams): Filters {
+export function filtersFromSearch(
+    search: URLSearchParams,
+    fallback: RangePreset = DEFAULT_FILTERS.preset,
+): Filters {
     const range = search.get('range') ?? '';
     return {
-        preset: PRESETS.has(range) ? (range as RangePreset) : RangePreset.All,
+        preset: PRESETS.has(range) ? (range as RangePreset) : fallback,
         from: search.get('from') ?? undefined,
         to: search.get('to') ?? undefined,
         branchId: search.get('branch') ?? undefined,
@@ -74,9 +77,12 @@ export function filtersFromSearch(search: URLSearchParams): Filters {
     };
 }
 
-export function filtersToSearch(f: Filters): URLSearchParams {
+export function filtersToSearch(
+    f: Filters,
+    fallback: RangePreset = DEFAULT_FILTERS.preset,
+): URLSearchParams {
     const s = new URLSearchParams();
-    if (f.preset !== RangePreset.All) s.set('range', f.preset);
+    if (f.preset !== fallback) s.set('range', f.preset);
     if (f.preset === RangePreset.Custom) {
         if (f.from) s.set('from', f.from);
         if (f.to) s.set('to', f.to);

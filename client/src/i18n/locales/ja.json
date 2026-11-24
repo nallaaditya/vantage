@@ -20,7 +20,11 @@
     "import": "インポート",
     "downloads": "ダウンロード",
     "settings": "設定",
-    "main": "メインナビゲーション"
+    "main": "メインナビゲーション",
+    "compare": "比較",
+    "reports": "レポート",
+    "more": "その他",
+    "closeMore": "メニューを閉じる"
   },
   "theme": {
     "label": "テーマ",
@@ -35,12 +39,9 @@
   "errors": {
     "INTERNAL_ERROR": "サーバー側で問題が発生しました。もう一度お試しください。",
     "VALIDATION_FAILED": "入力内容に正しくないものがあります。",
-    "NOT_FOUND": "お探しの情報が見つかりませんでした。",
     "RATE_LIMITED": "リクエストが多すぎます。しばらくお待ちください。",
     "BAD_REQUEST": "リクエストを理解できませんでした。",
-    "NETWORK_ERROR": "サーバーに接続できません。接続を確認してもう一度お試しください。",
     "NO_DATA": "まだデータがありません。データセットを読み込んでください。",
-    "FORBIDDEN": "この操作を行う権限がありません。",
     "STORAGE_NOT_CONFIGURED": "このサーバーではファイルストレージがまだ設定されていません。",
     "FILE_TOO_LARGE": "ファイルが大きすぎます。上限は100 MBです。",
     "UPLOAD_INCOMPLETE": "アップロードが完了しませんでした。もう一度アップロードしてください。",
@@ -49,7 +50,10 @@
     "JOB_NOT_READY": "そのファイルはまだ準備できていません。",
     "UNSUPPORTED_FILE": "Excel (.xlsx) ファイルを選択してください。",
     "AI_NOT_CONFIGURED": "このサーバーではAIアシスタントがまだ有効になっていません。",
-    "AI_UNAVAILABLE": "AIサービスから応答がありませんでした。しばらくしてからもう一度お試しください。"
+    "AI_UNAVAILABLE": "AIサービスから応答がありませんでした。しばらくしてからもう一度お試しください。",
+    "NOT_FOUND": "指定された項目が見つかりませんでした。",
+    "NETWORK_ERROR": "サーバーに接続できません。ネットワーク接続を確認して、もう一度お試しください。",
+    "FORBIDDEN": "この操作には権限が必要です。"
   },
   "health": {
     "good": "順調",
@@ -89,7 +93,6 @@
     "presetAll": "全期間",
     "preset30d": "過去30日",
     "preset90d": "過去90日",
-    "presetMonth": "今月",
     "presetCustom": "カスタム",
     "from": "開始",
     "to": "終了",
@@ -99,7 +102,9 @@
     "allSources": "すべての流入元",
     "model": "モデル",
     "allModels": "すべてのモデル",
-    "asOf": "データ基準日 {{date}}"
+    "asOf": "データ基準日 {{date}}",
+    "presetMonth": "直近の月({{month}})",
+    "showing": "表示期間: {{from}}〜{{to}}"
   },
   "source": {
     "walk_in": "来店",
@@ -149,7 +154,42 @@
       "conversion": "転換率",
       "days": "日数",
       "stale": "冷え込み中"
-    }
+    },
+    "cumulative": "ここまでの売上と目標",
+    "pace": {
+      "title": "目標に届いているか?",
+      "day": "{{total}}日中{{elapsed}}日目",
+      "aria": "目標の{{actual}}%を達成、現時点の想定は{{expected}}%",
+      "landingNoTarget": "このペースだと月末は{{amount}}です。比較する目標はありません。",
+      "should": "現時点の想定: 目標の{{expected}}",
+      "actual": "実績: {{actual}}",
+      "landing": "現在のペースでは、月末は{{amount}}(目標の{{pct}})となる見込みです。"
+    },
+    "drivers": {
+      "title": "なぜ差が出ているか?",
+      "sub": "前の期間と比べた売上の変化を、金額で分解。",
+      "volume": "リード数",
+      "conversion": "成約率",
+      "dealValue": "商談単価",
+      "total": "変化の合計",
+      "empty": "前の期間のデータが少なく比較できません。"
+    },
+    "leaks": {
+      "title": "お金はどこで漏れているか?",
+      "sub": "各問題で危険にさらされている金額。",
+      "uncontacted": "一度も対応していないリード",
+      "goingCold": "冷めつつあるリード",
+      "fixableLosses": "防げた失注",
+      "conversionGap": "遅れた支店が逃した販売",
+      "total": "危険にさらされた合計"
+    },
+    "heat": {
+      "title": "支店別の例外",
+      "sub": "外れ値のみ色が付きます。支店をクリックすると詳細へ。",
+      "branch": "支店",
+      "attainment": "目標達成率"
+    },
+    "cumulativeSub": "納車済み売上の累計と、期間の累計目標との比較。"
   },
   "severity": {
     "high": "高",
@@ -160,7 +200,10 @@
     "atStake": "影響額",
     "viewBranch": "拠点を開く",
     "viewRep": "担当者を開く",
-    "nextStep": "次のステップ"
+    "nextStep": "次のステップ",
+    "owner": "担当",
+    "ownerTeam": "チーム全体",
+    "recoverable": "回収見込み"
   },
   "insights": {
     "stale_leads": {
@@ -257,7 +300,22 @@
     "title": "アクションセンター",
     "subtitle": "注意が必要なことを、緊急度と影響額の順に表示します。",
     "empty": "この表示には注意が必要なことはありません。",
-    "summary_other": "アクション{{count}}件（緊急度の高い順）"
+    "summary_other": "アクション{{count}}件（緊急度の高い順）",
+    "stake": "危険にさらされた金額",
+    "recoverable": "現実的に回収できる額",
+    "rankBy": "並び替え",
+    "rank": {
+      "urgency": "緊急度",
+      "recoverable": "回収見込み額"
+    },
+    "recoverableHint": "危険金額に、設定で変更可能な回収率を掛けた値。",
+    "filterBySeverity": "重要度で絞り込み",
+    "all": "すべて",
+    "rankNote": {
+      "urgency": "対応の緊急度の順、次に危険金額の順で並べています。",
+      "recoverable": "現実的に回収できる金額の大きい順に並べています。"
+    },
+    "showMore": "さらに{{count}}件を表示(残り{{left}}件)"
   },
   "status": {
     "new": "新規",
@@ -295,7 +353,6 @@
   },
   "import": {
     "title": "インポート",
-    "subtitle": "お持ちのデータを取り込みます。Excelファイルをアップロードし、列を対応付けてリードを読み込みます。",
     "tabsLabel": "インポートのセクション",
     "tabs": {
       "upload": "Excelをアップロード",
@@ -366,13 +423,13 @@
     },
     "run": {
       "working": "バックグラウンドでインポート中",
-      "leaveHint": "このページを離れても構いません。進行状況はダウンロードにも表示されます。",
       "done": "インポートが完了しました",
       "failed": "インポートを完了できませんでした",
       "saved_other": "リード{{formatted}}件を保存しました",
       "rejected_other": "{{formatted}}行を却下しました",
       "viewDashboard": "ダッシュボードを見る",
-      "another": "別のファイルをインポート"
+      "another": "別のファイルをインポート",
+      "leaveHint": "このページは閉じても構いません。進捗はダウンロードにも表示されます。"
     },
     "connectors": {
       "hint": "ワークスペースにデータを供給できるソースです。Excelは利用可能で、その他も同じコネクタインターフェースで接続します。",
@@ -386,7 +443,8 @@
       "file": "ファイル",
       "saved": "保存",
       "rejected": "却下"
-    }
+    },
+    "subtitle": "Excelファイルをアップロードし、列を対応付けてリードを取り込みます。"
   },
   "connectors": {
     "jsonFile": "JSONファイル（サンプルデータ）",
@@ -396,7 +454,6 @@
   },
   "settings": {
     "title": "設定",
-    "subtitle": "アプリを自分の使い方に合わせます。",
     "saved": "設定を保存しました。",
     "save": "保存",
     "scope": {
@@ -404,9 +461,9 @@
       "account": "全員"
     },
     "appearance": {
+      "language": "言語",
       "title": "外観",
-      "hint": "テーマと言語はこの端末にのみ保存されます。",
-      "language": "言語"
+      "hint": "テーマと言語はこの端末にのみ保存されます。"
     },
     "currency": {
       "title": "通貨",
@@ -417,7 +474,6 @@
       "noRate": "現在利用できる為替レートがないため、金額はルピーのままです。",
       "live": "{{date}}のライブレート",
       "manual": "手動レート",
-      "override": "独自のレートを設定（1 {{code}}あたり₹）",
       "useLive": "ライブレートを使う",
       "names": {
         "INR": "インド・ルピー",
@@ -428,7 +484,8 @@
         "CNY": "中国元",
         "KRW": "韓国ウォン",
         "AED": "UAEディルハム"
-      }
+      },
+      "override": "手動レートを設定(1 {{code}} あたり₹)"
     },
     "analysis": {
       "title": "分析",
@@ -437,13 +494,63 @@
       "asOf": "この日付を今日として扱う",
       "asOfHint": "空欄にすると、データ内の最新の活動日を使います。サンプルデータは2025年12月31日で終わるため、その日が今日として扱われます。"
     },
-    "data": {
-      "title": "データ",
-      "hint": "空のワークスペースからやり直します。",
-      "reset": "すべてのデータを削除",
-      "confirm": "すべてのリード、拠点、担当者が削除されます。元に戻せません。",
-      "yes": "はい、すべて削除します",
-      "cancel": "キャンセル"
+    "rules": {
+      "title": "ルール",
+      "hint": "数値が健全か、注意が必要か、対応が必要かの基準を決めます。変更はすべての画面に反映されます。",
+      "mode": "支店の評価方法",
+      "modeTarget": "目標との比較",
+      "modeRelative": "支店同士の比較",
+      "good": "健全とする水準(目標比%)",
+      "warn": "注意とする水準(目標比%)",
+      "lagging": "遅れとする水準(全体成約率比%)",
+      "minBranch": "支店を比較する最小リード数",
+      "minRep": "担当者を比較する最小リード数",
+      "high": "重大アラートの金額(₹)",
+      "medium": "中程度アラートの金額(₹)",
+      "delay": "問題とみなす遅延納車の割合(%)",
+      "staleWarn": "失注リスク: 注意(進行中リード比%)",
+      "staleBad": "失注リスク: 要対応(進行中リード比%)",
+      "fixable": "対処できる失注理由(1行に1つ)",
+      "reset": "初期値に戻す",
+      "recovery": "アラート種別ごとの、対応で取り戻せる金額の割合",
+      "topN": "表示する上位の数",
+      "bottomN": "表示する下位の数"
+    },
+    "statusStyle": {
+      "title": "ステータスの名称と色",
+      "name": "名称",
+      "colour": "色",
+      "useTheme": "テーマ色にする",
+      "hint": "ステータス名の変更と色の選択ができます。空欄の場合は初期値のままです。"
+    },
+    "dashboard": {
+      "title": "概要画面のレイアウト",
+      "hint": "概要画面に表示するカードと主要な数値、その並び順を選びます。",
+      "cards": "カード",
+      "numbers": "主要な数値",
+      "up": "上へ",
+      "down": "下へ",
+      "width": "幅",
+      "half": "半分の幅",
+      "full": "全幅"
+    },
+    "ai": {
+      "title": "AIの文章設定",
+      "maxWords": "回答の最大語数(100〜1500)",
+      "briefing": "要約で求める内容",
+      "briefingHint": "支店・担当者・グループ名を入れる場所に {scope} と書きます。",
+      "extra": "自社の文体(任意)",
+      "extraHint": "例:「必ず最も弱いショールームから始める」「文は短く」。正確性のルールは変更できません。",
+      "hint": "回答の最大長、要約で求める内容、文体を設定します。ここに何を書いても、AIはアプリが計算した数値のみを使用します。"
+    },
+    "subtitle": "この端末の設定と、ワークスペース全体のルール。",
+    "groups": "設定のセクション",
+    "groupNames": {
+      "general": "一般",
+      "analysis": "分析とルール",
+      "statuses": "ステータスの名称と色",
+      "layout": "概要画面のレイアウト",
+      "ai": "AIの文章設定"
     }
   },
   "leads": {
@@ -523,7 +630,6 @@
   },
   "ai": {
     "title": "AIアシスタント",
-    "subtitle": "ディーラーについて普通の言葉で質問できます。回答は、このアプリがすでに計算した数値だけを使います。",
     "try": "質問の例",
     "suggest": {
       "worst": "最も支援が必要な拠点はどこで、その理由は？",
@@ -531,7 +637,6 @@
       "cold": "冷え込んでいるリードと、その担当者は？",
       "source": "転換率が最も高い流入元は？"
     },
-    "placeholder": "データについて質問する",
     "send": "質問",
     "thinking": "回答を作成中",
     "disclaimer": "AIは数値を読み違えることがあります。データにない数値には警告を表示します。お客様の氏名や電話番号はモデルに送信されません。",
@@ -546,6 +651,209 @@
       "generate": "サマリーを作成",
       "again": "もう一度作成",
       "hint": "このページの数値の短い要約と、今週やるべきこと1つ。"
+    },
+    "subtitle": "ディーラーについて、普通の言葉で質問できます。回答は、このアプリが既に計算した数値のみに基づきます。",
+    "placeholder": "データについて質問する",
+    "empty": "支店、営業担当、失注、パイプラインについて質問できます。回答は、このアプリで計算済みの数値のみに基づきます。"
+  },
+  "insightType": {
+    "stale_leads": "冷めつつあるリード",
+    "overdue_deals": "期限超過の商談",
+    "lagging_branch": "遅れている支店",
+    "lagging_rep": "遅れている担当者",
+    "fixable_losses": "防げた失注",
+    "delivery_delays": "納車遅延",
+    "behind_target": "目標未達"
+  },
+  "compare": {
+    "title": "期間を比較",
+    "preset": "比較の種類",
+    "presets": {
+      "monthOnMonth": "今月と先月",
+      "yearOnYear": "今月と昨年同月",
+      "last30": "直近30日とその前の30日",
+      "custom": "日付を指定"
+    },
+    "by": "比較の単位",
+    "dimension": {
+      "branch": "支店",
+      "rep": "営業担当",
+      "source": "リード獲得元",
+      "model": "モデル"
+    },
+    "aFrom": "今回の開始日",
+    "aTo": "今回の終了日",
+    "bFrom": "比較対象の開始日",
+    "bTo": "比較対象の終了日",
+    "invalid": "終了日は開始日より前にできません。",
+    "thisPeriod": "今回の期間",
+    "thatPeriod": "比較対象",
+    "change": "変化",
+    "noEarlier": "比較期間にデータがないため、比較できません。",
+    "subtitle": "任意の2つの期間を並べて比較: 今月と先月、今年と昨年、または任意の日付。"
+  },
+  "rank": {
+    "measure": "指標",
+    "metric": {
+      "revenue": "売上",
+      "units": "納車台数",
+      "conversion": "成約率",
+      "avgDays": "納車までの日数"
+    },
+    "branch": {
+      "title": "好調な支店と不調な支店",
+      "sub": "1つの指標での上位{{top}}支店と下位{{bottom}}支店。"
+    },
+    "rep": {
+      "title": "営業ランキング",
+      "sub": "1つの指標での上位{{top}}名と下位{{bottom}}名の比較。"
+    },
+    "best": "上位{{count}}",
+    "weakest": "下位{{count}}",
+    "empty": "この期間は順位を付けるのに十分な実績がありません。",
+    "minLeads": "リードが{{count}}件未満の担当は成約率の順位に含めません。"
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "見出し",
+      "pace": "月の進捗ペース",
+      "kpis": "主要な数値",
+      "chart": "売上と目標",
+      "actions": "要対応事項",
+      "drivers": "売上が動いた理由",
+      "leaks": "お金が漏れている場所",
+      "heatmap": "支店別の例外",
+      "briefing": "AI要約"
     }
+  },
+  "reports": {
+    "title": "レポート",
+    "new": "新しいレポート",
+    "edit": "レポートを編集",
+    "editShort": "編集",
+    "saved": "レポートを保存しました。",
+    "name": "名前",
+    "description": "説明(任意)",
+    "chart": "グラフの種類",
+    "groupBy": "グループ化(X軸)",
+    "measures": "計算する内容(Y軸)",
+    "fieldLabel": "項目",
+    "aggregateLabel": "集計方法",
+    "addMeasure": "指標を追加",
+    "removeMeasure": "この指標を削除",
+    "scatterNeedsTwo": "散布図には、各軸に1つずつ、計2つの指標が必要です。",
+    "filters": "対象を絞る",
+    "status": "リードの状態",
+    "anyStatus": "すべての状態",
+    "sortBy": "並び替え",
+    "order": "順序",
+    "limit": "最大表示数",
+    "sort": {
+      "value": "値",
+      "label": "名前"
+    },
+    "dir": {
+      "desc": "大きい順",
+      "asc": "小さい順"
+    },
+    "showOnDashboard": "概要画面に表示",
+    "hideFromDashboard": "概要画面から外す",
+    "onDashboard": "概要画面に表示中",
+    "cancel": "キャンセル",
+    "preview": "プレビュー",
+    "untitled": "無題のレポート",
+    "delete": "削除",
+    "confirmDelete": "レポート「{{name}}」を削除しますか? 元に戻せません。",
+    "noRows": "条件に合うデータがありません。",
+    "measureName": "{{field}}の{{aggregate}}",
+    "correlation": "相関 r = {{r}}: {{strength}}関係。{{direction}}。",
+    "strength": {
+      "strong": "強い",
+      "moderate": "中程度の",
+      "weak": "弱い"
+    },
+    "direction": {
+      "up": "一緒に増える傾向",
+      "down": "一方が増えると他方は減る"
+    },
+    "chartType": {
+      "bar": "棒グラフ",
+      "line": "折れ線",
+      "pie": "円グラフ",
+      "scatter": "散布図(2指標の関係)",
+      "table": "表"
+    },
+    "dimension": {
+      "branch": "支店",
+      "rep": "営業担当",
+      "source": "リード獲得元",
+      "model": "モデル",
+      "status": "リードの状態",
+      "lostReason": "失注理由",
+      "createdMonth": "リード発生月",
+      "deliveredMonth": "納車月"
+    },
+    "field": {
+      "leads": "リード",
+      "dealValue": "商談金額",
+      "daysToDeliver": "納車までの日数",
+      "conversion": "成約率"
+    },
+    "aggregate": {
+      "count": "件数",
+      "sum": "合計",
+      "avg": "平均",
+      "min": "最小",
+      "max": "最大",
+      "rate": "率"
+    },
+    "subtitle": "グラフや表を作成して保存し、概要画面に表示するものを選択します。",
+    "builderSubtitle": "描くもの、グループ化の基準、計算内容を選択します。プレビューは自動で更新されます。",
+    "empty": "レポートはまだありません。最初のレポートを作成してください。"
+  },
+  "patterns": {
+    "title": "繰り返し起きているパターン",
+    "sub": "過去の商談から見つけたものです。根拠の件数、金額、取るべき対応を示します。",
+    "none": "この期間に繰り返しパターンは見つかりませんでした。",
+    "seen": "過去{{n}}件の商談で確認",
+    "plan": "取るべき対応",
+    "seasonal": "季節パターンの判定には12か月以上の履歴が必要です。このデータは{{months}}か月分のため、判定していません。",
+    "confidence": {
+      "high": "信頼度: 高",
+      "medium": "信頼度: 中",
+      "low": "信頼度: 低"
+    },
+    "loss_concentration": {
+      "title": "{{branch}}は「{{reason}}」で失注し続けています",
+      "summary": "{{branch}}の失注の{{share}}%がこの理由で、全体では{{groupShare}}%です。"
+    },
+    "weak_source": {
+      "title": "{{source}}はリードが多いのに納車が少ない",
+      "summary": "リード{{leads}}件の成約率は{{conversion}}%で、全体は{{groupConversion}}%。約{{missedUnits}}台を逃しています。"
+    },
+    "slow_model": {
+      "title": "{{model}}は納車に時間がかかります",
+      "summary": "{{units}}台の納車は平均{{days}}日で、全モデル平均は{{groupDays}}日です。"
+    },
+    "steps": {
+      "altLenders": "別の金融機関に再申請する",
+      "longerTenure": "より長い返済期間を提案する",
+      "financeDesk": "ファイナンス窓口の承認の流れを見直す",
+      "otherChannel": "WhatsAppや訪問など別の手段を試す",
+      "callList": "金額と最近の接触順で架電リストを作る",
+      "reassign": "余力のある担当者に振り分ける",
+      "counterOffer": "承認範囲内で対抗オファーを出す",
+      "valueSelling": "価格だけでなく価値で売るよう指導する",
+      "reviewPricing": "近隣ディーラーと価格を比較する",
+      "testDriveReview": "試乗の進め方を見直す",
+      "pairWithTop": "成績上位者と組ませ、商談を一緒に見直す",
+      "followUpFast": "試乗の翌日までにフォローする",
+      "reviewLosses": "これらの失注をチームで振り返る",
+      "shiftSpend": "納車につながるリード獲得元へ広告費を移す",
+      "routeToBest": "このリードは成約率の高い担当者に回す",
+      "checkStock": "このモデルの在庫と割当を確認する",
+      "checkFinance": "このモデルの融資・書類の遅れを確認する"
+    },
+    "showMore": "さらに表示(残り{{left}}件)"
   }
 }

@@ -329,6 +329,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/settings/reset/{key}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Put one setting back to its default */
+        post: operations['SettingsController_reset'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports/catalog': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a report can group by, measure and draw */
+        get: operations['ReportsController_catalog'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports/preview': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run a report description without saving it */
+        post: operations['ReportsController_preview'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Saved reports */
+        get: operations['ReportsController_list'];
+        put?: never;
+        /** Save a report */
+        post: operations['ReportsController_create'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports/{id}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One saved report */
+        get: operations['ReportsController_get'];
+        /** Change a saved report, including whether it shows on the dashboard */
+        put: operations['ReportsController_update'];
+        post?: never;
+        /** Delete a saved report */
+        delete: operations['ReportsController_remove'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports/{id}/result': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Run a saved report now */
+        get: operations['ReportsController_result'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/currency/rates': {
         parameters: {
             query?: never;
@@ -372,6 +477,23 @@ export interface paths {
         };
         /** Is an AI provider configured? */
         get: operations['AiController_status'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/ai/models': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Models each configured key can use (to fix a wrong model name) */
+        get: operations['AiController_models'];
         put?: never;
         post?: never;
         delete?: never;
@@ -485,6 +607,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/metrics/rank': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Branches, reps, sources or models ranked on one measure, best first
+         * @description Powers leaderboards and top / bottom performer views.
+         */
+        get: operations['MetricsController_rank'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/metrics/compare': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One measure for two periods side by side
+         * @description Any two periods: this month against last month, this year against last year. Periods with no data come back as null.
+         */
+        get: operations['MetricsController_compare'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/insights': {
         parameters: {
             query?: never;
@@ -494,6 +656,23 @@ export interface paths {
         };
         /** Ranked actions: what needs attention, who owns it and how many rupees are at stake */
         get: operations['InsightsController_list'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/insights/patterns': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What keeps repeating in the history, how many past deals show it, and what to do */
+        get: operations['InsightsController_patterns'];
         put?: never;
         post?: never;
         delete?: never;
@@ -805,6 +984,69 @@ export interface components {
             currencyOverrides: {
                 [key: string]: number;
             };
+            rules: {
+                health: {
+                    good: number;
+                    warn: number;
+                };
+                /** @enum {string} */
+                healthMode: 'target' | 'relative';
+                laggingRatio: number;
+                minLeadsBranch: number;
+                minLeadsRep: number;
+                severity: {
+                    high: number;
+                    medium: number;
+                };
+                highDelayShare: number;
+                staleShare: {
+                    warn: number;
+                    bad: number;
+                };
+                recoveryRates: {
+                    stale_leads: number;
+                    overdue_deals: number;
+                    lagging_branch: number;
+                    lagging_rep: number;
+                    fixable_losses: number;
+                    delivery_delays: number;
+                    behind_target: number;
+                };
+                topN: number;
+                bottomN: number;
+                fixableLossReasons: string[];
+            };
+            appearance: {
+                labels: {
+                    good: string | null;
+                    warn: string | null;
+                    bad: string | null;
+                    neutral: string | null;
+                };
+                colors: {
+                    good: string | null;
+                    warn: string | null;
+                    bad: string | null;
+                };
+            };
+            dashboard: {
+                widgets: {
+                    id: string;
+                    visible: boolean;
+                    /** @enum {string} */
+                    width: 'half' | 'full';
+                }[];
+                kpis: {
+                    /** @enum {string} */
+                    id: 'revenue' | 'units' | 'leads' | 'conversion' | 'avgDays' | 'atRisk';
+                    visible: boolean;
+                }[];
+            };
+            ai: {
+                maxWords: number;
+                briefingPrompt: string;
+                extraInstructions: string;
+            };
         };
         SettingsPatchDto: {
             staleDays?: number;
@@ -812,6 +1054,349 @@ export interface components {
             currencyOverrides?: {
                 [key: string]: number;
             };
+            rules?: {
+                health: {
+                    good: number;
+                    warn: number;
+                };
+                /** @enum {string} */
+                healthMode: 'target' | 'relative';
+                laggingRatio: number;
+                minLeadsBranch: number;
+                minLeadsRep: number;
+                severity: {
+                    high: number;
+                    medium: number;
+                };
+                highDelayShare: number;
+                staleShare: {
+                    warn: number;
+                    bad: number;
+                };
+                recoveryRates: {
+                    stale_leads: number;
+                    overdue_deals: number;
+                    lagging_branch: number;
+                    lagging_rep: number;
+                    fixable_losses: number;
+                    delivery_delays: number;
+                    behind_target: number;
+                };
+                topN: number;
+                bottomN: number;
+                fixableLossReasons: string[];
+            };
+            appearance?: {
+                labels: {
+                    good: string | null;
+                    warn: string | null;
+                    bad: string | null;
+                    neutral: string | null;
+                };
+                colors: {
+                    good: string | null;
+                    warn: string | null;
+                    bad: string | null;
+                };
+            };
+            dashboard?: {
+                widgets: {
+                    id: string;
+                    visible: boolean;
+                    /** @enum {string} */
+                    width: 'half' | 'full';
+                }[];
+                kpis: {
+                    /** @enum {string} */
+                    id: 'revenue' | 'units' | 'leads' | 'conversion' | 'avgDays' | 'atRisk';
+                    visible: boolean;
+                }[];
+            };
+            ai?: {
+                maxWords: number;
+                briefingPrompt: string;
+                extraInstructions: string;
+            };
+        };
+        CatalogDto_Output: {
+            charts: ('bar' | 'line' | 'pie' | 'scatter' | 'table')[];
+            dimensions: (
+                | 'branch'
+                | 'rep'
+                | 'source'
+                | 'model'
+                | 'status'
+                | 'lostReason'
+                | 'createdMonth'
+                | 'deliveredMonth'
+            )[];
+            fields: {
+                /** @enum {string} */
+                id: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                aggregates: ('count' | 'sum' | 'avg' | 'min' | 'max' | 'rate')[];
+            }[];
+        };
+        ReportConfigDto: {
+            /** @enum {string} */
+            chart: 'bar' | 'line' | 'pie' | 'scatter' | 'table';
+            /**
+             * @description What to group by (the X axis)
+             * @enum {string}
+             */
+            dimension:
+                | 'branch'
+                | 'rep'
+                | 'source'
+                | 'model'
+                | 'status'
+                | 'lostReason'
+                | 'createdMonth'
+                | 'deliveredMonth';
+            /** @description What to calculate for each group (the Y axis; a scatter uses the first two) */
+            measures: {
+                /** @enum {string} */
+                field: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                /** @enum {string} */
+                aggregate: 'count' | 'sum' | 'avg' | 'min' | 'max' | 'rate';
+            }[];
+            /** @default {} */
+            filters: {
+                from?: string;
+                to?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                statuses?: (
+                    | 'new'
+                    | 'contacted'
+                    | 'test_drive'
+                    | 'negotiation'
+                    | 'order_placed'
+                    | 'delivered'
+                    | 'lost'
+                )[];
+            };
+            /**
+             * @default {
+             *       "by": "value",
+             *       "dir": "desc"
+             *     }
+             */
+            sort: {
+                /** @enum {string} */
+                by: 'label' | 'value';
+                /** @enum {string} */
+                dir: 'asc' | 'desc';
+            };
+            /** @default 20 */
+            limit: number;
+        };
+        ReportResultDto_Output: {
+            labels: string[];
+            /** @description One list of values per measure */
+            series: (number | null)[][];
+            /** @description Pearson r between the first two measures, when there are two and enough groups */
+            correlation: number | null;
+        };
+        ReportListDto_Output: {
+            items: {
+                name: string;
+                /** @default null */
+                description: string | null;
+                config: {
+                    /** @enum {string} */
+                    chart: 'bar' | 'line' | 'pie' | 'scatter' | 'table';
+                    /**
+                     * @description What to group by (the X axis)
+                     * @enum {string}
+                     */
+                    dimension:
+                        | 'branch'
+                        | 'rep'
+                        | 'source'
+                        | 'model'
+                        | 'status'
+                        | 'lostReason'
+                        | 'createdMonth'
+                        | 'deliveredMonth';
+                    /** @description What to calculate for each group (the Y axis; a scatter uses the first two) */
+                    measures: {
+                        /** @enum {string} */
+                        field: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                        /** @enum {string} */
+                        aggregate: 'count' | 'sum' | 'avg' | 'min' | 'max' | 'rate';
+                    }[];
+                    /** @default {} */
+                    filters: {
+                        from?: string;
+                        to?: string;
+                        branchId?: string;
+                        repId?: string;
+                        source?: string;
+                        model?: string;
+                        statuses?: (
+                            | 'new'
+                            | 'contacted'
+                            | 'test_drive'
+                            | 'negotiation'
+                            | 'order_placed'
+                            | 'delivered'
+                            | 'lost'
+                        )[];
+                    };
+                    /**
+                     * @default {
+                     *       "by": "value",
+                     *       "dir": "desc"
+                     *     }
+                     */
+                    sort: {
+                        /** @enum {string} */
+                        by: 'label' | 'value';
+                        /** @enum {string} */
+                        dir: 'asc' | 'desc';
+                    };
+                    /** @default 20 */
+                    limit: number;
+                };
+                /** @default false */
+                showOnDashboard: boolean;
+                /** Format: uuid */
+                id: string;
+                createdAt: string;
+                updatedAt: string;
+            }[];
+        };
+        ReportBodyDto: {
+            name: string;
+            /** @default null */
+            description: string | null;
+            config: {
+                /** @enum {string} */
+                chart: 'bar' | 'line' | 'pie' | 'scatter' | 'table';
+                /**
+                 * @description What to group by (the X axis)
+                 * @enum {string}
+                 */
+                dimension:
+                    | 'branch'
+                    | 'rep'
+                    | 'source'
+                    | 'model'
+                    | 'status'
+                    | 'lostReason'
+                    | 'createdMonth'
+                    | 'deliveredMonth';
+                /** @description What to calculate for each group (the Y axis; a scatter uses the first two) */
+                measures: {
+                    /** @enum {string} */
+                    field: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                    /** @enum {string} */
+                    aggregate: 'count' | 'sum' | 'avg' | 'min' | 'max' | 'rate';
+                }[];
+                /** @default {} */
+                filters: {
+                    from?: string;
+                    to?: string;
+                    branchId?: string;
+                    repId?: string;
+                    source?: string;
+                    model?: string;
+                    statuses?: (
+                        | 'new'
+                        | 'contacted'
+                        | 'test_drive'
+                        | 'negotiation'
+                        | 'order_placed'
+                        | 'delivered'
+                        | 'lost'
+                    )[];
+                };
+                /**
+                 * @default {
+                 *       "by": "value",
+                 *       "dir": "desc"
+                 *     }
+                 */
+                sort: {
+                    /** @enum {string} */
+                    by: 'label' | 'value';
+                    /** @enum {string} */
+                    dir: 'asc' | 'desc';
+                };
+                /** @default 20 */
+                limit: number;
+            };
+            /** @default false */
+            showOnDashboard: boolean;
+        };
+        ReportDto_Output: {
+            name: string;
+            /** @default null */
+            description: string | null;
+            config: {
+                /** @enum {string} */
+                chart: 'bar' | 'line' | 'pie' | 'scatter' | 'table';
+                /**
+                 * @description What to group by (the X axis)
+                 * @enum {string}
+                 */
+                dimension:
+                    | 'branch'
+                    | 'rep'
+                    | 'source'
+                    | 'model'
+                    | 'status'
+                    | 'lostReason'
+                    | 'createdMonth'
+                    | 'deliveredMonth';
+                /** @description What to calculate for each group (the Y axis; a scatter uses the first two) */
+                measures: {
+                    /** @enum {string} */
+                    field: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                    /** @enum {string} */
+                    aggregate: 'count' | 'sum' | 'avg' | 'min' | 'max' | 'rate';
+                }[];
+                /** @default {} */
+                filters: {
+                    from?: string;
+                    to?: string;
+                    branchId?: string;
+                    repId?: string;
+                    source?: string;
+                    model?: string;
+                    statuses?: (
+                        | 'new'
+                        | 'contacted'
+                        | 'test_drive'
+                        | 'negotiation'
+                        | 'order_placed'
+                        | 'delivered'
+                        | 'lost'
+                    )[];
+                };
+                /**
+                 * @default {
+                 *       "by": "value",
+                 *       "dir": "desc"
+                 *     }
+                 */
+                sort: {
+                    /** @enum {string} */
+                    by: 'label' | 'value';
+                    /** @enum {string} */
+                    dir: 'asc' | 'desc';
+                };
+                /** @default 20 */
+                limit: number;
+            };
+            /** @default false */
+            showOnDashboard: boolean;
+            /** Format: uuid */
+            id: string;
+            createdAt: string;
+            updatedAt: string;
         };
         RatesDto_Output: {
             /** @enum {string} */
@@ -1025,6 +1610,38 @@ export interface components {
                 revenue: number;
                 targetRevenue: number | null;
             }[];
+            /** @description Month-to-date against the whole month; null when the range spans months */
+            pacing: {
+                elapsedDays: number;
+                totalDays: number;
+                expectedShare: number;
+                actualShare: number | null;
+                targetRevenue: number | null;
+                projectedRevenue: number;
+                projectedAttainment: number | null;
+            } | null;
+            /** @description Running revenue against running target, day by day */
+            cumulative: {
+                day: string;
+                /** @description Cumulative revenue, null after the as-of day */
+                revenue: number | null;
+                /** @description Cumulative target, spread evenly over the range */
+                target: number | null;
+            }[];
+            /** @description Why revenue moved versus the previous period, in rupees */
+            drivers: {
+                volume: number;
+                conversion: number;
+                dealValue: number;
+                total: number;
+            } | null;
+            /** @description Where money is leaking, in rupees */
+            leaks: {
+                /** @enum {string} */
+                key: 'uncontacted' | 'goingCold' | 'fixableLosses' | 'conversionGap';
+                count: number;
+                value: number;
+            }[];
             branches: {
                 id: string;
                 name: string;
@@ -1110,11 +1727,71 @@ export interface components {
                 }[];
             };
         };
+        RankDto_Output: {
+            /** @enum {string} */
+            dimension: 'branch' | 'rep' | 'source' | 'model';
+            /** @enum {string} */
+            metric: 'revenue' | 'units' | 'conversion' | 'avgDays';
+            range: {
+                from: string;
+                to: string;
+            };
+            /** @description The same measure for everyone together */
+            groupValue: number | null;
+            /** @description Best first. Ineligible rows come last. */
+            rows: {
+                key: string;
+                label: string;
+                value: number | null;
+                leads: number;
+                units: number;
+                revenue: number;
+                conversion: number | null;
+                avgDaysToDeliver: number | null;
+                /** @description False when there are too few leads to rank on this measure */
+                eligible: boolean;
+            }[];
+        };
+        CompareDto_Output: {
+            /** @enum {string} */
+            dimension: 'branch' | 'rep' | 'source' | 'model';
+            /** @enum {string} */
+            metric: 'revenue' | 'units' | 'conversion' | 'avgDays';
+            a: {
+                from: string;
+                to: string;
+            };
+            b: {
+                from: string;
+                to: string;
+            };
+            totals: {
+                a: number | null;
+                b: number | null;
+                deltaPct: number | null;
+            };
+            rows: {
+                a: number | null;
+                b: number | null;
+                deltaPct: number | null;
+                key: string;
+                label: string;
+            }[];
+        };
         InsightsDto_Output: {
             asOf: string;
             range: {
                 from: string;
                 to: string;
+            };
+            summary: {
+                valueAtStake: number;
+                recoverable: number;
+                bySeverity: {
+                    high: number;
+                    medium: number;
+                    low: number;
+                };
             };
             items: {
                 id: string;
@@ -1135,9 +1812,54 @@ export interface components {
                 valueAtStake: number;
                 branchId: string | null;
                 repId: string | null;
+                /** @description Rupees realistically won back by acting: valueAtStake x recovery rate */
+                recoverable: number;
+                /** @description Who should act: the rep, the branch manager, or the whole team */
+                owner: {
+                    /** @enum {string} */
+                    kind: 'rep' | 'branch' | 'team';
+                    name: string | null;
+                };
                 /** @description Up to five example leads, largest first */
                 leadIds: string[];
                 /** @description Values for the translated sentence insights.<type>.title/summary/action */
+                params: {
+                    [key: string]: string | number;
+                };
+            }[];
+        };
+        PatternsDto_Output: {
+            asOf: string;
+            range: {
+                from: string;
+                to: string;
+            };
+            notes: {
+                /** @description Whole months of history in the data */
+                months: number;
+                /** @description Seasonal patterns need a year or more of history */
+                seasonalityReliable: boolean;
+            };
+            items: {
+                id: string;
+                /** @enum {string} */
+                type: 'loss_concentration' | 'weak_source' | 'slow_model';
+                /**
+                 * @description From how many past deals the pattern rests on
+                 * @enum {string}
+                 */
+                confidence: 'high' | 'medium' | 'low';
+                /** @description Past leads or deliveries the pattern is seen in */
+                evidenceCount: number;
+                valueAtStake: number;
+                recoverable: number;
+                owner: {
+                    /** @enum {string} */
+                    kind: 'branch' | 'team';
+                    name: string | null;
+                };
+                /** @description Ranked mitigation steps, as keys of patterns.steps.<key> */
+                steps: string[];
                 params: {
                     [key: string]: string | number;
                 };
@@ -1621,6 +2343,204 @@ export interface operations {
             };
         };
     };
+    SettingsController_reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key:
+                    | 'staleDays'
+                    | 'asOf'
+                    | 'currencyOverrides'
+                    | 'rules'
+                    | 'appearance'
+                    | 'dashboard'
+                    | 'ai';
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['SettingsDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_catalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CatalogDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ReportConfigDto'];
+            };
+        };
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportResultDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportListDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ReportBodyDto'];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ReportBodyDto'];
+            };
+        };
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ReportsController_result: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportResultDto_Output'];
+                };
+            };
+        };
+    };
     CurrencyController_rates: {
         parameters: {
             query?: never;
@@ -1677,6 +2597,23 @@ export interface operations {
                 content: {
                     'application/json': components['schemas']['AiStatusDto_Output'];
                 };
+            };
+        };
+    };
+    AiController_models: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -1838,6 +2775,72 @@ export interface operations {
             };
         };
     };
+    MetricsController_rank: {
+        parameters: {
+            query?: {
+                /** @description Start of the period (default: first lead in the data) */
+                from?: string;
+                /** @description End of the period (default: asOf) */
+                to?: string;
+                /** @description "Today" for stale and pipeline checks (default: latest activity in the data) */
+                asOf?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                staleDays?: number;
+                dimension?: 'branch' | 'rep' | 'source' | 'model';
+                metric?: 'revenue' | 'units' | 'conversion' | 'avgDays';
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['RankDto_Output'];
+                };
+            };
+        };
+    };
+    MetricsController_compare: {
+        parameters: {
+            query: {
+                /** @description "Today" for stale and pipeline checks (default: latest activity in the data) */
+                asOf?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                staleDays?: number;
+                dimension?: 'branch' | 'rep' | 'source' | 'model';
+                metric?: 'revenue' | 'units' | 'conversion' | 'avgDays';
+                aFrom: string;
+                aTo: string;
+                bFrom: string;
+                bTo: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CompareDto_Output'];
+                };
+            };
+        };
+    };
     InsightsController_list: {
         parameters: {
             query?: {
@@ -1866,6 +2869,37 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['InsightsDto_Output'];
+                };
+            };
+        };
+    };
+    InsightsController_patterns: {
+        parameters: {
+            query?: {
+                /** @description Start of the period (default: first lead in the data) */
+                from?: string;
+                /** @description End of the period (default: asOf) */
+                to?: string;
+                /** @description "Today" for stale and pipeline checks (default: latest activity in the data) */
+                asOf?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                staleDays?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PatternsDto_Output'];
                 };
             };
         };

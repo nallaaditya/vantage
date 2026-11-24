@@ -1,24 +1,29 @@
 import type { ChartTheme } from '@/design-system/charts/chartTheme';
 import { axisStyle, baseOption } from '@/design-system/charts/chartTheme';
 import type { Overview } from '@/shared/api/types';
-import { formatMoney, formatMonth } from '@/shared/format';
+import { formatDate, formatMoney } from '@/shared/format';
 
-/** Monthly delivered revenue as bars, with the prorated target as a dashed line when there is one. */
-export function trendOption(
+/** Running revenue against the running target. Both climb together, so the gap between them is readable. */
+export function cumulativeOption(
     t: ChartTheme,
-    trend: Overview['trend'],
+    points: Overview['cumulative'],
     labels: { revenue: string; target: string },
 ) {
-    const hasTarget = trend.some((m) => m.targetRevenue !== null);
+    const hasTarget = points.some((p) => p.target !== null);
     const axis = axisStyle(t);
     return {
         ...baseOption(t),
         tooltip: {
             ...baseOption(t).tooltip,
             trigger: 'axis',
-            valueFormatter: (v: number) => formatMoney(v),
+            valueFormatter: (v: number | null) => (v === null ? '' : formatMoney(v)),
         },
-        xAxis: { type: 'category', data: trend.map((m) => formatMonth(m.month)), ...axis },
+        xAxis: {
+            type: 'category',
+            data: points.map((p) => formatDate(p.day)),
+            ...axis,
+            boundaryGap: false,
+        },
         yAxis: {
             type: 'value',
             ...axis,
@@ -27,20 +32,22 @@ export function trendOption(
         series: [
             {
                 name: labels.revenue,
-                type: 'bar',
-                data: trend.map((m) => m.revenue),
-                itemStyle: { color: t.accent, borderRadius: [4, 4, 0, 0] },
-                barMaxWidth: 40,
+                type: 'line',
+                data: points.map((p) => p.revenue),
+                showSymbol: false,
+                lineStyle: { color: t.accent, width: 3 },
+                itemStyle: { color: t.accent },
+                areaStyle: { color: t.accent, opacity: 0.12 },
             },
             ...(hasTarget
                 ? [
                       {
                           name: labels.target,
                           type: 'line',
-                          data: trend.map((m) => m.targetRevenue),
+                          data: points.map((p) => p.target),
+                          showSymbol: false,
                           lineStyle: { color: t.warn, type: 'dashed', width: 2 },
                           itemStyle: { color: t.warn },
-                          symbolSize: 6,
                       },
                   ]
                 : []),

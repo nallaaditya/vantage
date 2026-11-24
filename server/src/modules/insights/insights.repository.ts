@@ -48,6 +48,26 @@ export interface DelaySummary {
 export class InsightsRepository {
     constructor(private readonly db: DatabaseService) {}
 
+    /** Lost leads by branch and reason: the raw material for "this branch keeps losing to X". */
+    lossByBranchReason(
+        r: DateRange,
+        f: LeadFilters,
+    ): Promise<
+        Array<{ branchId: string; branchName: string; reason: string; n: number; value: number }>
+    > {
+        const params: unknown[] = [r.from, r.to];
+        const cond = leadConditions(f, params);
+        return this.db.query(
+            `SELECT l.branch_id AS "branchId", b.name AS "branchName",
+              COALESCE(l.lost_reason, 'Unknown') AS reason, count(*) AS n,
+              COALESCE(sum(l.deal_value), 0) AS value
+       FROM leads l JOIN branches b ON b.id = l.branch_id
+       WHERE l.status = 'lost' AND ${CREATED} BETWEEN $1 AND $2${cond}
+       GROUP BY 1, 2, 3`,
+            params,
+        );
+    }
+
     staleByRep(asOf: string, staleDays: number, f: LeadFilters, limit = 8): Promise<StaleByRep[]> {
         const params: unknown[] = [asOf, staleDays];
         const cond = leadConditions(f, params);

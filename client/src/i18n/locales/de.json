@@ -20,7 +20,11 @@
     "import": "Import",
     "downloads": "Downloads",
     "settings": "Einstellungen",
-    "main": "Hauptnavigation"
+    "main": "Hauptnavigation",
+    "compare": "Vergleich",
+    "reports": "Berichte",
+    "more": "Mehr",
+    "closeMore": "Menü schließen"
   },
   "theme": {
     "label": "Design",
@@ -35,12 +39,9 @@
   "errors": {
     "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
     "VALIDATION_FAILED": "Einige Angaben sind ungültig.",
-    "NOT_FOUND": "Wir konnten nicht finden, wonach Sie gefragt haben.",
     "RATE_LIMITED": "Zu viele Anfragen. Bitte warten Sie einen Moment.",
     "BAD_REQUEST": "Die Anfrage konnte nicht verstanden werden.",
-    "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "NO_DATA": "Es sind noch keine Daten vorhanden. Laden Sie einen Datensatz, um zu beginnen.",
-    "FORBIDDEN": "Dazu haben Sie keine Berechtigung.",
     "STORAGE_NOT_CONFIGURED": "Der Dateispeicher ist auf diesem Server noch nicht eingerichtet.",
     "FILE_TOO_LARGE": "Die Datei ist zu groß. Das Limit beträgt 100 MB.",
     "UPLOAD_INCOMPLETE": "Der Upload wurde nicht abgeschlossen. Bitte laden Sie die Datei erneut hoch.",
@@ -49,7 +50,10 @@
     "JOB_NOT_READY": "Diese Datei ist noch nicht bereit.",
     "UNSUPPORTED_FILE": "Bitte wählen Sie eine Excel-Datei (.xlsx).",
     "AI_NOT_CONFIGURED": "Der KI-Assistent ist auf diesem Server noch nicht eingeschaltet.",
-    "AI_UNAVAILABLE": "Der KI-Dienst hat nicht geantwortet. Bitte versuchen Sie es gleich noch einmal."
+    "AI_UNAVAILABLE": "Der KI-Dienst hat nicht geantwortet. Bitte versuchen Sie es gleich noch einmal.",
+    "NOT_FOUND": "Der angeforderte Eintrag wurde nicht gefunden.",
+    "NETWORK_ERROR": "Der Server ist nicht erreichbar. Netzwerkverbindung prüfen und erneut versuchen.",
+    "FORBIDDEN": "Für diese Aktion ist eine Berechtigung erforderlich."
   },
   "health": {
     "good": "Auf Kurs",
@@ -91,7 +95,6 @@
     "presetAll": "Gesamte Zeit",
     "preset30d": "Letzte 30 Tage",
     "preset90d": "Letzte 90 Tage",
-    "presetMonth": "Dieser Monat",
     "presetCustom": "Benutzerdefiniert",
     "from": "Von",
     "to": "Bis",
@@ -101,7 +104,9 @@
     "allSources": "Alle Quellen",
     "model": "Modell",
     "allModels": "Alle Modelle",
-    "asOf": "Daten Stand {{date}}"
+    "asOf": "Daten Stand {{date}}",
+    "presetMonth": "Letzter Monat ({{month}})",
+    "showing": "Zeitraum: {{from}} bis {{to}}"
   },
   "source": {
     "walk_in": "Laufkundschaft",
@@ -151,7 +156,42 @@
       "conversion": "Konversion",
       "days": "Tage",
       "stale": "Werden kalt"
-    }
+    },
+    "cumulative": "Bisheriger Umsatz gegen Ziel",
+    "pace": {
+      "title": "Erreichen wir die Zahl?",
+      "day": "Tag {{elapsed}} von {{total}}",
+      "aria": "{{actual}} % des Ziels erreicht, bisher erwartet {{expected}} %",
+      "landingNoTarget": "In diesem Tempo endet der Monat bei {{amount}}. Es gibt kein Ziel zum Vergleich.",
+      "should": "Bisher erwartet: {{expected}} des Ziels",
+      "actual": "Erreicht: {{actual}}",
+      "landing": "Bei diesem Tempo wird der Monat voraussichtlich mit {{amount}} abgeschlossen, das sind {{pct}} des Ziels."
+    },
+    "drivers": {
+      "title": "Woher kommt die Abweichung?",
+      "sub": "Wie sich der Umsatz gegenüber dem Vorzeitraum verändert hat, in Rupien.",
+      "volume": "Lead-Volumen",
+      "conversion": "Conversion",
+      "dealValue": "Auftragsgröße",
+      "total": "Gesamtveränderung",
+      "empty": "Der Vorzeitraum hat zu wenig Daten für einen Vergleich."
+    },
+    "leaks": {
+      "title": "Wo fließt Geld ab?",
+      "sub": "Was jedes Problem in Rupien auf dem Spiel setzt.",
+      "uncontacted": "Nie bearbeitete Leads",
+      "goingCold": "Erkaltende Leads",
+      "fixableLosses": "Vermeidbare Verluste",
+      "conversionGap": "Verpasste Verkäufe schwacher Filialen",
+      "total": "Insgesamt auf dem Spiel"
+    },
+    "heat": {
+      "title": "Ausreißer nach Filiale",
+      "sub": "Nur Ausreißer sind eingefärbt. Klicken Sie eine Filiale für Details.",
+      "branch": "Filiale",
+      "attainment": "Zielerreichung"
+    },
+    "cumulativeSub": "Laufende Summe des gelieferten Umsatzes gegenüber dem kumulierten Ziel des Zeitraums."
   },
   "severity": {
     "high": "Hoch",
@@ -162,7 +202,10 @@
     "atStake": "auf dem Spiel",
     "viewBranch": "Filiale öffnen",
     "viewRep": "Verkäufer öffnen",
-    "nextStep": "Nächster Schritt"
+    "nextStep": "Nächster Schritt",
+    "owner": "Verantwortlich",
+    "ownerTeam": "Ganzes Team",
+    "recoverable": "Zurückholbar"
   },
   "insights": {
     "stale_leads": {
@@ -264,7 +307,22 @@
     "subtitle": "Was Aufmerksamkeit braucht, nach Dringlichkeit und Rupien auf dem Spiel sortiert.",
     "empty": "In dieser Ansicht braucht nichts Aufmerksamkeit.",
     "summary_other": "{{count}} Aktionen, dringendste zuerst",
-    "summary_one": "{{count}} Aktion"
+    "summary_one": "{{count}} Aktion",
+    "stake": "Wert auf dem Spiel",
+    "recoverable": "Realistisch zurückholbar",
+    "rankBy": "Rangfolge nach",
+    "rank": {
+      "urgency": "Dringlichkeit",
+      "recoverable": "Zurückholbar ₹"
+    },
+    "recoverableHint": "Wert auf dem Spiel mal einer Rückholquote, die in den Einstellungen geändert werden kann.",
+    "filterBySeverity": "Nach Schweregrad filtern",
+    "all": "Alle",
+    "rankNote": {
+      "urgency": "Sortiert nach Dringlichkeit, danach nach Wert auf dem Spiel.",
+      "recoverable": "Sortiert nach realistisch zurückholbaren Rupien, höchste zuerst."
+    },
+    "showMore": "{{count}} weitere anzeigen ({{left}} übrig)"
   },
   "status": {
     "new": "Neu",
@@ -305,7 +363,6 @@
   },
   "import": {
     "title": "Import",
-    "subtitle": "Bringen Sie Ihre eigenen Daten mit: Excel-Datei hochladen, Spalten zuordnen und Leads laden.",
     "tabsLabel": "Import-Bereiche",
     "tabs": {
       "upload": "Excel hochladen",
@@ -377,7 +434,6 @@
     },
     "run": {
       "working": "Import läuft im Hintergrund",
-      "leaveHint": "Sie können diese Seite verlassen. Der Fortschritt erscheint auch unter Downloads.",
       "done": "Import abgeschlossen",
       "failed": "Der Import wurde nicht abgeschlossen",
       "saved_one": "{{formatted}} Lead gespeichert",
@@ -385,7 +441,8 @@
       "rejected_one": "{{formatted}} Zeile abgelehnt",
       "rejected_other": "{{formatted}} Zeilen abgelehnt",
       "viewDashboard": "Zum Dashboard",
-      "another": "Weitere Datei importieren"
+      "another": "Weitere Datei importieren",
+      "leaveHint": "Diese Seite kann geschlossen werden. Der Fortschritt erscheint auch unter Downloads."
     },
     "connectors": {
       "hint": "Quellen, die den Arbeitsbereich speisen können. Excel ist bereit, die anderen schließen über dieselbe Konnektor-Schnittstelle an.",
@@ -399,7 +456,8 @@
       "file": "Datei",
       "saved": "Gespeichert",
       "rejected": "Abgelehnt"
-    }
+    },
+    "subtitle": "Excel-Datei hochladen, Spalten zuordnen und die Leads laden."
   },
   "connectors": {
     "jsonFile": "JSON-Datei (Beispieldatensatz)",
@@ -409,7 +467,6 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "subtitle": "Passen Sie die App an Ihre Arbeitsweise an.",
     "saved": "Einstellungen gespeichert.",
     "save": "Speichern",
     "scope": {
@@ -417,9 +474,9 @@
       "account": "Alle"
     },
     "appearance": {
+      "language": "Sprache",
       "title": "Darstellung",
-      "hint": "Design und Sprache werden nur auf diesem Gerät gespeichert.",
-      "language": "Sprache"
+      "hint": "Design und Sprache werden nur auf diesem Gerät gespeichert."
     },
     "currency": {
       "title": "Währung",
@@ -430,7 +487,6 @@
       "noRate": "Derzeit ist kein Wechselkurs verfügbar, daher bleiben Beträge in Rupien.",
       "live": "Live-Kurs vom {{date}}",
       "manual": "Manueller Kurs",
-      "override": "Eigenen Kurs festlegen (₹ je 1 {{code}})",
       "useLive": "Live-Kurs verwenden",
       "names": {
         "INR": "Indische Rupie",
@@ -441,7 +497,8 @@
         "CNY": "Chinesischer Yuan",
         "KRW": "Südkoreanischer Won",
         "AED": "VAE-Dirham"
-      }
+      },
+      "override": "Manuellen Kurs festlegen (₹ je 1 {{code}})"
     },
     "analysis": {
       "title": "Analyse",
@@ -450,13 +507,63 @@
       "asOf": "Dieses Datum als heute behandeln",
       "asOfHint": "Lassen Sie das Datum leer, um die letzte Aktivität in den Daten zu verwenden. Die Beispieldaten enden am 31. Dez. 2025, deshalb gilt dieser Tag als heute."
     },
-    "data": {
-      "title": "Daten",
-      "hint": "Mit einem leeren Arbeitsbereich neu beginnen.",
-      "reset": "Alle Daten entfernen",
-      "confirm": "Dies löscht jeden Lead, jede Filiale und jeden Verkäufer. Das lässt sich nicht rückgängig machen.",
-      "yes": "Ja, alles löschen",
-      "cancel": "Abbrechen"
+    "rules": {
+      "title": "Regeln",
+      "hint": "Legen Sie fest, wann eine Zahl gesund ist, beobachtet werden muss oder Handeln verlangt. Änderungen gelten auf allen Seiten.",
+      "mode": "Filialen bewerten",
+      "modeTarget": "Gegen ihre Ziele",
+      "modeRelative": "Untereinander",
+      "good": "Gesund ab (% vom Ziel)",
+      "warn": "Beobachten ab (% vom Ziel)",
+      "lagging": "Rückstand unter (% der Gruppen-Conversion)",
+      "minBranch": "Mindestzahl Leads für Filialvergleich",
+      "minRep": "Mindestzahl Leads für Beratervergleich",
+      "high": "Hoher Alarm ab (₹ auf dem Spiel)",
+      "medium": "Mittlerer Alarm ab (₹ auf dem Spiel)",
+      "delay": "Verspätete Auslieferungen, die als Problem gelten (%)",
+      "staleWarn": "Erkalten: beobachten ab (% offener Leads)",
+      "staleBad": "Erkalten: handeln ab (% offener Leads)",
+      "fixable": "Verlustgründe, die wir beheben können (einer pro Zeile)",
+      "reset": "Auf Standard zurücksetzen",
+      "recovery": "Anteil des Betrags, den Handeln zurückholt, je Alarmtyp",
+      "topN": "Wie viele Beste angezeigt werden",
+      "bottomN": "Wie viele Schwächste angezeigt werden"
+    },
+    "statusStyle": {
+      "title": "Statusnamen und Farben",
+      "name": "Name",
+      "colour": "Farbe",
+      "useTheme": "Themenfarbe",
+      "hint": "Status umbenennen und Farben wählen. Ein leeres Feld behält den Standard."
+    },
+    "dashboard": {
+      "title": "Layout der Übersicht",
+      "hint": "Wählen Sie, welche Karten und Kennzahlen die Übersicht zeigt und in welcher Reihenfolge.",
+      "cards": "Karten",
+      "numbers": "Kennzahlen",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "width": "Breite",
+      "half": "Halbe Breite",
+      "full": "Volle Breite"
+    },
+    "ai": {
+      "title": "KI-Schreibstil",
+      "maxWords": "Längste Antwort (Wörter, 100 bis 1500)",
+      "briefing": "Was eine Zusammenfassung verlangt",
+      "briefingHint": "Schreiben Sie {scope} an die Stelle, an der Filiale, Berater oder Gruppe stehen soll.",
+      "extra": "Hausstil (optional)",
+      "extraHint": "Zum Beispiel: „Immer mit dem schwächsten Autohaus beginnen\" oder „Kurze Sätze\". Die Genauigkeitsregeln lassen sich nicht überschreiben.",
+      "hint": "Längste Antwort, Inhalt einer Zusammenfassung und Hausstil festlegen. Die KI verwendet unabhängig von dieser Eingabe nur berechnete Zahlen der Anwendung."
+    },
+    "subtitle": "Einstellungen für dieses Gerät und Regeln für den gesamten Arbeitsbereich.",
+    "groups": "Einstellungsbereiche",
+    "groupNames": {
+      "general": "Allgemein",
+      "analysis": "Analyse und Regeln",
+      "statuses": "Statusnamen und Farben",
+      "layout": "Layout der Übersicht",
+      "ai": "KI-Schreibstil"
     }
   },
   "leads": {
@@ -540,7 +647,6 @@
   },
   "ai": {
     "title": "KI-Assistent",
-    "subtitle": "Fragen Sie in einfachen Worten nach Ihrem Autohaus. Antworten nutzen nur Zahlen, die diese App bereits berechnet.",
     "try": "Zum Beispiel fragen",
     "suggest": {
       "worst": "Welche Filiale braucht die meiste Hilfe, und warum?",
@@ -548,7 +654,6 @@
       "cold": "Welche Leads werden kalt und wer betreut sie?",
       "source": "Welche Lead-Quelle konvertiert am besten?"
     },
-    "placeholder": "Stellen Sie eine Frage zu Ihren Daten",
     "send": "Fragen",
     "thinking": "Antwort wird erstellt",
     "disclaimer": "KI kann Zahlen falsch lesen. Zahlen, die nicht in den Daten stehen, werden markiert. Kundennamen und Telefonnummern werden nie an das Modell gesendet.",
@@ -563,6 +668,209 @@
       "generate": "Zusammenfassung schreiben",
       "again": "Neu schreiben",
       "hint": "Ein kurzer Blick auf die Zahlen dieser Seite, mit der einen Aufgabe für diese Woche."
+    },
+    "subtitle": "Fragen zum Autohaus in einfachen Worten stellen. Antworten nutzen nur Zahlen, die die Anwendung bereits berechnet hat.",
+    "placeholder": "Frage zu den Daten stellen",
+    "empty": "Fragen zu Filialen, Beratern, Verlusten oder Pipeline stellen. Antworten nutzen nur bereits berechnete Zahlen dieser Anwendung."
+  },
+  "insightType": {
+    "stale_leads": "Erkaltende Leads",
+    "overdue_deals": "Überfällige Abschlüsse",
+    "lagging_branch": "Schwache Filiale",
+    "lagging_rep": "Schwacher Berater",
+    "fixable_losses": "Vermeidbare Verluste",
+    "delivery_delays": "Lieferverzögerungen",
+    "behind_target": "Hinter dem Ziel"
+  },
+  "compare": {
+    "title": "Zeiträume vergleichen",
+    "preset": "Vergleich",
+    "presets": {
+      "monthOnMonth": "Dieser Monat gegen Vormonat",
+      "yearOnYear": "Dieser Monat gegen Vorjahresmonat",
+      "last30": "Letzte 30 Tage gegen die 30 davor",
+      "custom": "Eigene Daten wählen"
+    },
+    "by": "Vergleichen nach",
+    "dimension": {
+      "branch": "Filiale",
+      "rep": "Verkaufsberater",
+      "source": "Lead-Quelle",
+      "model": "Modell"
+    },
+    "aFrom": "Dieser Zeitraum ab",
+    "aTo": "Dieser Zeitraum bis",
+    "bFrom": "Vergleichszeitraum ab",
+    "bTo": "Vergleichszeitraum bis",
+    "invalid": "Ein Zeitraum kann nicht vor seinem Beginn enden.",
+    "thisPeriod": "Dieser Zeitraum",
+    "thatPeriod": "Verglichen mit",
+    "change": "Veränderung",
+    "noEarlier": "Im Vergleichszeitraum gibt es keine Daten, daher ist kein Vergleich möglich.",
+    "subtitle": "Beliebige zwei Zeiträume gegenüberstellen: dieser Monat gegen den letzten, dieses Jahr gegen das letzte oder eigene Daten."
+  },
+  "rank": {
+    "measure": "Kennzahl",
+    "metric": {
+      "revenue": "Umsatz",
+      "units": "Ausgelieferte Fahrzeuge",
+      "conversion": "Conversion",
+      "avgDays": "Tage bis zur Lieferung"
+    },
+    "branch": {
+      "title": "Stärkste und schwächste Filialen",
+      "sub": "Die besten {{top}} und die letzten {{bottom}} Filialen bei einer Kennzahl."
+    },
+    "rep": {
+      "title": "Verkaufs-Rangliste",
+      "sub": "Die besten {{top}} Berater gegen die letzten {{bottom}} bei einer Kennzahl."
+    },
+    "best": "Top {{count}}",
+    "weakest": "Letzte {{count}}",
+    "empty": "In diesem Zeitraum hat niemand genug Aktivität für eine Rangfolge.",
+    "minLeads": "Personen mit weniger als {{count}} Leads fehlen in der Conversion-Rangliste."
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "Schlagzeile",
+      "pace": "Monatstempo",
+      "kpis": "Kennzahlen",
+      "chart": "Umsatz gegen Ziel",
+      "actions": "Was Aufmerksamkeit braucht",
+      "drivers": "Warum sich der Umsatz bewegt hat",
+      "leaks": "Wo Geld abfließt",
+      "heatmap": "Ausreißer nach Filiale",
+      "briefing": "KI-Zusammenfassung"
     }
+  },
+  "reports": {
+    "title": "Berichte",
+    "new": "Neuer Bericht",
+    "edit": "Bericht bearbeiten",
+    "editShort": "Bearbeiten",
+    "saved": "Bericht gespeichert.",
+    "name": "Name",
+    "description": "Beschreibung (optional)",
+    "chart": "Diagrammtyp",
+    "groupBy": "Gruppieren nach (X-Achse)",
+    "measures": "Was berechnet wird (Y-Achse)",
+    "fieldLabel": "Feld",
+    "aggregateLabel": "Wie",
+    "addMeasure": "Kennzahl hinzufügen",
+    "removeMeasure": "Diese Kennzahl entfernen",
+    "scatterNeedsTwo": "Ein Streudiagramm braucht zwei Kennzahlen, eine pro Achse.",
+    "filters": "Nur einbeziehen",
+    "status": "Lead-Status",
+    "anyStatus": "Jeder Status",
+    "sortBy": "Sortieren nach",
+    "order": "Reihenfolge",
+    "limit": "Höchstens anzeigen",
+    "sort": {
+      "value": "Wert",
+      "label": "Name"
+    },
+    "dir": {
+      "desc": "Höchste zuerst",
+      "asc": "Niedrigste zuerst"
+    },
+    "showOnDashboard": "In der Übersicht anzeigen",
+    "hideFromDashboard": "Aus der Übersicht entfernen",
+    "onDashboard": "In der Übersicht",
+    "cancel": "Abbrechen",
+    "preview": "Vorschau",
+    "untitled": "Unbenannter Bericht",
+    "delete": "Löschen",
+    "confirmDelete": "Den Bericht „{{name}}\" löschen? Das lässt sich nicht rückgängig machen.",
+    "noRows": "Keine Daten passen zu dieser Auswahl.",
+    "measureName": "{{aggregate}} von {{field}}",
+    "correlation": "Korrelation r = {{r}}: ein {{strength}}er Zusammenhang; {{direction}}.",
+    "strength": {
+      "strong": "stark",
+      "moderate": "mäßig",
+      "weak": "schwach"
+    },
+    "direction": {
+      "up": "sie steigen gemeinsam",
+      "down": "steigt die eine, sinkt die andere"
+    },
+    "chartType": {
+      "bar": "Balken",
+      "line": "Linie",
+      "pie": "Kreis",
+      "scatter": "Streuung (zwei Kennzahlen)",
+      "table": "Tabelle"
+    },
+    "dimension": {
+      "branch": "Filiale",
+      "rep": "Verkaufsberater",
+      "source": "Lead-Quelle",
+      "model": "Modell",
+      "status": "Lead-Status",
+      "lostReason": "Verlustgrund",
+      "createdMonth": "Monat des Lead-Eingangs",
+      "deliveredMonth": "Lieferungsmonat"
+    },
+    "field": {
+      "leads": "Leads",
+      "dealValue": "Auftragswert",
+      "daysToDeliver": "Tage bis zur Lieferung",
+      "conversion": "Conversion"
+    },
+    "aggregate": {
+      "count": "Anzahl",
+      "sum": "Summe",
+      "avg": "Durchschnitt",
+      "min": "Minimum",
+      "max": "Maximum",
+      "rate": "Quote"
+    },
+    "subtitle": "Diagramme und Tabellen erstellen, speichern und auswählen, welche in der Übersicht erscheinen.",
+    "builderSubtitle": "Darstellung, Gruppierung und Berechnung festlegen. Die Vorschau aktualisiert sich automatisch.",
+    "empty": "Noch keine Berichte. Den ersten Bericht erstellen."
+  },
+  "patterns": {
+    "title": "Muster, die sich wiederholen",
+    "sub": "Aus vergangenen Abschlüssen erkannt. Jedes zeigt, auf wie vielen Fällen es beruht, was auf dem Spiel steht und was zu tun ist.",
+    "none": "In diesem Zeitraum wurden keine sich wiederholenden Muster gefunden.",
+    "seen": "In {{n}} früheren Fällen beobachtet",
+    "plan": "Was zu tun ist",
+    "seasonal": "Saisonale Muster brauchen mindestens 12 Monate Historie. Diese Daten umfassen {{months}} Monate, daher werden keine behauptet.",
+    "confidence": {
+      "high": "Hohe Sicherheit",
+      "medium": "Mittlere Sicherheit",
+      "low": "Geringe Sicherheit"
+    },
+    "loss_concentration": {
+      "title": "{{branch}} verliert immer wieder wegen „{{reason}}\"",
+      "summary": "{{share}} % der verlorenen Abschlüsse von {{branch}} nennen diesen Grund, in der Gruppe sind es {{groupShare}} %."
+    },
+    "weak_source": {
+      "title": "{{source}} bringt Leads, aber wenig Auslieferungen",
+      "summary": "{{leads}} Leads wurden zu {{conversion}} % umgesetzt, die Gruppe zu {{groupConversion}} %: etwa {{missedUnits}} Fahrzeuge entgangen."
+    },
+    "slow_model": {
+      "title": "{{model}} wird langsamer geliefert",
+      "summary": "{{units}} Auslieferungen dauerten im Schnitt {{days}} Tage, alle Modelle {{groupDays}} Tage."
+    },
+    "steps": {
+      "altLenders": "Bei alternativen Kreditgebern erneut einreichen",
+      "longerTenure": "Eine längere Laufzeit anbieten",
+      "financeDesk": "Den Genehmigungsablauf des Finanzteams prüfen",
+      "otherChannel": "Anderen Kanal versuchen, etwa WhatsApp oder einen Besuch",
+      "callList": "Anrufliste nach Wert und Aktualität erstellen",
+      "reassign": "Beratern mit freier Kapazität zuweisen",
+      "counterOffer": "Gegenangebot im Rahmen der Freigabe machen",
+      "valueSelling": "Das Team schulen, Wert statt nur Preis zu verkaufen",
+      "reviewPricing": "Preise mit nahen Händlern vergleichen",
+      "testDriveReview": "Ablauf der Probefahrten prüfen",
+      "pairWithTop": "Mit einem Top-Berater koppeln und die Fälle gemeinsam prüfen",
+      "followUpFast": "Innerhalb eines Tages nach der Probefahrt nachfassen",
+      "reviewLosses": "Diese verlorenen Abschlüsse im Team besprechen",
+      "shiftSpend": "Marketingbudget zu Quellen verschieben, die liefern",
+      "routeToBest": "Diese Leads an die Berater mit der besten Quote geben",
+      "checkStock": "Bestand und Zuteilung dieses Modells prüfen",
+      "checkFinance": "Verzögerungen bei Finanzierung und Papieren prüfen"
+    },
+    "showMore": "Mehr anzeigen ({{left}} übrig)"
   }
 }

@@ -170,4 +170,114 @@ describe('Metrics (e2e)', () => {
             expect(body.items.every((r: { branchId: string }) => r.branchId === 'B3')).toBe(true);
         });
     });
+
+    describe('rank and compare', () => {
+        it('ranks branches best first, and the parts add up to the whole', async () => {
+            const { body } = await get('/metrics/rank?dimension=branch&metric=revenue').expect(200);
+            const values = body.rows.map((r: { value: number }) => r.value);
+            expect(values).toEqual([...values].sort((a, b) => b - a));
+            expect(body.rows).toHaveLength(5);
+            const sum = body.rows.reduce((n: number, r: { revenue: number }) => n + r.revenue, 0);
+            expect(sum).toBe(body.groupValue);
+        });
+
+        it('keeps small samples out of a conversion ranking, and ranks days with the fastest first', async () => {
+            const reps = (
+                await get('/metrics/rank?dimension=rep&metric=conversion&from=2025-12-01').expect(
+                    200,
+                )
+            ).body;
+            const flags = reps.rows.map((r: { eligible: boolean }) => r.eligible);
+            expect(flags).toEqual([...flags].sort((a, b) => Number(b) - Number(a)));
+            expect(reps.rows.some((r: { eligible: boolean }) => !r.eligible)).toBe(true);
+
+            const days = (await get('/metrics/rank?dimension=branch&metric=avgDays').expect(200))
+                .body;
+            const d = days.rows.map((r: { value: number }) => r.value);
+            expect(d).toEqual([...d].sort((a, b) => a - b));
+        });
+
+        it('compares two periods and says so when the earlier one has no data', async () => {
+            const dec = 'aFrom=2025-12-01&aTo=2025-12-31';
+            const nov = (
+                await get(
+                    `/metrics/compare?dimension=branch&metric=revenue&${dec}&bFrom=2025-11-01&bTo=2025-11-30`,
+                ).expect(200)
+            ).body;
+            expect(nov.rows.length).toBeGreaterThan(0);
+            expect(nov.totals.deltaPct).not.toBeNull();
+
+            const lastYear = (
+                await get(
+                    `/metrics/compare?dimension=branch&metric=revenue&${dec}&bFrom=2024-12-01&bTo=2024-12-31`,
+                ).expect(200)
+            ).body;
+            expect(lastYear.totals.b).toBe(0);
+            expect(lastYear.totals.deltaPct).toBeNull();
+        });
+
+        it('rejects a period that ends before it starts', async () => {
+            await get(
+                '/metrics/compare?aFrom=2025-12-31&aTo=2025-12-01&bFrom=2025-11-01&bTo=2025-11-30',
+            ).expect(400);
+        });
+    });
+
+    describe('overview story', () => {
+        it('adds month pacing, a cumulative line, gap drivers and rupee leaks', async () => {
+            const { body } = await get(
+                '/metrics/overview?from=2025-12-01&to=2025-12-31&asOf=2025-12-31',
+            ).expect(200);
+            expect(body.pacing.totalDays).toBe(31);
+            expect(body.pacing.elapsedDays).toBe(31);
+            expect(body.cumulative).toHaveLength(31);
+            const last = body.cumulative[30];
+            expect(last.revenue).toBeCloseTo(body.kpis.revenue.value, 0);
+            expect(last.target).toBeCloseTo(body.kpis.revenue.target, 0);
+            expect(
+                body.drivers.volume + body.drivers.conversion + body.drivers.dealValue,
+            ).toBeCloseTo(body.drivers.total, 0);
+            expect(body.leaks.map((l: { key: string }) => l.key)).toEqual([
+                'uncontacted',
+                'goingCold',
+                'fixableLosses',
+                'conversionGap',
+            ]);
+            expect(body.leaks[1].value).toBe(body.pipeline.staleValue);
+        });
+
+        it('has no pacing when the range spans months', async () => {
+            const { body } = await get('/metrics/overview').expect(200);
+            expect(body.pacing).toBeNull();
+        });
+    });
+
+    describe('rules from settings', () => {
+        const put = (body: object) =>
+            request(app.getHttpServer()).put(api('/settings')).send(body).expect(200);
+        afterEach(async () => {
+            await request(app.getHttpServer()).post(api('/settings/reset/rules')).expect(201);
+        });
+
+        it('relative mode ranks branches instead of judging them against targets', async () => {
+            const before = (await get('/metrics/overview').expect(200)).body.branches;
+            expect(new Set(before.map((b: { status: string }) => b.status))).toEqual(
+                new Set(['bad']),
+            );
+
+            const rules = (await get('/settings').expect(200)).body.rules;
+            await put({ rules: { ...rules, healthMode: 'relative' } });
+            const after = (await get('/metrics/overview').expect(200)).body;
+            const statuses = after.branches.map((b: { status: string }) => b.status);
+            expect(statuses).toEqual(expect.arrayContaining(['good', 'bad']));
+            expect(after.headline.key).not.toBe('headline.behindTarget');
+        });
+
+        it('a looser threshold changes the status of the same numbers', async () => {
+            const rules = (await get('/settings').expect(200)).body.rules;
+            await put({ rules: { ...rules, health: { good: 0.3, warn: 0.05 } } });
+            const { body } = await get('/metrics/overview').expect(200);
+            expect(body.kpis.revenue.status).not.toBe('bad');
+        });
+    });
 });

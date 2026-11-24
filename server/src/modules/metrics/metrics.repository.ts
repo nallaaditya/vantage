@@ -38,6 +38,30 @@ export interface RepRow extends Totals, Pipeline {
     branchName: string;
 }
 
+export type Dimension = 'branch' | 'rep' | 'source' | 'model';
+
+export interface GroupRow {
+    key: string;
+    label: string;
+    leads: number;
+    cohortDelivered: number;
+    units: number;
+    revenue: number;
+    avgDays: number | null;
+}
+
+/** What each dimension groups by. Fixed text only: nothing from the request is ever put in the SQL. */
+const DIMENSIONS: Record<Dimension, { key: string; label: string; join: string }> = {
+    branch: { key: 'g.id', label: 'g.name', join: 'JOIN branches g ON g.id = l.branch_id' },
+    rep: {
+        key: 'g.id',
+        label: 'g.name',
+        join: "JOIN reps g ON g.id = l.rep_id AND g.role = 'sales_officer'",
+    },
+    source: { key: 'l.source', label: 'l.source', join: '' },
+    model: { key: 'l.model', label: 'l.model', join: '' },
+};
+
 export interface MonthRow {
     month: string;
     leads: number;
@@ -123,6 +147,56 @@ export class MetricsRepository {
               count(*) FILTER (WHERE $1::date - ${ACTIVITY} >= $2) AS "staleCount",
               COALESCE(sum(l.deal_value) FILTER (WHERE $1::date - ${ACTIVITY} >= $2), 0) AS "staleValue"
        FROM leads l WHERE ${OPEN}${cond}`,
+            params,
+        );
+        return rows[0];
+    }
+
+    /** The same measures for every branch, rep, source or model over one period. */
+    async byDimension(r: DateRange, dim: Dimension, f: LeadFilters): Promise<GroupRow[]> {
+        const d = DIMENSIONS[dim];
+        const params: unknown[] = [r.from, r.to];
+        const cond = leadConditions(f, params);
+        return this.db.query<GroupRow>(
+            `SELECT COALESCE(c.k, v.k) AS key, COALESCE(c.lab, v.lab) AS label,
+              COALESCE(c.leads, 0) AS leads, COALESCE(c.delivered, 0) AS "cohortDelivered",
+              COALESCE(v.units, 0) AS units, COALESCE(v.revenue, 0) AS revenue, v.avg_days AS "avgDays"
+       FROM (
+         SELECT ${d.key} AS k, ${d.label} AS lab, count(*) AS leads,
+                count(*) FILTER (WHERE l.status = 'delivered') AS delivered
+         FROM leads l ${d.join} WHERE ${CREATED} BETWEEN $1 AND $2${cond} GROUP BY 1, 2
+       ) c
+       FULL JOIN (
+         SELECT ${d.key} AS k, ${d.label} AS lab, count(*) AS units,
+                COALESCE(sum(l.deal_value), 0) AS revenue, avg(dl.days_to_deliver) AS avg_days
+         FROM deliveries dl JOIN leads l ON l.id = dl.lead_id ${d.join}
+         WHERE dl.delivery_date BETWEEN $1 AND $2${cond} GROUP BY 1, 2
+       ) v ON v.k = c.k
+       WHERE COALESCE(c.k, v.k) IS NOT NULL`,
+            params,
+        );
+    }
+
+    /** Revenue delivered on each day inside the range (days with no delivery are absent). */
+    async byDay(r: DateRange, f: LeadFilters): Promise<Array<{ day: string; revenue: number }>> {
+        const params: unknown[] = [r.from, r.to];
+        const cond = leadConditions(f, params);
+        return this.db.query<{ day: string; revenue: number }>(
+            `SELECT to_char(d.delivery_date, 'YYYY-MM-DD') AS day, COALESCE(sum(l.deal_value), 0) AS revenue
+       FROM deliveries d JOIN leads l ON l.id = d.lead_id
+       WHERE d.delivery_date BETWEEN $1 AND $2${cond}
+       GROUP BY 1 ORDER BY 1`,
+            params,
+        );
+    }
+
+    /** Open leads nobody has moved past the first stage: they were never worked. */
+    async uncontacted(f: LeadFilters): Promise<{ count: number; value: number }> {
+        const params: unknown[] = [];
+        const cond = leadConditions(f, params);
+        const rows = await this.db.query<{ count: number; value: number }>(
+            `SELECT count(*) AS count, COALESCE(sum(l.deal_value), 0) AS value
+       FROM leads l WHERE l.status = 'new'${cond}`,
             params,
         );
         return rows[0];

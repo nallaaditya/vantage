@@ -14,17 +14,20 @@ I framed the product after what Industrial IQ describes: a **data layer** (bring
 
 ## What is built
 
-| Area          | What it does                                                                                                                                                                                            |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Overview      | Headline, KPIs with delta and target, revenue against target by month, top actions, branch league                                                                                                       |
-| Drill-down    | Branches, branch page, reps, rep page: the same views, scoped                                                                                                                                           |
-| Action Center | Seven rules, ranked, each with the rupees at stake, who owns it, and a next step                                                                                                                        |
-| Funnel        | Stage reach and why leads were lost, with the two reasons the dealership controls highlighted                                                                                                           |
-| Forecast      | Next 30 days from the recent run-rate and from the open pipeline weighted by stage odds, per branch, plus two what-if sliders                                                                           |
-| Leads         | Search, filters, sort, infinite scroll, select rows or everything that matches, export to Excel or JSON                                                                                                 |
-| Import        | Excel upload straight to S3 in signed parts, column mapping wizard (several columns can join into one field), dry run, background job, rejected rows returned as an Excel file with the reason for each |
-| Downloads     | Every export and rejected-rows file, with progress, kept 7 days                                                                                                                                         |
-| Settings      | Theme, language (8), display currency with live rates and a manual override, stale-lead threshold, "as of" date                                                                                         |
+| Area          | What it does                                                                                                                                                                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Overview      | Opens on this month. Headline, month pacing with projected landing, KPIs, running revenue against target, why revenue moved (lead volume, conversion, deal size), rupee leaks, top actions, branch exception heatmap. Cards and numbers can be hidden and reordered |
+| Drill-down    | Branches, branch page, reps, rep page: the same views, scoped                                                                                                                                                                                                       |
+| Action Center | Seven rules, ranked by urgency or by recoverable rupees, each with the rupees at stake, who owns it and a next step; plus repeating patterns with the evidence behind them                                                                                          |
+| Compare       | Any two periods side by side (this month against last month or last year, or your dates) by branch, rep, source or model                                                                                                                                            |
+| Rankings      | Sales leaderboard and best/weakest branches on revenue, cars, conversion or days to deliver                                                                                                                                                                         |
+| Reports       | A guided report builder: chart, group by, measures with an aggregate, filters, correlation; saved reports can be shown on the Overview                                                                                                                              |
+| Funnel        | Stage reach and why leads were lost, with the two reasons the dealership controls highlighted                                                                                                                                                                       |
+| Forecast      | Next 30 days from the recent run-rate and from the open pipeline weighted by stage odds, per branch, plus two what-if sliders                                                                                                                                       |
+| Leads         | Search, filters, sort, infinite scroll, select rows or everything that matches, export to Excel or JSON                                                                                                                                                             |
+| Import        | Excel upload straight to S3 in signed parts, column mapping wizard (several columns can join into one field), dry run, background job, rejected rows returned as an Excel file with the reason for each                                                             |
+| Downloads     | Every export and rejected-rows file, with progress, kept 7 days                                                                                                                                                                                                     |
+| Settings      | Theme, language (8), display currency with live rates and a manual override, stale-lead threshold, "as of" date, the business rules, status names and colours, and the Overview layout                                                                              |
 
 The Action Center ranks by **urgency tier first, then rupees**, because a deal that can still be saved today is more urgent than a gap that has already happened: lagging branch, then live pipeline (overdue deals, stale leads), then lagging rep, then leaks that already cost money (fixable losses, delivery delays), then the target gap.
 
@@ -34,11 +37,26 @@ The Action Center ranks by **urgency tier first, then rupees**, because a deal t
 - **Money is in rupees and shown as crore and lakh** (₹38.9 Cr), the way an Indian CEO reads it. Any other display currency converts at a live rate with a manual override, because a number you cannot trace is a number nobody trusts.
 - **Conversion is a cohort rate**: of leads created in the period, the share delivered. The newest cohort is still maturing, so the latest month looks worse than it will end up. I chose honesty over a flattering rate.
 - **Targets are only compared when they can be.** Targets are per branch, so any view narrowed by rep, source or model shows no target instead of a made-up one.
-- **No total "₹ at stake" on the Action Center.** Actions overlap (a lagging branch and its fixable losses count the same leads), so a sum would overstate. Each action shows its own figure.
+- **The Action Center total is a ceiling.** Actions overlap (a lagging branch and its fixable losses count the same leads), so the sum of "at stake" overstates. The page also shows "realistically recoverable": each action's amount times a recovery rate the client sets, which is the number to plan with.
 - **Stale means no activity for 7 days** (a setting). 39 of the 62 open leads qualify as of 31 Dec.
 - **The forecast is deliberately simple and labelled.** Run-rate is the last 90 days of deliveries projected to 30 days. Pipeline value weights each open lead by the share of settled leads that reached the same stage and ended delivered; a branch uses its own history once 10 settled leads reached that stage, otherwise the group's (the table says "Group odds"). The what-if panel is marked as a scenario, with its assumptions written under it.
 - **Imported delivered leads get a delivery dated on their delivery date (or last activity).** Revenue in the dashboard comes from deliveries, so a delivered lead without one would vanish from revenue.
 - **Language of the data stays as it is.** Loss reasons and delay reasons come from the source and are not translated; everything the app says is.
+
+## Configurable by the client
+
+Different dealerships judge themselves differently, so nothing that decides a colour or an alert is hard-coded.
+
+- **Rules** (health thresholds, ranking branches against each other instead of against targets, what counts as lagging, minimum sample sizes, severity cut-offs in rupees, going-cold shares, recovery rates, how many best and weakest to show, which loss reasons are fixable) live in the database as one settings row each. Defaults are written on first start, one key can be reset, and a stored value that stops validating falls back to its own default only.
+- **Relative ranking exists because the sample targets are mis-scaled**: against targets every branch is "Act now", which tells nobody anything. Ranking branches against each other, best third green and worst third red, still says who to look at.
+- **Status names and colours** can be overridden; empty keeps the translated name and the theme colour.
+- **The Overview layout** (which cards, which headline numbers, their order and width) is saved the same way. Saved ids that no longer exist are ignored and new widgets appear at the end, so a release never needs a settings migration.
+- **Reports are descriptions, not SQL.** A report names a chart, a dimension, up to three field and aggregate pairs and filters. The server only accepts ids from a fixed list, builds a parameterised query from fixed fragments, runs it read-only with a five-second limit and a 100-row cap. Typed SQL would be more powerful and is deliberately left out until there is a read-only database role to run it under.
+- **Two measures on one chart share an axis.** A report mixing rupees and counts will look flat; make two reports or use the scatter.
+
+## Patterns and what the AI is given
+
+Repeating patterns are found by plain queries, not by the model: a branch whose lost deals concentrate on one reason far more than the group's, a lead source that brings leads but few deliveries, a model that is slow to deliver. Each reports how many past deals it rests on and a confidence from that number, the rupees at stake and recoverable, and a ranked plan keyed to the cause (financing losses get lenders and tenure; no response gets another channel). The model is handed these as facts so it can explain them, never to invent them. Seasonality is not claimed: the data covers seven months and the facts say so, and the page says a year of history is needed.
 
 ## Engineering choices
 
@@ -60,6 +78,10 @@ The Action Center ranks by **urgency tier first, then rupees**, because a deal t
 - **The targets look mis-scaled.** They add up to about ₹313 Cr and 1,426 cars against ₹38.9 Cr and 160 delivered (about 12%). Rather than hide it, I show the numbers, cap the target-gap insight at "medium" so it cannot outrank actionable items, and say so on the Forecast. Someone should confirm the targets with the client.
 - **14 lost leads (all December) have no loss reason and no "lost" event.** Their status is the source of truth; their reason shows as "Unknown".
 - **Branch managers own no leads.** Rep views list the 25 sales officers.
+
+## What needs data the import does not carry yet
+
+Response time and speed-to-lead, discounts and add-on revenue per car, finance approval by lender, test drives and calls per rep, orders against deliveries and cancellations, and stock and its age. None of these columns exist, so none is invented. The import is the place to add them; the rules, patterns and reports above pick up new fields through a short list in one file each.
 
 ## What I would build next
 

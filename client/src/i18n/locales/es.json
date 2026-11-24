@@ -20,7 +20,11 @@
     "import": "Importar",
     "downloads": "Descargas",
     "settings": "Ajustes",
-    "main": "Navegación principal"
+    "main": "Navegación principal",
+    "compare": "Comparar",
+    "reports": "Informes",
+    "more": "Más",
+    "closeMore": "Cerrar el menú"
   },
   "theme": {
     "label": "Tema",
@@ -35,12 +39,9 @@
   "errors": {
     "INTERNAL_ERROR": "Algo salió mal de nuestro lado. Inténtalo de nuevo.",
     "VALIDATION_FAILED": "Parte de la información no es válida.",
-    "NOT_FOUND": "No encontramos lo que pediste.",
     "RATE_LIMITED": "Demasiadas solicitudes. Espera un momento.",
     "BAD_REQUEST": "No se pudo entender la solicitud.",
-    "NETWORK_ERROR": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
     "NO_DATA": "Todavía no hay datos. Carga un conjunto de datos para empezar.",
-    "FORBIDDEN": "No tienes permiso para hacer eso.",
     "STORAGE_NOT_CONFIGURED": "El almacenamiento de archivos aún no está configurado en este servidor.",
     "FILE_TOO_LARGE": "El archivo es demasiado grande. El límite es de 100 MB.",
     "UPLOAD_INCOMPLETE": "La subida no se completó. Sube el archivo de nuevo.",
@@ -49,7 +50,10 @@
     "JOB_NOT_READY": "Ese archivo todavía no está listo.",
     "UNSUPPORTED_FILE": "Elige un archivo Excel (.xlsx).",
     "AI_NOT_CONFIGURED": "El asistente de IA aún no está activado en este servidor.",
-    "AI_UNAVAILABLE": "El servicio de IA no respondió. Inténtalo de nuevo en un momento."
+    "AI_UNAVAILABLE": "El servicio de IA no respondió. Inténtalo de nuevo en un momento.",
+    "NOT_FOUND": "No se encontró el elemento solicitado.",
+    "NETWORK_ERROR": "No se puede conectar con el servidor. Comprobar la conexión de red e intentarlo de nuevo.",
+    "FORBIDDEN": "Esta acción requiere permiso."
   },
   "health": {
     "good": "En camino",
@@ -91,7 +95,6 @@
     "presetAll": "Todo el tiempo",
     "preset30d": "Últimos 30 días",
     "preset90d": "Últimos 90 días",
-    "presetMonth": "Este mes",
     "presetCustom": "Personalizado",
     "from": "Desde",
     "to": "Hasta",
@@ -101,7 +104,9 @@
     "allSources": "Todos los orígenes",
     "model": "Modelo",
     "allModels": "Todos los modelos",
-    "asOf": "Datos al {{date}}"
+    "asOf": "Datos al {{date}}",
+    "presetMonth": "Último mes ({{month}})",
+    "showing": "Mostrando del {{from}} al {{to}}"
   },
   "source": {
     "walk_in": "Visita en tienda",
@@ -151,7 +156,42 @@
       "conversion": "Conversión",
       "days": "Días",
       "stale": "Enfriándose"
-    }
+    },
+    "cumulative": "Ingresos acumulados frente al objetivo",
+    "pace": {
+      "title": "¿Estamos llegando a la cifra?",
+      "day": "Día {{elapsed}} de {{total}}",
+      "aria": "{{actual}}% del objetivo alcanzado, {{expected}}% esperado a esta altura",
+      "landingNoTarget": "A este ritmo el mes cerrará en {{amount}}. No hay objetivo con el que comparar.",
+      "should": "Previsto hasta ahora: {{expected}} del objetivo",
+      "actual": "Logrado: {{actual}}",
+      "landing": "Al ritmo actual, el mes cerraría en {{amount}}, el {{pct}} del objetivo."
+    },
+    "drivers": {
+      "title": "¿Por qué nos desviamos?",
+      "sub": "Cómo cambiaron los ingresos frente al periodo anterior, en rupias.",
+      "volume": "Volumen de leads",
+      "conversion": "Conversión",
+      "dealValue": "Tamaño de venta",
+      "total": "Cambio total",
+      "empty": "El periodo anterior tiene muy pocos datos para comparar."
+    },
+    "leaks": {
+      "title": "¿Por dónde se escapa el dinero?",
+      "sub": "Lo que cada problema pone en juego, en rupias.",
+      "uncontacted": "Leads nunca atendidos",
+      "goingCold": "Leads que se enfrían",
+      "fixableLosses": "Pérdidas que se podían evitar",
+      "conversionGap": "Ventas perdidas por sucursales rezagadas",
+      "total": "Total en juego"
+    },
+    "heat": {
+      "title": "Excepciones por sucursal",
+      "sub": "Solo se colorean los valores atípicos. Haz clic en una sucursal para ver más.",
+      "branch": "Sucursal",
+      "attainment": "Objetivo alcanzado"
+    },
+    "cumulativeSub": "Suma acumulada de ingresos entregados frente al objetivo acumulado del periodo."
   },
   "severity": {
     "high": "Alta",
@@ -162,7 +202,10 @@
     "atStake": "en juego",
     "viewBranch": "Abrir sucursal",
     "viewRep": "Abrir vendedor",
-    "nextStep": "Siguiente paso"
+    "nextStep": "Siguiente paso",
+    "owner": "Responsable",
+    "ownerTeam": "Todo el equipo",
+    "recoverable": "Recuperable"
   },
   "insights": {
     "stale_leads": {
@@ -264,7 +307,22 @@
     "subtitle": "Qué necesita atención, ordenado por urgencia y rupias en juego.",
     "empty": "Nada necesita atención en esta vista.",
     "summary_other": "{{count}} acciones, las más urgentes primero",
-    "summary_one": "{{count}} acción"
+    "summary_one": "{{count}} acción",
+    "stake": "Valor en juego",
+    "recoverable": "Recuperable de forma realista",
+    "rankBy": "Ordenar por",
+    "rank": {
+      "urgency": "Urgencia",
+      "recoverable": "₹ recuperable"
+    },
+    "recoverableHint": "Valor en juego multiplicado por una tasa de recuperación que puede modificarse en Ajustes.",
+    "filterBySeverity": "Filtrar por gravedad",
+    "all": "Todas",
+    "rankNote": {
+      "urgency": "Ordenadas por urgencia y después por valor en juego.",
+      "recoverable": "Ordenadas por rupias recuperables de forma realista, de mayor a menor."
+    },
+    "showMore": "Mostrar {{count}} más (quedan {{left}})"
   },
   "status": {
     "new": "Nuevo",
@@ -305,7 +363,6 @@
   },
   "import": {
     "title": "Importar",
-    "subtitle": "Trae tus propios datos: sube un archivo Excel, asigna sus columnas y carga los leads.",
     "tabsLabel": "Secciones de importación",
     "tabs": {
       "upload": "Subir Excel",
@@ -377,7 +434,6 @@
     },
     "run": {
       "working": "Importando en segundo plano",
-      "leaveHint": "Puedes salir de esta página. El progreso también aparece en Descargas.",
       "done": "Importación terminada",
       "failed": "La importación no se completó",
       "saved_one": "{{formatted}} lead guardado",
@@ -385,7 +441,8 @@
       "rejected_one": "{{formatted}} fila rechazada",
       "rejected_other": "{{formatted}} filas rechazadas",
       "viewDashboard": "Ver el panel",
-      "another": "Importar otro archivo"
+      "another": "Importar otro archivo",
+      "leaveHint": "Esta página puede cerrarse. El progreso también aparece en Descargas."
     },
     "connectors": {
       "hint": "Fuentes que pueden alimentar el espacio de trabajo. Excel está listo; las demás se conectan con la misma interfaz de conectores.",
@@ -399,7 +456,8 @@
       "file": "Archivo",
       "saved": "Guardadas",
       "rejected": "Rechazadas"
-    }
+    },
+    "subtitle": "Subir un archivo Excel, asociar sus columnas y cargar los leads."
   },
   "connectors": {
     "jsonFile": "Archivo JSON (datos de ejemplo)",
@@ -409,7 +467,6 @@
   },
   "settings": {
     "title": "Ajustes",
-    "subtitle": "Haz que la aplicación funcione como tú trabajas.",
     "saved": "Ajustes guardados.",
     "save": "Guardar",
     "scope": {
@@ -417,9 +474,9 @@
       "account": "Todos"
     },
     "appearance": {
+      "language": "Idioma",
       "title": "Apariencia",
-      "hint": "El tema y el idioma se recuerdan solo en este dispositivo.",
-      "language": "Idioma"
+      "hint": "El tema y el idioma se recuerdan solo en este dispositivo."
     },
     "currency": {
       "title": "Moneda",
@@ -430,7 +487,6 @@
       "noRate": "Ahora mismo no hay tipo de cambio disponible, así que los importes siguen en rupias.",
       "live": "tipo en vivo del {{date}}",
       "manual": "Tipo manual",
-      "override": "Fija tu propio tipo (₹ por 1 {{code}})",
       "useLive": "Usar el tipo en vivo",
       "names": {
         "INR": "Rupia india",
@@ -441,7 +497,8 @@
         "CNY": "Yuan chino",
         "KRW": "Won surcoreano",
         "AED": "Dírham de los EAU"
-      }
+      },
+      "override": "Fijar una tasa manual (₹ por 1 {{code}})"
     },
     "analysis": {
       "title": "Análisis",
@@ -450,13 +507,63 @@
       "asOf": "Tratar esta fecha como hoy",
       "asOfHint": "Deja la fecha vacía para usar la última actividad de los datos. Los datos de ejemplo terminan el 31 dic 2025, por eso ese día cuenta como hoy."
     },
-    "data": {
-      "title": "Datos",
-      "hint": "Empieza de nuevo con un espacio de trabajo vacío.",
-      "reset": "Eliminar todos los datos",
-      "confirm": "Esto borra todos los leads, sucursales y vendedores. No se puede deshacer.",
-      "yes": "Sí, borrar todo",
-      "cancel": "Cancelar"
+    "rules": {
+      "title": "Reglas",
+      "hint": "Define cuándo una cifra está bien, requiere vigilancia o exige actuar. Los cambios se aplican en todas las pantallas.",
+      "mode": "Evaluar sucursales",
+      "modeTarget": "Frente a sus objetivos",
+      "modeRelative": "Entre ellas",
+      "good": "Bien desde (% del objetivo)",
+      "warn": "Vigilar desde (% del objetivo)",
+      "lagging": "Rezagado por debajo de (% de la conversión del grupo)",
+      "minBranch": "Mínimo de leads para comparar una sucursal",
+      "minRep": "Mínimo de leads para comparar a un asesor",
+      "high": "Alerta alta desde (₹ en juego)",
+      "medium": "Alerta media desde (₹ en juego)",
+      "delay": "Entregas tardías que cuentan como problema (%)",
+      "staleWarn": "Enfriándose: vigilar desde (% de leads abiertos)",
+      "staleBad": "Enfriándose: actuar desde (% de leads abiertos)",
+      "fixable": "Motivos de pérdida que podemos corregir (uno por línea)",
+      "reset": "Restablecer valores",
+      "recovery": "Parte de las rupias en juego que se recupera al actuar, por tipo de alerta",
+      "topN": "Cuántos mejores mostrar",
+      "bottomN": "Cuántos más débiles mostrar"
+    },
+    "statusStyle": {
+      "title": "Nombres y colores de estado",
+      "name": "Nombre",
+      "colour": "Color",
+      "useTheme": "Color del tema",
+      "hint": "Cambiar el nombre de los estados y elegir colores. Un campo vacío mantiene el valor por defecto."
+    },
+    "dashboard": {
+      "title": "Diseño del resumen",
+      "hint": "Elige qué tarjetas y cifras muestra el resumen y en qué orden.",
+      "cards": "Tarjetas",
+      "numbers": "Cifras principales",
+      "up": "Subir",
+      "down": "Bajar",
+      "width": "Ancho",
+      "half": "Medio ancho",
+      "full": "Ancho completo"
+    },
+    "ai": {
+      "title": "Redacción de la IA",
+      "maxWords": "Respuesta más larga (palabras, de 100 a 1500)",
+      "briefing": "Qué pide un resumen",
+      "briefingHint": "Escribe {scope} donde deba ir el nombre de la sucursal, asesor o grupo.",
+      "extra": "Estilo propio (opcional)",
+      "extraHint": "Por ejemplo: «Empieza siempre por la sala más débil» o «Frases cortas». No pueden anular las reglas de exactitud.",
+      "hint": "Definir la respuesta más larga, lo que pide un resumen y un estilo propio. La IA usa únicamente cifras calculadas por la aplicación, sea cual sea el texto introducido."
+    },
+    "subtitle": "Preferencias de este dispositivo y reglas de todo el espacio de trabajo.",
+    "groups": "Secciones de ajustes",
+    "groupNames": {
+      "general": "General",
+      "analysis": "Análisis y reglas",
+      "statuses": "Nombres y colores de estado",
+      "layout": "Diseño del resumen",
+      "ai": "Redacción de la IA"
     }
   },
   "leads": {
@@ -540,7 +647,6 @@
   },
   "ai": {
     "title": "Asistente de IA",
-    "subtitle": "Pregunta sobre tu concesionario con palabras sencillas. Las respuestas solo usan las cifras que esta aplicación ya calcula.",
     "try": "Prueba a preguntar",
     "suggest": {
       "worst": "¿Qué sucursal necesita más ayuda y por qué?",
@@ -548,7 +654,6 @@
       "cold": "¿Qué leads se están enfriando y quién los lleva?",
       "source": "¿Qué origen de leads convierte mejor?"
     },
-    "placeholder": "Haz una pregunta sobre tus datos",
     "send": "Preguntar",
     "thinking": "Preparando la respuesta",
     "disclaimer": "La IA puede leer mal las cifras. Las cifras que no se encuentran en los datos se marcan. Los nombres y teléfonos de clientes nunca se envían al modelo.",
@@ -563,6 +668,209 @@
       "generate": "Escribir un resumen",
       "again": "Escribir de nuevo",
       "hint": "Una lectura breve de las cifras de esta página, con lo único que hacer esta semana."
+    },
+    "subtitle": "Preguntar sobre el concesionario con palabras sencillas. Las respuestas usan solo las cifras que la aplicación ya calcula.",
+    "placeholder": "Hacer una pregunta sobre los datos",
+    "empty": "Preguntar sobre sucursales, asesores, pérdidas o el pipeline. Las respuestas usan solo cifras ya calculadas por la aplicación."
+  },
+  "insightType": {
+    "stale_leads": "Leads que se enfrían",
+    "overdue_deals": "Operaciones vencidas",
+    "lagging_branch": "Sucursal rezagada",
+    "lagging_rep": "Asesor rezagado",
+    "fixable_losses": "Pérdidas evitables",
+    "delivery_delays": "Retrasos de entrega",
+    "behind_target": "Por debajo del objetivo"
+  },
+  "compare": {
+    "title": "Comparar periodos",
+    "preset": "Comparación",
+    "presets": {
+      "monthOnMonth": "Este mes y el anterior",
+      "yearOnYear": "Este mes y el mismo mes del año pasado",
+      "last30": "Últimos 30 días y los 30 anteriores",
+      "custom": "Elegir mis fechas"
+    },
+    "by": "Comparar por",
+    "dimension": {
+      "branch": "Sucursal",
+      "rep": "Asesor comercial",
+      "source": "Origen del lead",
+      "model": "Modelo"
+    },
+    "aFrom": "Este periodo desde",
+    "aTo": "Este periodo hasta",
+    "bFrom": "Comparado desde",
+    "bTo": "Comparado hasta",
+    "invalid": "Un periodo no puede terminar antes de empezar.",
+    "thisPeriod": "Este periodo",
+    "thatPeriod": "Comparado con",
+    "change": "Cambio",
+    "noEarlier": "No hay datos en el periodo de comparación, así que no hay con qué comparar.",
+    "subtitle": "Comparar dos periodos cualesquiera: este mes y el anterior, este año y el pasado, o fechas personalizadas."
+  },
+  "rank": {
+    "measure": "Medida",
+    "metric": {
+      "revenue": "Ingresos",
+      "units": "Autos entregados",
+      "conversion": "Conversión",
+      "avgDays": "Días hasta la entrega"
+    },
+    "branch": {
+      "title": "Mejores y más débiles sucursales",
+      "sub": "Las {{top}} primeras y las {{bottom}} últimas sucursales en una medida."
+    },
+    "rep": {
+      "title": "Clasificación de ventas",
+      "sub": "Los {{top}} mejores asesores frente a los {{bottom}} últimos en una medida."
+    },
+    "best": "Top {{count}}",
+    "weakest": "Últimos {{count}}",
+    "empty": "Nadie tiene actividad suficiente en este periodo para clasificarse.",
+    "minLeads": "Quienes tienen menos de {{count}} leads quedan fuera del ranking de conversión."
+  },
+  "dashboard": {
+    "widget": {
+      "headline": "Titular",
+      "pace": "Ritmo del mes",
+      "kpis": "Cifras principales",
+      "chart": "Ingresos frente al objetivo",
+      "actions": "Lo que requiere atención",
+      "drivers": "Por qué se movieron los ingresos",
+      "leaks": "Por dónde se escapa el dinero",
+      "heatmap": "Excepciones por sucursal",
+      "briefing": "Resumen de IA"
     }
+  },
+  "reports": {
+    "title": "Informes",
+    "new": "Nuevo informe",
+    "edit": "Editar informe",
+    "editShort": "Editar",
+    "saved": "Informe guardado.",
+    "name": "Nombre",
+    "description": "Descripción (opcional)",
+    "chart": "Tipo de gráfico",
+    "groupBy": "Agrupar por (eje X)",
+    "measures": "Qué calcular (eje Y)",
+    "fieldLabel": "Campo",
+    "aggregateLabel": "Cómo",
+    "addMeasure": "Añadir una medida",
+    "removeMeasure": "Quitar esta medida",
+    "scatterNeedsTwo": "Un gráfico de dispersión necesita dos medidas, una por eje.",
+    "filters": "Incluir solo",
+    "status": "Estado del lead",
+    "anyStatus": "Cualquier estado",
+    "sortBy": "Ordenar por",
+    "order": "Orden",
+    "limit": "Mostrar como máximo",
+    "sort": {
+      "value": "El valor",
+      "label": "El nombre"
+    },
+    "dir": {
+      "desc": "Mayor primero",
+      "asc": "Menor primero"
+    },
+    "showOnDashboard": "Mostrar en el resumen",
+    "hideFromDashboard": "Quitar del resumen",
+    "onDashboard": "En el resumen",
+    "cancel": "Cancelar",
+    "preview": "Vista previa",
+    "untitled": "Informe sin título",
+    "delete": "Eliminar",
+    "confirmDelete": "¿Eliminar el informe «{{name}}»? No se puede deshacer.",
+    "noRows": "Ningún dato coincide con estas opciones.",
+    "measureName": "{{aggregate}} de {{field}}",
+    "correlation": "Correlación r = {{r}}: una relación {{strength}}; {{direction}}.",
+    "strength": {
+      "strong": "fuerte",
+      "moderate": "moderada",
+      "weak": "débil"
+    },
+    "direction": {
+      "up": "suben juntas",
+      "down": "cuando una sube, la otra baja"
+    },
+    "chartType": {
+      "bar": "Barras",
+      "line": "Líneas",
+      "pie": "Circular",
+      "scatter": "Dispersión (dos medidas)",
+      "table": "Tabla"
+    },
+    "dimension": {
+      "branch": "Sucursal",
+      "rep": "Asesor comercial",
+      "source": "Origen del lead",
+      "model": "Modelo",
+      "status": "Estado del lead",
+      "lostReason": "Motivo de pérdida",
+      "createdMonth": "Mes de entrada del lead",
+      "deliveredMonth": "Mes de entrega"
+    },
+    "field": {
+      "leads": "Leads",
+      "dealValue": "Valor de la venta",
+      "daysToDeliver": "Días hasta la entrega",
+      "conversion": "Conversión"
+    },
+    "aggregate": {
+      "count": "Cantidad",
+      "sum": "Total",
+      "avg": "Promedio",
+      "min": "Mínimo",
+      "max": "Máximo",
+      "rate": "Tasa"
+    },
+    "subtitle": "Crear gráficos y tablas, guardarlos y elegir cuáles aparecen en el resumen.",
+    "builderSubtitle": "Elegir qué dibujar, por qué agrupar y qué calcular. La vista previa se actualiza automáticamente.",
+    "empty": "Aún no hay informes. Crear el primero."
+  },
+  "patterns": {
+    "title": "Patrones que se repiten",
+    "sub": "Detectados en operaciones pasadas. Cada uno indica en cuántas se basa, qué está en juego y qué hacer.",
+    "none": "No se encontraron patrones repetidos en este periodo.",
+    "seen": "Visto en {{n}} operaciones pasadas",
+    "plan": "Qué hacer",
+    "seasonal": "Los patrones estacionales requieren 12 meses o más de historial. Estos datos cubren {{months}} meses, así que no se afirma ninguno.",
+    "confidence": {
+      "high": "Confianza alta",
+      "medium": "Confianza media",
+      "low": "Confianza baja"
+    },
+    "loss_concentration": {
+      "title": "{{branch}} sigue perdiendo operaciones por «{{reason}}»",
+      "summary": "El {{share}}% de las operaciones perdidas de {{branch}} dan este motivo, frente al {{groupShare}}% del grupo."
+    },
+    "weak_source": {
+      "title": "{{source}} trae leads pero pocas entregas",
+      "summary": "{{leads}} leads convirtieron al {{conversion}}% frente al {{groupConversion}}% del grupo: unas {{missedUnits}} ventas perdidas."
+    },
+    "slow_model": {
+      "title": "{{model}} tarda más en entregarse",
+      "summary": "{{units}} entregas tardaron {{days}} días de media, frente a {{groupDays}} días en todos los modelos."
+    },
+    "steps": {
+      "altLenders": "Volver a presentar a otras financieras",
+      "longerTenure": "Ofrecer un plazo de préstamo más largo",
+      "financeDesk": "Revisar cómo gestiona las aprobaciones el área de financiación",
+      "otherChannel": "Probar otro canal, como WhatsApp o una visita",
+      "callList": "Preparar una lista de llamadas por valor y antigüedad",
+      "reassign": "Reasignar a asesores con capacidad libre",
+      "counterOffer": "Hacer una contraoferta dentro de los límites aprobados",
+      "valueSelling": "Entrenar al equipo para vender valor, no solo precio",
+      "reviewPricing": "Comparar precios con concesionarios cercanos",
+      "testDriveReview": "Revisar cómo se hacen las pruebas de manejo",
+      "pairWithTop": "Emparejar con un mejor asesor y revisar las operaciones juntos",
+      "followUpFast": "Hacer seguimiento en el día posterior a la prueba",
+      "reviewLosses": "Revisar con el equipo estas operaciones perdidas",
+      "shiftSpend": "Mover el gasto de marketing hacia los orígenes que entregan",
+      "routeToBest": "Dirigir estos leads a los asesores que mejor los convierten",
+      "checkStock": "Revisar el stock y la asignación de este modelo",
+      "checkFinance": "Revisar los retrasos de financiación y papeleo de este modelo"
+    },
+    "showMore": "Mostrar más (quedan {{left}})"
   }
 }

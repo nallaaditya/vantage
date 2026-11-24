@@ -51,7 +51,7 @@ describe('assistant', () => {
             'POST /ai/ask': answer('Lakeside Toyota needs the most help.'),
         });
         renderApp(<AssistantPage />);
-        const box = await screen.findByLabelText(/ask a question about your data/i);
+        const box = await screen.findByLabelText(/ask a question about the data/i);
         fireEvent.change(box, { target: { value: 'Which branch is worst?' } });
         fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
         expect(await screen.findByText(/needs the most help/i)).toBeInTheDocument();
