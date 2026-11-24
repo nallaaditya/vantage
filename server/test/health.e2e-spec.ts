@@ -1,31 +1,23 @@
-import { Test } from '@nestjs/testing';
-import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
+import { NestFastifyApplication } from '@nestjs/platform-fastify';
 import request from 'supertest';
-import { AppModule } from '../src/app.module';
-import { API_PREFIX, configureApp } from '../src/app.setup';
-import { parseEnv } from '../src/config/env';
+import { API_PREFIX } from '../src/app.setup';
+import { createTestApp } from './support/test-app';
 
 describe('Health (e2e)', () => {
   let app: NestFastifyApplication;
 
   beforeAll(async () => {
-    process.env.LOG_LEVEL = 'silent';
-    process.env.NODE_ENV = 'test';
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-    app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter());
-    await configureApp(app, parseEnv());
-    await app.init();
-    await app.getHttpAdapter().getInstance().ready();
+    app = await createTestApp();
   });
 
   afterAll(async () => {
     await app.close();
   });
 
-  it('GET /health returns ok', async () => {
+  it('GET /health reports the app and the database', async () => {
     const res = await request(app.getHttpServer()).get(`/${API_PREFIX}/health`).expect(200);
     expect(res.body.status).toBe('ok');
-    expect(typeof res.body.uptimeSeconds).toBe('number');
+    expect(res.body.database).toBe('up');
   });
 
   it('unknown route returns the shared error shape', async () => {

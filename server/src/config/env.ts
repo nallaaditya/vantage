@@ -18,6 +18,12 @@ export const envSchema = z.object({
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   CORS_ORIGINS: csv.default(['http://localhost:5173']),
   DATABASE_URL: z.string().default('postgresql://vantage:vantage@localhost:5432/vantage'),
+  DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
+  DB_CONNECT_TIMEOUT_MS: z.coerce.number().int().min(1000).default(10_000),
+  AUTO_MIGRATE: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((v) => v === 'true'),
   RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(300),
   AWS_REGION: z.string().default('ap-south-1'),
   S3_BUCKET: z.string().optional(),

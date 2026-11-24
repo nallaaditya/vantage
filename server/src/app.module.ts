@@ -3,12 +3,14 @@ import { APP_FILTER } from '@nestjs/core';
 import { LoggerModule } from 'nestjs-pino';
 import { ConfigModule } from './config/config.module';
 import { APP_ENV, AppEnv } from './config/env';
+import { DatabaseModule } from './core/database/database.module';
 import { AllExceptionsFilter } from './core/http/all-exceptions.filter';
 import { HealthModule } from './modules/health/health.module';
 
 @Module({
   imports: [
     ConfigModule,
+    DatabaseModule,
     LoggerModule.forRootAsync({
       inject: [APP_ENV],
       useFactory: (env: AppEnv) => ({
