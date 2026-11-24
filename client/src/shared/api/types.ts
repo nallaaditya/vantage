@@ -27,6 +27,8 @@ export type ImportField = FieldList['fields'][number];
 
 export type Forecast = S['ForecastDto_Output'];
 export type ForecastRow = Forecast['group'];
+export type AiAnswer = S['AiAnswerDto_Output'];
+export type AiStatus = S['AiStatusDto_Output'];
 export type Settings = S['SettingsDto_Output'];
 export type Rates = S['RatesDto_Output'];
 

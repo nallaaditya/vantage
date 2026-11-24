@@ -47,7 +47,9 @@
     "FILE_UNREADABLE": "Wir konnten die Datei nicht lesen. Bitte laden Sie eine gültige Excel-Datei (.xlsx) hoch.",
     "MAPPING_INVALID": "Die Spaltenzuordnung hat ein Problem. Prüfen Sie die markierten Felder.",
     "JOB_NOT_READY": "Diese Datei ist noch nicht bereit.",
-    "UNSUPPORTED_FILE": "Bitte wählen Sie eine Excel-Datei (.xlsx)."
+    "UNSUPPORTED_FILE": "Bitte wählen Sie eine Excel-Datei (.xlsx).",
+    "AI_NOT_CONFIGURED": "Der KI-Assistent ist auf diesem Server noch nicht eingeschaltet.",
+    "AI_UNAVAILABLE": "Der KI-Dienst hat nicht geantwortet. Bitte versuchen Sie es gleich noch einmal."
   },
   "health": {
     "good": "Auf Kurs",
@@ -534,6 +536,33 @@
       "split": "{{winBack}} aus zurückgewonnenen Leads, {{conversion}} aus höherer Konversion",
       "share": "Das sind {{pct}} zusätzlich zum aktuellen Tempo.",
       "assumptions": "Ein Szenario, keine Vorhersage. Zurückgewonnene Leads werden mit ihrem Auftragswert bewertet (Finanzierung nicht genehmigt, nach Nachfassung nicht erreichbar). Zusätzliche Konversionen werden mit dem durchschnittlichen Umsatz je ausgeliefertem Auto bewertet. Beides nutzt das Tempo des gesamten Datenzeitraums, auf 30 Tage umgerechnet."
+    }
+  },
+  "ai": {
+    "title": "KI-Assistent",
+    "subtitle": "Fragen Sie in einfachen Worten nach Ihrem Autohaus. Antworten nutzen nur Zahlen, die diese App bereits berechnet.",
+    "try": "Zum Beispiel fragen",
+    "suggest": {
+      "worst": "Welche Filiale braucht die meiste Hilfe, und warum?",
+      "fixable": "Wie viele Verkäufe haben wir aus behebbaren Gründen verloren?",
+      "cold": "Welche Leads werden kalt und wer betreut sie?",
+      "source": "Welche Lead-Quelle konvertiert am besten?"
+    },
+    "placeholder": "Stellen Sie eine Frage zu Ihren Daten",
+    "send": "Fragen",
+    "thinking": "Antwort wird erstellt",
+    "disclaimer": "KI kann Zahlen falsch lesen. Zahlen, die nicht in den Daten stehen, werden markiert. Kundennamen und Telefonnummern werden nie an das Modell gesendet.",
+    "off": {
+      "title": "KI ist nicht eingeschaltet",
+      "hint": "Tragen Sie in den Servereinstellungen einen Groq- oder Gemini-Schlüssel ein (GROQ_API_KEY oder GEMINI_API_KEY) und starten Sie den Server neu."
+    },
+    "basis": "Geschrieben von {{provider}} aus den Zahlen, Stand {{date}}.",
+    "unverified": "Bitte prüfen, diese Zahlen stehen nicht in den Daten: {{figures}}",
+    "briefing": {
+      "title": "KI-Zusammenfassung",
+      "generate": "Zusammenfassung schreiben",
+      "again": "Neu schreiben",
+      "hint": "Ein kurzer Blick auf die Zahlen dieser Seite, mit der einen Aufgabe für diese Woche."
     }
   }
 }

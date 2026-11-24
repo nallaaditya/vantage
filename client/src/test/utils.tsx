@@ -14,6 +14,7 @@ const BASE_ROUTES: Record<string, unknown> = {
         items: [{ code: 'INR', rate: 1, overridden: false }],
     },
     'GET /jobs': { items: [] },
+    'GET /ai/status': { configured: false, provider: null, model: null },
 };
 
 export function mockApi(extra: Record<string, unknown>) {

@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { NAV_ITEMS } from '@/config/routes';
+import { AssistantPage } from '@/features/ai/AssistantPage';
 import { BranchPage } from '@/features/branches/BranchPage';
 import { BranchesPage } from '@/features/branches/BranchesPage';
 import { DownloadsPage } from '@/features/downloads/DownloadsPage';
@@ -45,6 +46,7 @@ export function App() {
                     <Route path="/settings" element={<SettingsPage />} />
                     <Route path="/leads" element={<LeadsPage />} />
                     <Route path="/forecast" element={<ForecastPage />} />
+                    <Route path="/assistant" element={<AssistantPage />} />
                     {NAV_ITEMS.filter((i) => !BUILT.has(i.path)).map((item) => (
                         <Route key={item.path} path={item.path} element={<PlaceholderPage />} />
                     ))}

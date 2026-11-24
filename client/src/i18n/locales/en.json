@@ -47,7 +47,9 @@
     "FILE_UNREADABLE": "We could not read that file. Please upload a valid Excel (.xlsx) file.",
     "MAPPING_INVALID": "The column mapping has a problem. Check the highlighted fields.",
     "JOB_NOT_READY": "That file is not ready yet.",
-    "UNSUPPORTED_FILE": "Please choose an Excel (.xlsx) file."
+    "UNSUPPORTED_FILE": "Please choose an Excel (.xlsx) file.",
+    "AI_NOT_CONFIGURED": "The AI assistant is not switched on for this server yet.",
+    "AI_UNAVAILABLE": "The AI service did not answer. Please try again in a moment."
   },
   "health": {
     "good": "On track",
@@ -534,6 +536,33 @@
       "split": "{{winBack}} from won-back leads, {{conversion}} from higher conversion",
       "share": "That is {{pct}} on top of the current pace.",
       "assumptions": "Scenario, not a prediction. Won-back leads are valued at their deal value (financing not approved, unresponsive after follow-up). Extra conversions are valued at the average revenue per delivered car. Both use the pace of the whole data period, scaled to 30 days."
+    }
+  },
+  "ai": {
+    "title": "AI Assistant",
+    "subtitle": "Ask about your dealership in plain words. Answers use only the figures this app already calculates.",
+    "try": "Try asking",
+    "suggest": {
+      "worst": "Which branch needs the most help, and why?",
+      "fixable": "How many sales did we lose for reasons we can fix?",
+      "cold": "Which leads are going cold and who owns them?",
+      "source": "Which lead source converts best?"
+    },
+    "placeholder": "Ask a question about your data",
+    "send": "Ask",
+    "thinking": "Working on an answer",
+    "disclaimer": "AI can misread numbers. Figures it could not find in the data are flagged. Customer names and phone numbers are never sent to the model.",
+    "off": {
+      "title": "AI is not switched on",
+      "hint": "Add a Groq or Gemini key to the server settings (GROQ_API_KEY or GEMINI_API_KEY) and restart it."
+    },
+    "basis": "Written by {{provider}} from the figures as of {{date}}.",
+    "unverified": "Check these figures, they are not in the data: {{figures}}",
+    "briefing": {
+      "title": "AI summary",
+      "generate": "Write a summary",
+      "again": "Write again",
+      "hint": "A short read of the numbers on this page, with the one thing to do this week."
     }
   }
 }

@@ -363,6 +363,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/ai/status': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is an AI provider configured? */
+        get: operations['AiController_status'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/ai/briefing': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Short written briefing for the group, a branch or a rep, from computed facts only */
+        post: operations['AiController_briefing'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/ai/ask': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask a question; answered from computed facts only, figures checked afterwards */
+        post: operations['AiController_ask'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/metrics/meta': {
         parameters: {
             query?: never;
@@ -830,6 +881,47 @@ export interface components {
                 /** @description Share of settled leads that reached this stage and were delivered */
                 rate: number;
             }[];
+        };
+        AiStatusDto_Output: {
+            configured: boolean;
+            /** @enum {string|null} */
+            provider: 'groq' | 'gemini' | null;
+            model: string | null;
+        };
+        BriefingBodyDto: {
+            branchId?: string;
+            repId?: string;
+            /**
+             * @default en
+             * @enum {string}
+             */
+            language: 'en' | 'hi' | 'ja' | 'de' | 'zh' | 'fr' | 'ko' | 'es';
+        };
+        AiAnswerDto_Output: {
+            text: string;
+            /** @enum {string} */
+            provider: 'groq' | 'gemini';
+            model: string;
+            asOf: string;
+            /** @description Data sections the model was given */
+            basedOn: string[];
+            /** @description Figures in the answer that are not in the supplied data */
+            unverified: string[];
+            cached: boolean;
+        };
+        AskBodyDto: {
+            question: string;
+            /** @default [] */
+            history: {
+                /** @enum {string} */
+                role: 'user' | 'assistant';
+                text: string;
+            }[];
+            /**
+             * @default en
+             * @enum {string}
+             */
+            language: 'en' | 'hi' | 'ja' | 'de' | 'zh' | 'fr' | 'ko' | 'es';
         };
         MetaDto_Output: {
             asOf: string | null;
@@ -1565,6 +1657,71 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['ForecastDto_Output'];
+                };
+            };
+        };
+    };
+    AiController_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AiStatusDto_Output'];
+                };
+            };
+        };
+    };
+    AiController_briefing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['BriefingBodyDto'];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AiAnswerDto_Output'];
+                };
+            };
+        };
+    };
+    AiController_ask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['AskBodyDto'];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AiAnswerDto_Output'];
                 };
             };
         };

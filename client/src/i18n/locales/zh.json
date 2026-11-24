@@ -47,7 +47,9 @@
     "FILE_UNREADABLE": "无法读取该文件。请上传有效的 Excel (.xlsx) 文件。",
     "MAPPING_INVALID": "列映射有问题，请检查高亮的字段。",
     "JOB_NOT_READY": "该文件尚未准备好。",
-    "UNSUPPORTED_FILE": "请选择 Excel (.xlsx) 文件。"
+    "UNSUPPORTED_FILE": "请选择 Excel (.xlsx) 文件。",
+    "AI_NOT_CONFIGURED": "此服务器尚未开启 AI 助手。",
+    "AI_UNAVAILABLE": "AI 服务没有响应，请稍后再试。"
   },
   "health": {
     "good": "正常",
@@ -517,6 +519,33 @@
       "split": "挽回线索带来 {{winBack}}，转化率提升带来 {{conversion}}",
       "share": "相当于在当前速度基础上增加 {{pct}}。",
       "assumptions": "这是情景模拟，而非预测。挽回的线索按订单金额计价（金融未获批、跟进后无回应）。额外成交按每辆已交付车辆的平均收入计价。两者都采用整个数据期间的速度，并折算为 30 天。"
+    }
+  },
+  "ai": {
+    "title": "AI 助手",
+    "subtitle": "用日常语言询问您的经销商情况。回答只使用本应用已计算出的数字。",
+    "try": "试试这样问",
+    "suggest": {
+      "worst": "哪家门店最需要帮助，原因是什么？",
+      "fixable": "因可改善的原因我们丢了多少单？",
+      "cold": "哪些线索正在变冷，由谁负责？",
+      "source": "哪个线索来源转化率最高？"
+    },
+    "placeholder": "就您的数据提问",
+    "send": "提问",
+    "thinking": "正在生成回答",
+    "disclaimer": "AI 可能会读错数字。数据中找不到的数字会被标出。客户姓名和电话号码绝不会发送给模型。",
+    "off": {
+      "title": "AI 未开启",
+      "hint": "在服务器设置中添加 Groq 或 Gemini 密钥（GROQ_API_KEY 或 GEMINI_API_KEY），然后重启服务器。"
+    },
+    "basis": "由 {{provider}} 根据截至 {{date}} 的数字撰写。",
+    "unverified": "请核对，以下数字不在数据中：{{figures}}",
+    "briefing": {
+      "title": "AI 摘要",
+      "generate": "撰写摘要",
+      "again": "重新撰写",
+      "hint": "对本页数字的简短解读，以及本周要做的一件事。"
     }
   }
 }
