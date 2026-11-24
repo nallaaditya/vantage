@@ -507,14 +507,6 @@
       "asOf": "Tratar esta fecha como hoy",
       "asOfHint": "Deja la fecha vacía para usar la última actividad de los datos. Los datos de ejemplo terminan el 31 dic 2025, por eso ese día cuenta como hoy."
     },
-    "data": {
-      "title": "Datos",
-      "hint": "Empieza de nuevo con un espacio de trabajo vacío.",
-      "reset": "Eliminar todos los datos",
-      "confirm": "Esto borra todos los leads, sucursales y vendedores. No se puede deshacer.",
-      "yes": "Sí, borrar todo",
-      "cancel": "Cancelar"
-    },
     "rules": {
       "title": "Reglas",
       "hint": "Define cuándo una cifra está bien, requiere vigilancia o exige actuar. Los cambios se aplican en todas las pantallas.",
@@ -571,8 +563,7 @@
       "analysis": "Análisis y reglas",
       "statuses": "Nombres y colores de estado",
       "layout": "Diseño del resumen",
-      "ai": "Redacción de la IA",
-      "data": "Datos"
+      "ai": "Redacción de la IA"
     }
   },
   "leads": {

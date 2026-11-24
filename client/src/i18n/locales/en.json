@@ -508,14 +508,6 @@
       "asOf": "Treat this date as today",
       "asOfHint": "Leave the date empty to use the latest activity in the data. The sample data ends on 31 Dec 2025, which is why that day counts as today."
     },
-    "data": {
-      "title": "Data",
-      "hint": "Start again with an empty workspace.",
-      "reset": "Remove all data",
-      "confirm": "This deletes every lead, branch and rep. It cannot be undone.",
-      "yes": "Yes, delete everything",
-      "cancel": "Cancel"
-    },
     "rules": {
       "title": "Rules",
       "hint": "Decide when a number is healthy, needs watching or needs action. Changes apply to every screen.",
@@ -571,8 +563,7 @@
       "analysis": "Analysis and rules",
       "statuses": "Status names and colours",
       "layout": "Overview layout",
-      "ai": "AI writing",
-      "data": "Data"
+      "ai": "AI writing"
     }
   },
   "leads": {

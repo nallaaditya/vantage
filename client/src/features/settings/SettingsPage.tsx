@@ -8,13 +8,7 @@ import { Select } from '@/design-system/components/Select';
 import { Skeleton } from '@/design-system/components/Skeleton';
 import { ThemeSwitch } from '@/design-system/components/ThemeSwitch';
 import { CURRENCY_CODES, LANGUAGES, isLanguage, type CurrencyCode } from '@/config/languages';
-import {
-    useRates,
-    useReports,
-    useResetData,
-    useSettings,
-    useUpdateSettings,
-} from '@/shared/api/hooks';
+import { useRates, useReports, useSettings, useUpdateSettings } from '@/shared/api/hooks';
 import type { Settings } from '@/shared/api/types';
 import { formatDate, formatNumber } from '@/shared/format';
 import { AiSection } from './AiSection';
@@ -141,34 +135,7 @@ function AnalysisSection({ settings }: { settings: Settings }) {
     );
 }
 
-function DataSection() {
-    const { t } = useTranslation();
-    const reset = useResetData();
-    const [sure, setSure] = useState(false);
-    return (
-        <Section title={t('settings.data.title')} hint={t('settings.data.hint')} scope="account">
-            {sure ? (
-                <div className="flex flex-wrap items-center gap-2" role="alert">
-                    <span className="text-sm text-bad">{t('settings.data.confirm')}</span>
-                    <Button
-                        variant="primary"
-                        loading={reset.isPending}
-                        onClick={() => reset.mutate(undefined, { onSettled: () => setSure(false) })}
-                    >
-                        {t('settings.data.yes')}
-                    </Button>
-                    <Button onClick={() => setSure(false)}>{t('settings.data.cancel')}</Button>
-                </div>
-            ) : (
-                <div>
-                    <Button onClick={() => setSure(true)}>{t('settings.data.reset')}</Button>
-                </div>
-            )}
-        </Section>
-    );
-}
-
-const GROUPS = ['general', 'analysis', 'statuses', 'layout', 'ai', 'data'] as const;
+const GROUPS = ['general', 'analysis', 'statuses', 'layout', 'ai'] as const;
 type Group = (typeof GROUPS)[number];
 
 export function SettingsPage() {
@@ -258,10 +225,7 @@ export function SettingsPage() {
                         </>
                     )}
 
-                    {group === 'data' && <DataSection />}
-
                     {group !== 'general' &&
-                        group !== 'data' &&
                         (settings.isError ? (
                             <ErrorState error={settings.error} onRetry={() => settings.refetch()} />
                         ) : !settings.data ? (

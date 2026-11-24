@@ -507,14 +507,6 @@
       "asOf": "Considérer cette date comme aujourd’hui",
       "asOfHint": "Laissez la date vide pour utiliser la dernière activité des données. Les données d’exemple s’arrêtent le 31 déc. 2025, c’est pourquoi ce jour compte comme aujourd’hui."
     },
-    "data": {
-      "title": "Données",
-      "hint": "Repartir d’un espace de travail vide.",
-      "reset": "Supprimer toutes les données",
-      "confirm": "Cela supprime tous les prospects, agences et commerciaux. Impossible d’annuler.",
-      "yes": "Oui, tout supprimer",
-      "cancel": "Annuler"
-    },
     "rules": {
       "title": "Règles",
       "hint": "Définissez quand un chiffre est sain, à surveiller ou à traiter. Les changements s'appliquent à tous les écrans.",
@@ -571,8 +563,7 @@
       "analysis": "Analyse et règles",
       "statuses": "Noms et couleurs des statuts",
       "layout": "Disposition de l'aperçu",
-      "ai": "Rédaction de l'IA",
-      "data": "Données"
+      "ai": "Rédaction de l'IA"
     }
   },
   "leads": {

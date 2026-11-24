@@ -165,14 +165,6 @@ export function useLoadSample() {
     });
 }
 
-export function useResetData() {
-    const qc = useQueryClient();
-    return useMutation({
-        mutationFn: () => api.delete<void>('/ingest/data'),
-        onSuccess: () => qc.invalidateQueries(),
-    });
-}
-
 export const useConnectors = () =>
     useQuery({
         queryKey: ['connectors'],

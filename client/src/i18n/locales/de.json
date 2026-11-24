@@ -507,14 +507,6 @@
       "asOf": "Dieses Datum als heute behandeln",
       "asOfHint": "Lassen Sie das Datum leer, um die letzte Aktivität in den Daten zu verwenden. Die Beispieldaten enden am 31. Dez. 2025, deshalb gilt dieser Tag als heute."
     },
-    "data": {
-      "title": "Daten",
-      "hint": "Mit einem leeren Arbeitsbereich neu beginnen.",
-      "reset": "Alle Daten entfernen",
-      "confirm": "Dies löscht jeden Lead, jede Filiale und jeden Verkäufer. Das lässt sich nicht rückgängig machen.",
-      "yes": "Ja, alles löschen",
-      "cancel": "Abbrechen"
-    },
     "rules": {
       "title": "Regeln",
       "hint": "Legen Sie fest, wann eine Zahl gesund ist, beobachtet werden muss oder Handeln verlangt. Änderungen gelten auf allen Seiten.",
@@ -571,8 +563,7 @@
       "analysis": "Analyse und Regeln",
       "statuses": "Statusnamen und Farben",
       "layout": "Layout der Übersicht",
-      "ai": "KI-Schreibstil",
-      "data": "Daten"
+      "ai": "KI-Schreibstil"
     }
   },
   "leads": {
