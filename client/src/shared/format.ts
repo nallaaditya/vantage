@@ -1,4 +1,5 @@
 import i18n from '@/i18n';
+import { useCurrencyStore } from './currency';
 
 /**
  * Number and date formatting through Intl, following the active language.
@@ -34,9 +35,23 @@ export function formatDelta(pct: number | null | undefined): string {
 const CRORE = 10_000_000;
 const LAKH = 100_000;
 
-/** 38_90_00_000 -> "₹38.9 Cr", 4_50_000 -> "₹4.5 L", 8_500 -> "₹8,500" */
+/**
+ * Amounts are stored in rupees. In rupees: 38_90_00_000 -> "₹38.9 Cr", 4_50_000 -> "₹4.5 L", 8_500 -> "₹8,500".
+ * In another display currency the amount is converted and shown compactly, e.g. "$418.3M".
+ */
 export function formatMoney(rupees: number | null | undefined): string {
     if (rupees === null || rupees === undefined) return '—';
+    const { code, rate } = useCurrencyStore.getState();
+    if (code !== 'INR') {
+        // English uses US grouping (K, M) for foreign currencies; lakh and crore belong to rupees
+        const lng = i18n.language || 'en';
+        return new Intl.NumberFormat(lng === 'en' ? 'en-US' : lng, {
+            style: 'currency',
+            currency: code,
+            notation: 'compact',
+            maximumFractionDigits: 1,
+        }).format(rupees * rate);
+    }
     const abs = Math.abs(rupees);
     const sign = rupees < 0 ? '-' : '';
     if (abs >= CRORE)
@@ -65,5 +80,13 @@ export function formatDate(iso: string | null | undefined): string {
 export function formatMonth(iso: string): string {
     return new Intl.DateTimeFormat(locale(), { month: 'short', timeZone: 'UTC' }).format(
         new Date(`${iso}T00:00:00Z`),
+    );
+}
+
+/** '2025-12-31T10:30:00Z' -> "31 Dec 2025, 4:00 pm" in the viewer's own time zone */
+export function formatDateTime(iso: string | null | undefined): string {
+    if (!iso) return '—';
+    return new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
+        new Date(iso),
     );
 }

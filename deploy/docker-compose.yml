@@ -1,0 +1,27 @@
+# Runs on the EC2 box: the API container and Caddy, which terminates HTTPS and forwards to the API.
+# Copy this folder to the server, create .env from .env.example, then run ./deploy.sh.
+services:
+  api:
+    image: ${API_IMAGE}
+    restart: unless-stopped
+    env_file: .env
+    # no published port: only Caddy can reach the API
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      API_HOST: ${API_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

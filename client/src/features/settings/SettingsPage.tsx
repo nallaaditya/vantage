@@ -1,0 +1,255 @@
+import { useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Badge } from '@/design-system/components/Badge';
+import { Button } from '@/design-system/components/Button';
+import { Card, CardHeader } from '@/design-system/components/Card';
+import { ErrorState } from '@/design-system/components/ErrorState';
+import { Select } from '@/design-system/components/Select';
+import { Skeleton } from '@/design-system/components/Skeleton';
+import { ThemeSwitch } from '@/design-system/components/ThemeSwitch';
+import { CURRENCY_CODES, LANGUAGES, isLanguage, type CurrencyCode } from '@/config/languages';
+import { useRates, useResetData, useSettings, useUpdateSettings } from '@/shared/api/hooks';
+import type { Settings } from '@/shared/api/types';
+import { formatDate, formatNumber } from '@/shared/format';
+import { useDeviceSettings } from '@/shared/settings/device-settings';
+
+type Scope = 'device' | 'account';
+
+function Section({
+    title,
+    hint,
+    scope,
+    children,
+}: {
+    title: string;
+    hint: string;
+    scope: Scope;
+    children: ReactNode;
+}) {
+    const { t } = useTranslation();
+    return (
+        <Card>
+            <CardHeader
+                title={title}
+                subtitle={hint}
+                action={
+                    <Badge tone={scope === 'device' ? 'neutral' : 'accent'}>
+                        {t(`settings.scope.${scope}`)}
+                    </Badge>
+                }
+            />
+            <div className="flex flex-col gap-4">{children}</div>
+        </Card>
+    );
+}
+
+const inputClass = 'h-9 w-32 rounded-md border border-line bg-surface px-2 text-sm text-fg';
+
+function CurrencyRate({ settings, code }: { settings: Settings; code: CurrencyCode }) {
+    const { t } = useTranslation();
+    const rates = useRates();
+    const update = useUpdateSettings();
+    const live = rates.data?.items.find((i) => i.code === code);
+    const manual = settings.currencyOverrides[code];
+    const [draft, setDraft] = useState('');
+    const value = Number(draft);
+
+    if (code === 'INR') return <p className="text-sm text-muted">{t('settings.currency.base')}</p>;
+    // what one unit costs in rupees: the manual rate, or the inverse of the live one
+    const rupees = manual ?? (live ? 1 / live.rate : null);
+
+    return (
+        <div className="flex flex-col gap-3">
+            <p className="text-sm">
+                {rupees
+                    ? t('settings.currency.rate', { code, rupees: formatNumber(rupees, 2) })
+                    : t('settings.currency.noRate')}
+                {live && !live.overridden && rates.data?.date && (
+                    <span className="text-muted">
+                        {' '}
+                        · {t('settings.currency.live', { date: formatDate(rates.data.date) })}
+                    </span>
+                )}
+                {manual && <Badge tone="warn">{t('settings.currency.manual')}</Badge>}
+            </p>
+            <div className="flex flex-wrap items-end gap-2">
+                <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+                    {t('settings.currency.override', { code })}
+                    <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        inputMode="decimal"
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                        className={inputClass}
+                    />
+                </label>
+                <Button
+                    variant="primary"
+                    disabled={!(value > 0)}
+                    loading={update.isPending}
+                    onClick={() =>
+                        update.mutate(
+                            { currencyOverrides: { ...settings.currencyOverrides, [code]: value } },
+                            { onSuccess: () => setDraft('') },
+                        )
+                    }
+                >
+                    {t('settings.save')}
+                </Button>
+                {manual && (
+                    <Button
+                        onClick={() => {
+                            const rest = { ...settings.currencyOverrides };
+                            delete rest[code];
+                            update.mutate({ currencyOverrides: rest });
+                        }}
+                    >
+                        {t('settings.currency.useLive')}
+                    </Button>
+                )}
+            </div>
+        </div>
+    );
+}
+
+function AnalysisSection({ settings }: { settings: Settings }) {
+    const { t } = useTranslation();
+    const update = useUpdateSettings();
+    const [days, setDays] = useState(String(settings.staleDays));
+    const [asOf, setAsOf] = useState(settings.asOf ?? '');
+    const daysValid = Number.isInteger(Number(days)) && Number(days) >= 1 && Number(days) <= 90;
+    const dirty = Number(days) !== settings.staleDays || (asOf || null) !== settings.asOf;
+
+    return (
+        <Section
+            title={t('settings.analysis.title')}
+            hint={t('settings.analysis.hint')}
+            scope="account"
+        >
+            <div className="flex flex-wrap items-end gap-4">
+                <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+                    {t('settings.analysis.staleDays')}
+                    <input
+                        type="number"
+                        min={1}
+                        max={90}
+                        value={days}
+                        onChange={(e) => setDays(e.target.value)}
+                        className={inputClass}
+                    />
+                </label>
+                <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+                    {t('settings.analysis.asOf')}
+                    <input
+                        type="date"
+                        value={asOf}
+                        onChange={(e) => setAsOf(e.target.value)}
+                        className={inputClass}
+                    />
+                </label>
+                <Button
+                    variant="primary"
+                    disabled={!daysValid || !dirty}
+                    loading={update.isPending}
+                    onClick={() => update.mutate({ staleDays: Number(days), asOf: asOf || null })}
+                >
+                    {t('settings.save')}
+                </Button>
+            </div>
+            <p className="text-sm text-muted">{t('settings.analysis.asOfHint')}</p>
+        </Section>
+    );
+}
+
+function DataSection() {
+    const { t } = useTranslation();
+    const reset = useResetData();
+    const [sure, setSure] = useState(false);
+    return (
+        <Section title={t('settings.data.title')} hint={t('settings.data.hint')} scope="account">
+            {sure ? (
+                <div className="flex flex-wrap items-center gap-2" role="alert">
+                    <span className="text-sm text-bad">{t('settings.data.confirm')}</span>
+                    <Button
+                        variant="primary"
+                        loading={reset.isPending}
+                        onClick={() => reset.mutate(undefined, { onSettled: () => setSure(false) })}
+                    >
+                        {t('settings.data.yes')}
+                    </Button>
+                    <Button onClick={() => setSure(false)}>{t('settings.data.cancel')}</Button>
+                </div>
+            ) : (
+                <div>
+                    <Button onClick={() => setSure(true)}>{t('settings.data.reset')}</Button>
+                </div>
+            )}
+        </Section>
+    );
+}
+
+export function SettingsPage() {
+    const { t } = useTranslation();
+    const settings = useSettings();
+    const device = useDeviceSettings();
+
+    return (
+        <div className="flex max-w-3xl flex-col gap-4">
+            <div>
+                <h1 className="text-xl font-semibold">{t('settings.title')}</h1>
+                <p className="text-muted">{t('settings.subtitle')}</p>
+            </div>
+
+            <Section
+                title={t('settings.appearance.title')}
+                hint={t('settings.appearance.hint')}
+                scope="device"
+            >
+                <div className="flex flex-wrap items-end gap-6">
+                    <div className="flex flex-col gap-1">
+                        <span className="text-xs font-medium text-muted">{t('theme.label')}</span>
+                        <ThemeSwitch />
+                    </div>
+                    <Select
+                        label={t('settings.appearance.language')}
+                        value={device.language}
+                        options={LANGUAGES.map((l) => ({ value: l.code, label: l.label }))}
+                        onChange={(v) => isLanguage(v) && device.setLanguage(v)}
+                    />
+                </div>
+            </Section>
+
+            {settings.isError ? (
+                <ErrorState error={settings.error} onRetry={() => settings.refetch()} />
+            ) : !settings.data ? (
+                <Skeleton className="h-64 w-full" />
+            ) : (
+                <>
+                    <Section
+                        title={t('settings.currency.title')}
+                        hint={t('settings.currency.hint')}
+                        scope="device"
+                    >
+                        <Select
+                            label={t('settings.currency.show')}
+                            value={device.currency}
+                            options={CURRENCY_CODES.map((c) => ({
+                                value: c,
+                                label: `${c} · ${t(`settings.currency.names.${c}`)}`,
+                            }))}
+                            onChange={(v) => device.setCurrency(v as CurrencyCode)}
+                        />
+                        <CurrencyRate settings={settings.data} code={device.currency} />
+                    </Section>
+                    <AnalysisSection
+                        key={`${settings.data.staleDays}-${settings.data.asOf}`}
+                        settings={settings.data}
+                    />
+                    <DataSection />
+                </>
+            )}
+        </div>
+    );
+}

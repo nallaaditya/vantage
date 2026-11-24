@@ -6,6 +6,7 @@ import {
     formatNumber,
     formatPercent,
 } from './format';
+import { useCurrencyStore } from './currency';
 
 describe('format', () => {
     it('shows rupees in crore and lakh', () => {
@@ -35,5 +36,19 @@ describe('format', () => {
     it('formats dates without shifting the day', () => {
         expect(formatDate('2025-12-31')).toBe('31 Dec 2025');
         expect(formatMonth('2025-06-01')).toBe('Jun');
+    });
+});
+
+describe('display currency', () => {
+    afterEach(() => useCurrencyStore.getState().set('INR', 1));
+
+    it('converts rupees at the chosen rate and writes a compact amount', () => {
+        useCurrencyStore.getState().set('USD', 0.0125);
+        expect(formatMoney(100_000_000)).toBe('$1.3M');
+        expect(formatMoney(null)).toBe('—');
+    });
+
+    it('shows rupees in lakh and crore when the currency is INR', () => {
+        expect(formatMoney(4_50_000)).toBe('₹4.5 L');
     });
 });

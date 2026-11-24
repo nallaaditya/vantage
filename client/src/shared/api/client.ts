@@ -28,21 +28,30 @@ function toQuery(params?: Params): string {
     return s ? `?${s}` : '';
 }
 
-async function request<T>(method: string, path: string, params?: Params): Promise<T> {
+async function request<T>(
+    method: string,
+    path: string,
+    params?: Params,
+    body?: unknown,
+): Promise<T> {
     let res: Response;
     try {
         res = await fetch(`${BASE_URL}${API_PREFIX}${path}${toQuery(params)}`, {
             method,
-            headers: { Accept: 'application/json' },
+            headers:
+                body === undefined
+                    ? { Accept: 'application/json' }
+                    : { Accept: 'application/json', 'Content-Type': 'application/json' },
+            body: body === undefined ? undefined : JSON.stringify(body),
         });
     } catch {
         throw new ApiError(0, 'NETWORK_ERROR', 'errors.NETWORK_ERROR');
     }
     if (res.status === 204) return undefined as T;
 
-    const body: unknown = await res.json().catch(() => null);
+    const payload: unknown = await res.json().catch(() => null);
     if (!res.ok) {
-        const e = (body as { error?: Record<string, unknown> } | null)?.error;
+        const e = (payload as { error?: Record<string, unknown> } | null)?.error;
         throw new ApiError(
             res.status,
             String(e?.code ?? 'INTERNAL_ERROR'),
@@ -51,11 +60,12 @@ async function request<T>(method: string, path: string, params?: Params): Promis
             e?.details,
         );
     }
-    return body as T;
+    return payload as T;
 }
 
 export const api = {
     get: <T>(path: string, params?: Params) => request<T>('GET', path, params),
-    post: <T>(path: string, params?: Params) => request<T>('POST', path, params),
+    post: <T>(path: string, body?: unknown) => request<T>('POST', path, undefined, body),
+    put: <T>(path: string, body?: unknown) => request<T>('PUT', path, undefined, body),
     delete: <T>(path: string) => request<T>('DELETE', path),
 };

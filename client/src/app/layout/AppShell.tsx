@@ -1,8 +1,14 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { Download } from 'lucide-react';
+import { useEffect } from 'react';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BRAND } from '@/config/brand';
 import { NAV_GROUP_ORDER, NAV_ITEMS, type NavItem } from '@/config/routes';
 import { ThemeSwitch } from '@/design-system/components/ThemeSwitch';
+import { isJobActive, useJobs, useRates } from '@/shared/api/hooks';
+import { useCurrencyStore } from '@/shared/currency';
+import { useDeviceSettings } from '@/shared/settings/device-settings';
+import { ToastHost } from '@/design-system/components/ToastHost';
 
 function SideLink({ item }: { item: NavItem }) {
     const { t } = useTranslation();
@@ -30,8 +36,41 @@ function SideLink({ item }: { item: NavItem }) {
  * Desktop: full side menu. Tablet: icon rail. Phone: bottom tab bar.
  * Menu is grouped by the three layers of the product: intelligence, analytics, data.
  */
+/** Shortcut to the Downloads centre; the dot shows while imports or exports are running. */
+function DownloadsBell() {
+    const { t } = useTranslation();
+    const running = useJobs().data?.items.filter(isJobActive).length ?? 0;
+    return (
+        <Link
+            to="/downloads"
+            aria-label={running ? t('downloads.running', { count: running }) : t('nav.downloads')}
+            className="relative grid h-9 w-9 place-items-center rounded-md text-muted hover:bg-surface-2 hover:text-fg"
+        >
+            <Download size={18} aria-hidden />
+            {running > 0 && (
+                <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] font-semibold text-on-accent">
+                    {running}
+                </span>
+            )}
+        </Link>
+    );
+}
+
+/** Keeps the display currency and its rate in step with the saved choice and the latest rates. */
+function useCurrencySync(): string {
+    const chosen = useDeviceSettings((s) => s.currency);
+    const rates = useRates().data;
+    useEffect(() => {
+        const found = rates?.items.find((i) => i.code === chosen);
+        // without a rate the app keeps showing rupees rather than a wrong number
+        useCurrencyStore.getState().set(found ? chosen : 'INR', found?.rate ?? 1);
+    }, [chosen, rates]);
+    return useCurrencyStore((s) => `${s.code}:${s.rate}`);
+}
+
 export function AppShell() {
     const { t } = useTranslation();
+    const currencyKey = useCurrencySync();
     const primary = NAV_ITEMS.filter((i) => i.primary);
 
     return (
@@ -71,10 +110,13 @@ export function AppShell() {
                         <span className="font-semibold">{BRAND.name}</span>
                     </div>
                     <p className="hidden text-muted md:block">{t(BRAND.taglineKey)}</p>
-                    <ThemeSwitch />
+                    <div className="flex items-center gap-1">
+                        <DownloadsBell />
+                        <ThemeSwitch />
+                    </div>
                 </header>
                 <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
-                    <Outlet />
+                    <Outlet key={currencyKey} />
                 </main>
                 <nav
                     aria-label={t('nav.main')}
@@ -98,6 +140,7 @@ export function AppShell() {
                     })}
                 </nav>
             </div>
+            <ToastHost />
         </div>
     );
 }

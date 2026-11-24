@@ -20,6 +20,178 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/files/uploads': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a multipart upload and get one signed URL per part */
+        post: operations['FilesController_create'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/files/uploads/{id}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Upload status */
+        get: operations['FilesController_get'];
+        put?: never;
+        post?: never;
+        /** Cancel an unfinished upload */
+        delete: operations['FilesController_abort'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/files/uploads/{id}/complete': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish the upload with the ETag of every part */
+        post: operations['FilesController_complete'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/jobs': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Background jobs, newest first (the Downloads centre polls this) */
+        get: operations['JobsController_list'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/jobs/{id}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One job, for polling its progress */
+        get: operations['JobsController_get'];
+        put?: never;
+        post?: never;
+        /** Remove a finished job and its file */
+        delete: operations['JobsController_remove'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/jobs/{id}/download': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A short-lived signed URL for the job’s file */
+        get: operations['JobsController_download'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/imports/fields': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fields a lead spreadsheet can fill, and which are required */
+        get: operations['ImportsController_fields'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/imports/inspect': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Read an uploaded workbook: sheets, headers, first rows and a suggested mapping */
+        post: operations['ImportsController_inspect'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/imports/preview': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dry run the mapping over the first rows */
+        post: operations['ImportsController_preview'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/imports': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start the import as a background job */
+        post: operations['ImportsController_start'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/ingest/status': {
         parameters: {
             query?: never;
@@ -100,6 +272,92 @@ export interface paths {
         post?: never;
         /** Remove all data from the workspace (demo reset) */
         delete: operations['IngestController_reset'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/leads': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Leads, filtered, sorted and paged (the explorer table) */
+        get: operations['LeadsController_list'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/exports/leads': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Export leads to Excel or JSON as a background job */
+        post: operations['ExportsController_leads'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/settings': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Account settings shared by everyone in the workspace */
+        get: operations['SettingsController_get'];
+        /** Change one or more account settings */
+        put: operations['SettingsController_update'];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/currency/rates': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Exchange rates from rupees (live, cached 12 hours, manual overrides applied) */
+        get: operations['CurrencyController_rates'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/forecast': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Next-30-day outlook: run-rate and stage-weighted pipeline, per branch */
+        get: operations['ForecastController_get'];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -216,6 +474,150 @@ export interface components {
             /** @example 2025-12-31T10:00:00.000Z */
             timestamp: string;
         };
+        CreateUploadDto: {
+            fileName: string;
+            sizeBytes: number;
+            /** @default application/octet-stream */
+            contentType: string;
+        };
+        UploadTicketDto_Output: {
+            /** Format: uuid */
+            id: string;
+            fileName: string;
+            sizeBytes: number;
+            /** @enum {string} */
+            status: 'pending' | 'ready' | 'aborted';
+            createdAt: string;
+            partSizeBytes: number;
+            parts: {
+                partNumber: number;
+                url: string;
+            }[];
+        };
+        UploadDto_Output: {
+            /** Format: uuid */
+            id: string;
+            fileName: string;
+            sizeBytes: number;
+            /** @enum {string} */
+            status: 'pending' | 'ready' | 'aborted';
+            createdAt: string;
+        };
+        CompleteUploadDto: {
+            parts: {
+                partNumber: number;
+                etag: string;
+            }[];
+        };
+        JobListDto_Output: {
+            items: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                type: 'import_leads' | 'export_leads';
+                title: string;
+                /** @enum {string} */
+                status: 'queued' | 'running' | 'succeeded' | 'failed';
+                rowsDone: number;
+                result: {
+                    [key: string]: unknown;
+                } | null;
+                errorCode: string | null;
+                fileName: string | null;
+                createdAt: string;
+                startedAt: string | null;
+                finishedAt: string | null;
+                expiresAt: string;
+            }[];
+        };
+        JobDto_Output: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            type: 'import_leads' | 'export_leads';
+            title: string;
+            /** @enum {string} */
+            status: 'queued' | 'running' | 'succeeded' | 'failed';
+            rowsDone: number;
+            result: {
+                [key: string]: unknown;
+            } | null;
+            errorCode: string | null;
+            fileName: string | null;
+            createdAt: string;
+            startedAt: string | null;
+            finishedAt: string | null;
+            expiresAt: string;
+        };
+        DownloadDto_Output: {
+            url: string;
+            fileName: string;
+        };
+        FieldListDto_Output: {
+            /** @enum {string} */
+            entity: 'lead';
+            fields: {
+                key: string;
+                /** @enum {string} */
+                type: 'text' | 'status' | 'datetime' | 'date' | 'money';
+                required: boolean;
+                concat: boolean;
+            }[];
+            statuses: string[];
+        };
+        InspectBodyDto: {
+            /** Format: uuid */
+            uploadId: string;
+        };
+        InspectDto_Output: {
+            fileName: string;
+            sheets: {
+                name: string;
+                headers: string[];
+                sample: string[][];
+                suggested: {
+                    [key: string]: {
+                        columns: string[];
+                        /** @default  */
+                        separator: string;
+                    };
+                };
+            }[];
+        };
+        ImportBodyDto: {
+            /** Format: uuid */
+            uploadId: string;
+            sheet: string;
+            mapping: {
+                [key: string]: {
+                    columns: string[];
+                    /** @default  */
+                    separator: string;
+                };
+            };
+        };
+        PreviewDto_Output: {
+            scanned: number;
+            ok: number;
+            rejected: number;
+            rows: {
+                row: number;
+                errors: string[];
+                source: string[];
+                lead: {
+                    id: string;
+                    customerName: string;
+                    status: string;
+                    branchId: string;
+                    createdAt: string;
+                    dealValue: number;
+                } | null;
+            }[];
+        };
+        StartedDto_Output: {
+            /** Format: uuid */
+            jobId: string;
+        };
         WorkspaceStatusDto_Output: {
             hasData: boolean;
             counts: {
@@ -284,6 +686,149 @@ export interface components {
                 entity: string;
                 ref: string;
                 message: string;
+            }[];
+        };
+        LeadListDto_Output: {
+            items: {
+                id: string;
+                customerName: string;
+                phone: string | null;
+                source: string;
+                model: string;
+                /** @enum {string} */
+                status:
+                    | 'new'
+                    | 'contacted'
+                    | 'test_drive'
+                    | 'negotiation'
+                    | 'order_placed'
+                    | 'delivered'
+                    | 'lost';
+                repId: string;
+                repName: string;
+                branchId: string;
+                branchName: string;
+                createdAt: string;
+                lastActivityAt: string;
+                expectedCloseDate: string | null;
+                dealValue: number;
+                lostReason: string | null;
+                deliveryDate: string | null;
+            }[];
+            /** @description Leads matching the filters, across all pages */
+            total: number;
+            offset: number;
+            limit: number;
+        };
+        ExportBodyDto: {
+            /**
+             * @default xlsx
+             * @enum {string}
+             */
+            format: 'xlsx' | 'json';
+            /** @default {} */
+            filters: {
+                /** @description Search id, customer, phone or model */
+                q?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                /** @description Comma-separated statuses */
+                status?: string;
+                /** @description Created on or after */
+                from?: string;
+                /** @description Created on or before */
+                to?: string;
+            };
+            /** @description Export only these leads (selected rows). Leave out to export everything the filters match. */
+            ids?: string[];
+        };
+        ExportStartedDto_Output: {
+            /** Format: uuid */
+            jobId: string;
+        };
+        SettingsDto_Output: {
+            staleDays: number;
+            asOf: string | null;
+            currencyOverrides: {
+                [key: string]: number;
+            };
+        };
+        SettingsPatchDto: {
+            staleDays?: number;
+            asOf?: string | null;
+            currencyOverrides?: {
+                [key: string]: number;
+            };
+        };
+        RatesDto_Output: {
+            /** @enum {string} */
+            base: 'INR';
+            /** @description Day the live rates are for */
+            date: string | null;
+            source: string | null;
+            items: {
+                code: string;
+                /** @description Units of this currency per 1 rupee */
+                rate: number;
+                /** @description True when a manual rate from Settings is used */
+                overridden: boolean;
+            }[];
+        };
+        ForecastDto_Output: {
+            asOf: string;
+            outlookDays: number;
+            /** @description Days of delivered revenue the run-rate was measured on */
+            runRateDays: number;
+            group: {
+                id: string;
+                name: string;
+                /** @description Revenue expected in the next 30 days if the recent pace holds */
+                runRate: number;
+                openCount: number;
+                openValue: number;
+                /** @description Open pipeline value, each lead weighted by its stage’s chance of delivery */
+                weightedPipeline: number;
+                /**
+                 * @description Whether the branch’s own history or the group’s set the odds
+                 * @enum {string}
+                 */
+                basis: 'own' | 'group';
+                /** @description Average monthly revenue target of the last three target months */
+                avgMonthlyTarget: number | null;
+                /** @description Months of run-rate the weighted pipeline would cover */
+                coverage: number | null;
+            };
+            branches: {
+                id: string;
+                name: string;
+                /** @description Revenue expected in the next 30 days if the recent pace holds */
+                runRate: number;
+                openCount: number;
+                openValue: number;
+                /** @description Open pipeline value, each lead weighted by its stage’s chance of delivery */
+                weightedPipeline: number;
+                /**
+                 * @description Whether the branch’s own history or the group’s set the odds
+                 * @enum {string}
+                 */
+                basis: 'own' | 'group';
+                /** @description Average monthly revenue target of the last three target months */
+                avgMonthlyTarget: number | null;
+                /** @description Months of run-rate the weighted pipeline would cover */
+                coverage: number | null;
+            }[];
+            history: {
+                month: string;
+                revenue: number;
+            }[];
+            stageRates: {
+                status: string;
+                reached: number;
+                delivered: number;
+                /** @description Share of settled leads that reached this stage and were delivered */
+                rate: number;
             }[];
         };
         MetaDto_Output: {
@@ -534,6 +1079,262 @@ export interface operations {
             };
         };
     };
+    FilesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['CreateUploadDto'];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadTicketDto_Output'];
+                };
+            };
+        };
+    };
+    FilesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadDto_Output'];
+                };
+            };
+        };
+    };
+    FilesController_abort: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    FilesController_complete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['CompleteUploadDto'];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadDto_Output'];
+                };
+            };
+        };
+    };
+    JobsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['JobListDto_Output'];
+                };
+            };
+        };
+    };
+    JobsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['JobDto_Output'];
+                };
+            };
+        };
+    };
+    JobsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    JobsController_download: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DownloadDto_Output'];
+                };
+            };
+        };
+    };
+    ImportsController_fields: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['FieldListDto_Output'];
+                };
+            };
+        };
+    };
+    ImportsController_inspect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['InspectBodyDto'];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['InspectDto_Output'];
+                };
+            };
+        };
+    };
+    ImportsController_preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ImportBodyDto'];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PreviewDto_Output'];
+                };
+            };
+        };
+    };
+    ImportsController_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ImportBodyDto'];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['StartedDto_Output'];
+                };
+            };
+        };
+    };
     IngestController_status: {
         parameters: {
             query?: never;
@@ -624,6 +1425,147 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    LeadsController_list: {
+        parameters: {
+            query?: {
+                /** @description Search id, customer, phone or model */
+                q?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                /** @description Comma-separated statuses */
+                status?: string;
+                /** @description Created on or after */
+                from?: string;
+                /** @description Created on or before */
+                to?: string;
+                sort?: 'createdAt' | 'lastActivityAt' | 'dealValue' | 'customerName' | 'status';
+                dir?: 'asc' | 'desc';
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['LeadListDto_Output'];
+                };
+            };
+        };
+    };
+    ExportsController_leads: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ExportBodyDto'];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ExportStartedDto_Output'];
+                };
+            };
+        };
+    };
+    SettingsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['SettingsDto_Output'];
+                };
+            };
+        };
+    };
+    SettingsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['SettingsPatchDto'];
+            };
+        };
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['SettingsDto_Output'];
+                };
+            };
+        };
+    };
+    CurrencyController_rates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['RatesDto_Output'];
+                };
+            };
+        };
+    };
+    ForecastController_get: {
+        parameters: {
+            query?: {
+                asOf?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ForecastDto_Output'];
+                };
             };
         };
     };

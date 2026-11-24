@@ -7,6 +7,6 @@ import { IngestService } from './ingest.service';
 @Module({
     controllers: [IngestController],
     providers: [IngestService, IngestRepository, ConnectorRegistry],
-    exports: [IngestService],
+    exports: [IngestService, IngestRepository],
 })
 export class IngestModule {}

@@ -1,0 +1,539 @@
+{
+  "brand": {
+    "tagline": "Händler-Intelligenz"
+  },
+  "nav": {
+    "group": {
+      "intelligence": "Intelligenz",
+      "analytics": "Analyse",
+      "data": "Daten",
+      "settings": "Einstellungen"
+    },
+    "actions": "Aktionszentrum",
+    "assistant": "KI-Assistent",
+    "overview": "Übersicht",
+    "branches": "Filialen",
+    "reps": "Verkäufer",
+    "funnel": "Trichter",
+    "forecast": "Prognose",
+    "leads": "Leads",
+    "import": "Import",
+    "downloads": "Downloads",
+    "settings": "Einstellungen",
+    "main": "Hauptnavigation"
+  },
+  "theme": {
+    "label": "Design",
+    "auto": "Automatisch",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "page": {
+    "comingSoon": "Kommt in einer späteren Phase",
+    "comingSoonHint": "Dieser Bildschirm gehört zum Bauplan und ist noch nicht verfügbar."
+  },
+  "errors": {
+    "INTERNAL_ERROR": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "VALIDATION_FAILED": "Einige Angaben sind ungültig.",
+    "NOT_FOUND": "Wir konnten nicht finden, wonach Sie gefragt haben.",
+    "RATE_LIMITED": "Zu viele Anfragen. Bitte warten Sie einen Moment.",
+    "BAD_REQUEST": "Die Anfrage konnte nicht verstanden werden.",
+    "NETWORK_ERROR": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "NO_DATA": "Es sind noch keine Daten vorhanden. Laden Sie einen Datensatz, um zu beginnen.",
+    "FORBIDDEN": "Dazu haben Sie keine Berechtigung.",
+    "STORAGE_NOT_CONFIGURED": "Der Dateispeicher ist auf diesem Server noch nicht eingerichtet.",
+    "FILE_TOO_LARGE": "Die Datei ist zu groß. Das Limit beträgt 100 MB.",
+    "UPLOAD_INCOMPLETE": "Der Upload wurde nicht abgeschlossen. Bitte laden Sie die Datei erneut hoch.",
+    "FILE_UNREADABLE": "Wir konnten die Datei nicht lesen. Bitte laden Sie eine gültige Excel-Datei (.xlsx) hoch.",
+    "MAPPING_INVALID": "Die Spaltenzuordnung hat ein Problem. Prüfen Sie die markierten Felder.",
+    "JOB_NOT_READY": "Diese Datei ist noch nicht bereit.",
+    "UNSUPPORTED_FILE": "Bitte wählen Sie eine Excel-Datei (.xlsx)."
+  },
+  "health": {
+    "good": "Auf Kurs",
+    "warn": "Beobachten",
+    "bad": "Jetzt handeln",
+    "neutral": "Kein Ziel"
+  },
+  "state": {
+    "errorTitle": "Konnte nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "requestId": "Anfrage-ID",
+    "loading": "Wird geladen",
+    "dismiss": "Schließen"
+  },
+  "headline": {
+    "branchLagging": "{{branch}} wandelt {{conversion}} % seiner Leads um, der Konzern {{groupConversion}} %: {{units}} Autos aus {{leads}} Leads.",
+    "behindTarget": "Der Umsatz liegt in diesem Zeitraum bei {{attainment}} % des Ziels.",
+    "onTrack": "Das Geschäft liegt auf Kurs. Keine dringenden Probleme in diesem Zeitraum.",
+    "staleLeads_other": "{{count}} offene Leads sind eingeschlafen und brauchen einen Nachfass.",
+    "staleLeads_one": "{{count}} offener Lead ist eingeschlafen und braucht einen Nachfass."
+  },
+  "kpi": {
+    "revenue": "Umsatz",
+    "units": "Ausgelieferte Autos",
+    "leads": "Neue Leads",
+    "conversion": "Konversion",
+    "avgDays": "Tage bis zur Lieferung",
+    "pipeline": "Offene Pipeline",
+    "atRisk": "Werden kalt",
+    "ofTarget": "{{pct}} von {{target}} Ziel",
+    "quietFor": "seit {{days}}+ Tagen kein Kontakt",
+    "vsPrevious": "ggü. Vorperiode",
+    "leadsWon": "der neuen Leads ausgeliefert",
+    "leadsCount_other": "{{count}} Leads",
+    "leadsCount_one": "{{count}} Lead"
+  },
+  "filters": {
+    "period": "Zeitraum",
+    "presetAll": "Gesamte Zeit",
+    "preset30d": "Letzte 30 Tage",
+    "preset90d": "Letzte 90 Tage",
+    "presetMonth": "Dieser Monat",
+    "presetCustom": "Benutzerdefiniert",
+    "from": "Von",
+    "to": "Bis",
+    "branch": "Filiale",
+    "allBranches": "Alle Filialen",
+    "source": "Quelle",
+    "allSources": "Alle Quellen",
+    "model": "Modell",
+    "allModels": "Alle Modelle",
+    "asOf": "Daten Stand {{date}}"
+  },
+  "source": {
+    "walk_in": "Laufkundschaft",
+    "website": "Website",
+    "referral": "Empfehlung",
+    "social_media": "Soziale Medien",
+    "phone_enquiry": "Telefonanfrage",
+    "auto_expo": "Automesse"
+  },
+  "onboarding": {
+    "title": "Willkommen bei {{brand}}",
+    "subtitle": "Drei Schritte von rohen Händlerdaten zu Entscheidungen.",
+    "data": {
+      "title": "Daten",
+      "body": "Verbinden Sie eine Quelle. Heute laden wir den mitgelieferten Händlerexport: 5 Filialen, 30 Verkäufer und 510 Leads."
+    },
+    "analytics": {
+      "title": "Analyse",
+      "body": "Sehen Sie Umsatz, Konversion und Pipeline für den ganzen Konzern, jede Filiale und jeden Verkäufer."
+    },
+    "intelligence": {
+      "title": "Intelligenz",
+      "body": "Erhalten Sie eine priorisierte Liste, was zu beheben ist, samt der Rupien, die auf dem Spiel stehen."
+    },
+    "cta": "Händlerdaten laden",
+    "loading": "Daten werden geladen…",
+    "hint": "Wiederholen ist unbedenklich: Erneutes Laden aktualisiert dieselben Datensätze."
+  },
+  "overview": {
+    "title": "Übersicht",
+    "comparing": "Verglichen mit {{from}} bis {{to}}",
+    "trend": "Umsatz pro Monat",
+    "trendSub": "Ausgelieferter Umsatz gegenüber Ziel",
+    "league": "Filialen",
+    "leagueSub": "Wählen Sie eine Filiale, um Verkäufer, Trichter und Aktionen zu sehen",
+    "actions": "Was Aufmerksamkeit braucht",
+    "actionsAll": "Alle Aktionen ansehen",
+    "noActions": "Im Moment braucht nichts Aufmerksamkeit.",
+    "revenue": "Umsatz",
+    "target": "Ziel",
+    "empty": "Keine Daten für diesen Zeitraum.",
+    "table": {
+      "branch": "Filiale",
+      "revenue": "Umsatz",
+      "vsTarget": "ggü. Ziel",
+      "cars": "Autos",
+      "conversion": "Konversion",
+      "days": "Tage",
+      "stale": "Werden kalt"
+    }
+  },
+  "severity": {
+    "high": "Hoch",
+    "medium": "Mittel",
+    "low": "Niedrig"
+  },
+  "insightCard": {
+    "atStake": "auf dem Spiel",
+    "viewBranch": "Filiale öffnen",
+    "viewRep": "Verkäufer öffnen",
+    "nextStep": "Nächster Schritt"
+  },
+  "insights": {
+    "stale_leads": {
+      "summary": "Seit {{days}}+ Tagen keine Aktivität in {{branch}}. Der älteste ist seit {{oldestDays}} Tagen ruhig.",
+      "action": "Bitten Sie {{rep}}, diese Kunden noch heute zu kontaktieren.",
+      "title_other": "{{count}} Leads bei {{rep}} werden kalt",
+      "title_one": "{{count}} Lead bei {{rep}} wird kalt"
+    },
+    "overdue_deals": {
+      "summary": "Noch nicht ausgeliefert, bis zu {{maxOverdueDays}} Tage überfällig.",
+      "action": "Prüfen Sie jeden Abschluss mit dem Filialleiter und setzen Sie ein neues Abschlussdatum.",
+      "title_other": "{{count}} Abschlüsse in {{branch}} nach dem erwarteten Termin",
+      "title_one": "{{count}} Abschluss in {{branch}} nach dem erwarteten Termin"
+    },
+    "lagging_branch": {
+      "title": "{{branch}} wandelt {{conversion}} % um, der Konzern {{groupConversion}} %",
+      "summary": "{{units}} Autos aus {{leads}} Leads. Mit der Konzernrate wären etwa {{missedUnits}} mehr verkauft worden.",
+      "action": "Besprechen Sie diese Woche Lead-Nachfassung und Finanzierungsfreigaben mit dem Filialleiter."
+    },
+    "lagging_rep": {
+      "title": "{{rep}} wandelt {{conversion}} % der Leads um",
+      "summary": "{{branch}}: {{units}} Autos aus {{leads}} Leads, gegenüber {{groupConversion}} % im Konzern.",
+      "action": "Stellen Sie einen Top-Verkäufer zur Seite und gehen Sie die verlorenen Abschlüsse gemeinsam durch."
+    },
+    "behind_target": {
+      "title": "Der Umsatz liegt bei {{attainment}} % des Ziels",
+      "summary": "{{revenue}} ausgeliefert bei einem Ziel von {{target}}.",
+      "action": "Prüfen Sie, ob die Ziele zur aktuellen Kapazität passen, bevor Sie auf diese Lücke reagieren."
+    },
+    "fixable_losses": {
+      "summary": "Häufigster Grund: {{topReason}}.",
+      "action": "Vereinbaren Sie mit der Filiale eine Lösung: schnellere Finanzierungsfreigabe und eine Regel für die Nachfassung.",
+      "title_other": "{{count}} Abschlüsse in {{branch}} aus behebbaren Gründen verloren",
+      "title_one": "{{count}} Abschluss in {{branch}} aus einem behebbaren Grund verloren"
+    },
+    "delivery_delays": {
+      "title": "{{count}} von {{total}} Lieferungen kamen zu spät ({{share}} %)",
+      "summary": "Hauptursache: {{topReason}} ({{topReasonCount}} Fälle).",
+      "action": "Lieferdatum bei der Bestellung mit dem Kunden bestätigen und Rückstände bei Zubehör und Logistik abbauen."
+    }
+  },
+  "breadcrumb": {
+    "label": "Brotkrumen-Navigation"
+  },
+  "branches": {
+    "title": "Filialen",
+    "subtitle": "Vergleichen Sie Filialen und öffnen Sie eine, um Verkäufer, Trichter und Aktionen zu sehen.",
+    "reps": "Verkäufer dieser Filiale",
+    "repsSub": "Nach Umsatz sortiert. Öffnen Sie einen Verkäufer für seine eigenen Zahlen.",
+    "funnel": "Wo Leads abspringen",
+    "actions": "Aktionen für diese Filiale",
+    "notFound": "Diese Filiale wurde nicht gefunden."
+  },
+  "reps": {
+    "title": "Verkäufer",
+    "subtitle": "Verkaufsberater nach Umsatz sortiert.",
+    "all": "Alle Verkäufer",
+    "table": {
+      "rep": "Verkäufer",
+      "branch": "Filiale",
+      "revenue": "Umsatz",
+      "cars": "Autos",
+      "leads": "Leads",
+      "conversion": "Konversion",
+      "days": "Tage",
+      "stale": "Werden kalt"
+    },
+    "lagging": "Zurückliegend",
+    "notFound": "Dieser Verkäufer wurde nicht gefunden.",
+    "noTarget": "Ziele gelten pro Filiale, daher zeigen Verkäufer kein Ziel.",
+    "actions": "Aktionen für diesen Verkäufer"
+  },
+  "funnel": {
+    "title": "Trichter",
+    "subtitle": "Wie viele Leads jede Stufe erreichen und warum die übrigen verloren gehen.",
+    "stages": "Leads je erreichter Stufe",
+    "stagesSub": "Von den in diesem Zeitraum erstellten Leads",
+    "lostReasons": "Warum Leads verloren gingen",
+    "lostReasonsSub": "Gründe, die der Händler beheben kann, sind hervorgehoben",
+    "fixable": "Behebbar",
+    "other": "Andere",
+    "reached": "Erreicht",
+    "ofPrevious": "der vorherigen Stufe",
+    "lostFixable": "{{count}} davon aus Gründen, die der Händler beheben kann ({{value}})",
+    "empty": "Keine Leads in diesem Zeitraum.",
+    "stage": {
+      "new": "Neuer Lead",
+      "contacted": "Kontaktiert",
+      "test_drive": "Probefahrt",
+      "negotiation": "Verhandlung",
+      "order_placed": "Bestellt",
+      "delivered": "Ausgeliefert"
+    },
+    "lostTotal_other": "{{count}} Leads verloren, Wert {{value}}",
+    "lostTotal_one": "{{count}} Lead verloren, Wert {{value}}"
+  },
+  "actions": {
+    "title": "Aktionszentrum",
+    "subtitle": "Was Aufmerksamkeit braucht, nach Dringlichkeit und Rupien auf dem Spiel sortiert.",
+    "empty": "In dieser Ansicht braucht nichts Aufmerksamkeit.",
+    "summary_other": "{{count}} Aktionen, dringendste zuerst",
+    "summary_one": "{{count}} Aktion"
+  },
+  "status": {
+    "new": "Neu",
+    "contacted": "Kontaktiert",
+    "test_drive": "Probefahrt",
+    "negotiation": "Verhandlung",
+    "order_placed": "Bestellt",
+    "delivered": "Ausgeliefert",
+    "lost": "Verloren"
+  },
+  "downloads": {
+    "title": "Downloads",
+    "subtitle": "Exporte und abgelehnte Zeilen aus Importen werden hier 7 Tage aufbewahrt.",
+    "empty": "Noch nichts hier",
+    "emptyHint": "Exportieren Sie Leads oder starten Sie einen Import, dann erscheinen die Dateien hier.",
+    "exportStarted": "Export gestartet. Er erscheint unter Downloads.",
+    "type": {
+      "import_leads": "Lead-Import",
+      "export_leads": "Lead-Export"
+    },
+    "status": {
+      "queued": "Wartet",
+      "running": "Läuft",
+      "succeeded": "Fertig",
+      "failed": "Fehlgeschlagen"
+    },
+    "progress_one": "{{count}} Zeile verarbeitet",
+    "progress_other": "{{count}} Zeilen verarbeitet",
+    "importResult": "{{saved}} gespeichert, {{rejected}} abgelehnt",
+    "exportResult_one": "{{count}} Lead exportiert",
+    "exportResult_other": "{{count}} Leads exportiert",
+    "download": "Herunterladen",
+    "downloadRejected": "Abgelehnte Zeilen herunterladen",
+    "delete": "Entfernen",
+    "expires": "verfügbar bis {{date}}",
+    "running_one": "{{count}} Auftrag läuft",
+    "running_other": "{{count}} Aufträge laufen"
+  },
+  "import": {
+    "title": "Import",
+    "subtitle": "Bringen Sie Ihre eigenen Daten mit: Excel-Datei hochladen, Spalten zuordnen und Leads laden.",
+    "tabsLabel": "Import-Bereiche",
+    "tabs": {
+      "upload": "Excel hochladen",
+      "connectors": "Konnektoren",
+      "history": "Verlauf"
+    },
+    "back": "Zurück",
+    "steps": {
+      "label": "Import-Schritte",
+      "upload": "Hochladen",
+      "map": "Spalten zuordnen",
+      "review": "Prüfen",
+      "run": "Import"
+    },
+    "upload": {
+      "drop": "Excel-Datei hier ablegen",
+      "hint": "Excel (.xlsx) bis 100 MB. Die Datei geht in Teilen direkt in den sicheren Speicher, große Dateien sind also kein Problem. Filialen und Verkäufer in der Datei müssen bereits existieren.",
+      "choose": "Datei auswählen",
+      "uploading": "{{name}} wird hochgeladen",
+      "reading": "Arbeitsmappe wird gelesen"
+    },
+    "map": {
+      "title": "Welche Spalte enthält was?",
+      "hint": "Jede Tabellenspalte kann nur ein Feld füllen. Namen und Modelle können mehrere Spalten zusammenfassen.",
+      "sheet": "Blatt",
+      "column": "Spalte",
+      "none": "Nicht importieren",
+      "choose": "Spalte wählen",
+      "addColumn": "Weitere Spalte hinzufügen",
+      "remove": "{{column}} entfernen",
+      "separator": "Verbinden mit",
+      "example": "z. B.",
+      "required": "Pflicht",
+      "missing": "Noch zuzuordnen: {{fields}}",
+      "next": "Zeilen prüfen"
+    },
+    "field": {
+      "id": "Lead-ID",
+      "customerName": "Kundenname",
+      "phone": "Telefon",
+      "source": "Quelle",
+      "model": "Modell",
+      "status": "Status",
+      "repId": "Verkäufer-ID",
+      "branchId": "Filial-ID",
+      "createdAt": "Erstellt am",
+      "lastActivityAt": "Letzte Aktivität",
+      "expectedCloseDate": "Erwarteter Abschluss",
+      "dealValue": "Auftragswert",
+      "lostReason": "Verlustgrund",
+      "deliveryDate": "Lieferdatum"
+    },
+    "hint": {
+      "status": "Eines von: new, contacted, test drive, negotiation, order placed, delivered, lost",
+      "datetime": "Ein Datum. Der Tag steht zuerst, z. B. 31/12/2025.",
+      "date": "Ein Datum. Der Tag steht zuerst, z. B. 31/12/2025.",
+      "money": "Eine Zahl. ₹ und Kommas sind in Ordnung."
+    },
+    "review": {
+      "summary": "{{ok}} der ersten {{scanned}} Zeilen sehen gut aus",
+      "rejected_one": "{{count}} Zeile wird abgelehnt",
+      "rejected_other": "{{count}} Zeilen werden abgelehnt",
+      "note": "Hier werden nur die ersten Zeilen geprüft. Die ganze Datei wird beim Import geprüft, und abgelehnte Zeilen kommen mit dem Grund als Excel-Datei zurück.",
+      "problems": "Zeilen, die abgelehnt würden",
+      "willSave": "Zeilen, die gespeichert werden",
+      "row": "Zeile",
+      "reason": "Grund",
+      "start": "Import starten"
+    },
+    "run": {
+      "working": "Import läuft im Hintergrund",
+      "leaveHint": "Sie können diese Seite verlassen. Der Fortschritt erscheint auch unter Downloads.",
+      "done": "Import abgeschlossen",
+      "failed": "Der Import wurde nicht abgeschlossen",
+      "saved_one": "{{formatted}} Lead gespeichert",
+      "saved_other": "{{formatted}} Leads gespeichert",
+      "rejected_one": "{{formatted}} Zeile abgelehnt",
+      "rejected_other": "{{formatted}} Zeilen abgelehnt",
+      "viewDashboard": "Zum Dashboard",
+      "another": "Weitere Datei importieren"
+    },
+    "connectors": {
+      "hint": "Quellen, die den Arbeitsbereich speisen können. Excel ist bereit, die anderen schließen über dieselbe Konnektor-Schnittstelle an.",
+      "ready": "Bereit",
+      "soon": "Geplant"
+    },
+    "history": {
+      "empty": "Noch keine Importe.",
+      "when": "Wann",
+      "source": "Quelle",
+      "file": "Datei",
+      "saved": "Gespeichert",
+      "rejected": "Abgelehnt"
+    }
+  },
+  "connectors": {
+    "jsonFile": "JSON-Datei (Beispieldatensatz)",
+    "excel": "Excel-Arbeitsmappe",
+    "csv": "CSV-Datei",
+    "restErp": "ERP-/DMS-REST-API"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "subtitle": "Passen Sie die App an Ihre Arbeitsweise an.",
+    "saved": "Einstellungen gespeichert.",
+    "save": "Speichern",
+    "scope": {
+      "device": "Dieses Gerät",
+      "account": "Alle"
+    },
+    "appearance": {
+      "title": "Darstellung",
+      "hint": "Design und Sprache werden nur auf diesem Gerät gespeichert.",
+      "language": "Sprache"
+    },
+    "currency": {
+      "title": "Währung",
+      "hint": "Beträge werden in Rupien erfasst. Wählen Sie eine andere Währung, um sie zum aktuellen Kurs umgerechnet zu sehen.",
+      "show": "Geld anzeigen in",
+      "base": "Die Daten werden in Rupien erfasst.",
+      "rate": "1 {{code}} = ₹{{rupees}}",
+      "noRate": "Derzeit ist kein Wechselkurs verfügbar, daher bleiben Beträge in Rupien.",
+      "live": "Live-Kurs vom {{date}}",
+      "manual": "Manueller Kurs",
+      "override": "Eigenen Kurs festlegen (₹ je 1 {{code}})",
+      "useLive": "Live-Kurs verwenden",
+      "names": {
+        "INR": "Indische Rupie",
+        "USD": "US-Dollar",
+        "EUR": "Euro",
+        "GBP": "Pfund Sterling",
+        "JPY": "Japanischer Yen",
+        "CNY": "Chinesischer Yuan",
+        "KRW": "Südkoreanischer Won",
+        "AED": "VAE-Dirham"
+      }
+    },
+    "analysis": {
+      "title": "Analyse",
+      "hint": "Diese Werte ändern die Zahlen, die alle sehen.",
+      "staleDays": "Ein Lead gilt nach (Tagen) als eingeschlafen",
+      "asOf": "Dieses Datum als heute behandeln",
+      "asOfHint": "Lassen Sie das Datum leer, um die letzte Aktivität in den Daten zu verwenden. Die Beispieldaten enden am 31. Dez. 2025, deshalb gilt dieser Tag als heute."
+    },
+    "data": {
+      "title": "Daten",
+      "hint": "Mit einem leeren Arbeitsbereich neu beginnen.",
+      "reset": "Alle Daten entfernen",
+      "confirm": "Dies löscht jeden Lead, jede Filiale und jeden Verkäufer. Das lässt sich nicht rückgängig machen.",
+      "yes": "Ja, alles löschen",
+      "cancel": "Abbrechen"
+    }
+  },
+  "leads": {
+    "title": "Leads",
+    "subtitle": "Jede Anfrage, durchsuchbar. Wählen Sie Zeilen oder alles, was passt, und exportieren Sie sie.",
+    "search": "Suche",
+    "searchHint": "Name, Telefon, Lead-ID oder Modell",
+    "allStatuses": "Alle Status",
+    "col": {
+      "customer": "Kunde",
+      "branch": "Filiale / Verkäufer",
+      "model": "Modell",
+      "status": "Status",
+      "created": "Erstellt",
+      "lastActivity": "Letzte Aktivität",
+      "value": "Wert"
+    },
+    "empty": "Keine passenden Leads",
+    "emptyHint": "Entfernen Sie einen Filter oder suchen Sie nach etwas anderem.",
+    "showing": "{{shown}} von {{total}} Leads angezeigt",
+    "selected_one": "{{formatted}} Lead ausgewählt",
+    "selected_other": "{{formatted}} Leads ausgewählt",
+    "exportSelected": "Auswahl exportieren",
+    "exportAll": "Alle Treffer exportieren",
+    "selectAllLoaded": "Alle geladenen Leads auswählen",
+    "selectRow": "{{name}} auswählen",
+    "loadedSelected_one": "{{count}} Lead auf dieser Seite ist ausgewählt.",
+    "loadedSelected_other": "Alle {{count}} geladenen Leads sind ausgewählt.",
+    "selectAllMatching": "Alle {{total}} passenden Leads auswählen",
+    "allMatchingSelected": "Alle {{total}} passenden Leads sind ausgewählt.",
+    "clear": "Auswahl aufheben",
+    "loadMore": "Mehr laden",
+    "end": "Das sind alle Leads für diese Filter."
+  },
+  "forecast": {
+    "title": "Prognose",
+    "subtitle": "Ausblick auf die 30 Tage nach dem {{date}}, aus den Lieferungen der letzten {{days}} Tage und dem, was jetzt offen ist.",
+    "kpi": {
+      "runRate": "Nächste 30 Tage im aktuellen Tempo",
+      "runRateHint": "basierend auf den letzten {{days}} Tagen",
+      "pipeline": "Offene Pipeline, gewichtet",
+      "pipelineHint": "von {{open}} offen",
+      "coverage": "Pipeline-Deckung",
+      "months_one": "{{n}} Monat",
+      "months_other": "{{n}} Monate",
+      "coverageHint": "des aktuellen Tempos, die die Pipeline füllen würde",
+      "target": "Monatsziel",
+      "targetHint": "Durchschnitt der letzten drei Monate"
+    },
+    "chart": {
+      "title": "Umsatz pro Monat und die nächsten 30 Tage",
+      "subtitle": "Volle Balken sind ausgelieferter Umsatz. Der helle Balken ist der Ausblick im aktuellen Tempo.",
+      "actual": "Ausgeliefert",
+      "outlook": "Ausblick",
+      "next": "Nächste 30 T."
+    },
+    "branches": {
+      "title": "Nach Filiale",
+      "branch": "Filiale",
+      "runRate": "Nächste 30 Tage",
+      "open": "Offene Pipeline",
+      "weighted": "Gewichtet",
+      "coverage": "Deckung",
+      "target": "Monatsziel",
+      "leads_one": "{{count}} Lead",
+      "leads_other": "{{count}} Leads",
+      "groupOdds": "Konzern-Quote"
+    },
+    "method": "Die gewichtete Pipeline gibt jedem offenen Lead den Anteil früherer Leads, die dieselbe Stufe erreichten und ausgeliefert wurden. Eine Filiale nutzt ihre eigene Historie, sobald 10 abgeschlossene Leads diese Stufe erreicht haben, sonst die des Konzerns (markiert als Konzern-Quote). Die Ziele in den Beispieldaten liegen weit über den tatsächlichen Verkäufen, lesen Sie Zielvergleiche daher mit Vorsicht.",
+    "whatIf": {
+      "title": "Was wäre, wenn…",
+      "subtitle": "Zwei Hebel, die der Händler selbst in der Hand hat. Bewegen Sie sie, um zu sehen, was jeder in 30 Tagen wert ist.",
+      "winBack": "Aus behebbaren Gründen verlorene Leads zurückgewinnen",
+      "lift": "Mehr der eingehenden Leads umwandeln (jetzt {{now}})",
+      "points": "Punkte",
+      "result": "Zusätzlicher Umsatz in 30 Tagen",
+      "split": "{{winBack}} aus zurückgewonnenen Leads, {{conversion}} aus höherer Konversion",
+      "share": "Das sind {{pct}} zusätzlich zum aktuellen Tempo.",
+      "assumptions": "Ein Szenario, keine Vorhersage. Zurückgewonnene Leads werden mit ihrem Auftragswert bewertet (Finanzierung nicht genehmigt, nach Nachfassung nicht erreichbar). Zusätzliche Konversionen werden mit dem durchschnittlichen Umsatz je ausgeliefertem Auto bewertet. Beides nutzt das Tempo des gesamten Datenzeitraums, auf 30 Tage umgerechnet."
+    }
+  }
+}

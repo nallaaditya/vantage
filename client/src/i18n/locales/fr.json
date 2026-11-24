@@ -1,0 +1,539 @@
+{
+  "brand": {
+    "tagline": "Intelligence concessionnaire"
+  },
+  "nav": {
+    "group": {
+      "intelligence": "Intelligence",
+      "analytics": "Analyses",
+      "data": "Données",
+      "settings": "Paramètres"
+    },
+    "actions": "Centre d’actions",
+    "assistant": "Assistant IA",
+    "overview": "Vue d’ensemble",
+    "branches": "Agences",
+    "reps": "Commerciaux",
+    "funnel": "Entonnoir",
+    "forecast": "Prévisions",
+    "leads": "Prospects",
+    "import": "Import",
+    "downloads": "Téléchargements",
+    "settings": "Paramètres",
+    "main": "Navigation principale"
+  },
+  "theme": {
+    "label": "Thème",
+    "auto": "Auto",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "page": {
+    "comingSoon": "Disponible dans une prochaine phase",
+    "comingSoonHint": "Cet écran fait partie du plan de construction et n’est pas encore disponible."
+  },
+  "errors": {
+    "INTERNAL_ERROR": "Un problème est survenu de notre côté. Veuillez réessayer.",
+    "VALIDATION_FAILED": "Certaines informations ne sont pas valides.",
+    "NOT_FOUND": "Nous n’avons pas trouvé ce que vous demandez.",
+    "RATE_LIMITED": "Trop de requêtes. Veuillez patienter un instant.",
+    "BAD_REQUEST": "La requête n’a pas pu être comprise.",
+    "NETWORK_ERROR": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+    "NO_DATA": "Il n’y a pas encore de données. Chargez un jeu de données pour commencer.",
+    "FORBIDDEN": "Vous n’avez pas l’autorisation de faire cela.",
+    "STORAGE_NOT_CONFIGURED": "Le stockage de fichiers n’est pas encore configuré sur ce serveur.",
+    "FILE_TOO_LARGE": "Ce fichier est trop volumineux. La limite est de 100 Mo.",
+    "UPLOAD_INCOMPLETE": "Le téléversement ne s’est pas terminé. Veuillez téléverser à nouveau le fichier.",
+    "FILE_UNREADABLE": "Nous n’avons pas pu lire ce fichier. Veuillez téléverser un fichier Excel (.xlsx) valide.",
+    "MAPPING_INVALID": "La correspondance des colonnes pose problème. Vérifiez les champs signalés.",
+    "JOB_NOT_READY": "Ce fichier n’est pas encore prêt.",
+    "UNSUPPORTED_FILE": "Veuillez choisir un fichier Excel (.xlsx)."
+  },
+  "health": {
+    "good": "Dans les clous",
+    "warn": "À surveiller",
+    "bad": "Agir maintenant",
+    "neutral": "Pas d’objectif"
+  },
+  "state": {
+    "errorTitle": "Chargement impossible",
+    "retry": "Réessayer",
+    "requestId": "ID de requête",
+    "loading": "Chargement",
+    "dismiss": "Fermer"
+  },
+  "headline": {
+    "branchLagging": "{{branch}} convertit {{conversion}} % de ses prospects contre {{groupConversion}} % pour le groupe : {{units}} voitures pour {{leads}} prospects.",
+    "behindTarget": "Le chiffre d’affaires atteint {{attainment}} % de l’objectif sur cette période.",
+    "onTrack": "L’activité est dans les clous. Aucun problème urgent sur cette période.",
+    "staleLeads_other": "{{count}} prospects ouverts se sont refroidis et demandent une relance.",
+    "staleLeads_one": "{{count}} prospect ouvert s’est refroidi et demande une relance."
+  },
+  "kpi": {
+    "revenue": "Chiffre d’affaires",
+    "units": "Voitures livrées",
+    "leads": "Nouveaux prospects",
+    "conversion": "Conversion",
+    "avgDays": "Jours avant livraison",
+    "pipeline": "Pipeline ouvert",
+    "atRisk": "Qui refroidissent",
+    "ofTarget": "{{pct}} de l’objectif de {{target}}",
+    "quietFor": "aucun contact depuis {{days}}+ jours",
+    "vsPrevious": "vs période précédente",
+    "leadsWon": "des nouveaux prospects livrés",
+    "leadsCount_other": "{{count}} prospects",
+    "leadsCount_one": "{{count}} prospect"
+  },
+  "filters": {
+    "period": "Période",
+    "presetAll": "Tout",
+    "preset30d": "30 derniers jours",
+    "preset90d": "90 derniers jours",
+    "presetMonth": "Ce mois-ci",
+    "presetCustom": "Personnalisée",
+    "from": "Du",
+    "to": "Au",
+    "branch": "Agence",
+    "allBranches": "Toutes les agences",
+    "source": "Source",
+    "allSources": "Toutes les sources",
+    "model": "Modèle",
+    "allModels": "Tous les modèles",
+    "asOf": "Données au {{date}}"
+  },
+  "source": {
+    "walk_in": "Visite en agence",
+    "website": "Site web",
+    "referral": "Recommandation",
+    "social_media": "Réseaux sociaux",
+    "phone_enquiry": "Demande par téléphone",
+    "auto_expo": "Salon auto"
+  },
+  "onboarding": {
+    "title": "Bienvenue dans {{brand}}",
+    "subtitle": "Trois étapes pour passer des données brutes aux décisions.",
+    "data": {
+      "title": "Données",
+      "body": "Connectez une source. Aujourd’hui, nous chargeons l’export fourni avec l’énoncé : 5 agences, 30 commerciaux et 510 prospects."
+    },
+    "analytics": {
+      "title": "Analyses",
+      "body": "Visualisez chiffre d’affaires, conversion et pipeline pour tout le groupe, chaque agence et chaque commercial."
+    },
+    "intelligence": {
+      "title": "Intelligence",
+      "body": "Obtenez la liste priorisée de ce qu’il faut corriger, avec les roupies en jeu."
+    },
+    "cta": "Charger les données du concessionnaire",
+    "loading": "Chargement des données…",
+    "hint": "Sans risque de répéter : un nouveau chargement met à jour les mêmes enregistrements."
+  },
+  "overview": {
+    "title": "Vue d’ensemble",
+    "comparing": "Comparé au {{from}} – {{to}}",
+    "trend": "Chiffre d’affaires par mois",
+    "trendSub": "Chiffre d’affaires livré par rapport à l’objectif",
+    "league": "Agences",
+    "leagueSub": "Sélectionnez une agence pour voir ses commerciaux, son entonnoir et ses actions",
+    "actions": "Ce qui demande de l’attention",
+    "actionsAll": "Voir toutes les actions",
+    "noActions": "Rien ne demande d’attention pour le moment.",
+    "revenue": "Chiffre d’affaires",
+    "target": "Objectif",
+    "empty": "Aucune donnée pour cette période.",
+    "table": {
+      "branch": "Agence",
+      "revenue": "CA",
+      "vsTarget": "vs objectif",
+      "cars": "Voitures",
+      "conversion": "Conversion",
+      "days": "Jours",
+      "stale": "Qui refroidissent"
+    }
+  },
+  "severity": {
+    "high": "Élevée",
+    "medium": "Moyenne",
+    "low": "Faible"
+  },
+  "insightCard": {
+    "atStake": "en jeu",
+    "viewBranch": "Ouvrir l’agence",
+    "viewRep": "Ouvrir le commercial",
+    "nextStep": "Prochaine étape"
+  },
+  "insights": {
+    "stale_leads": {
+      "summary": "Aucune activité depuis {{days}}+ jours à {{branch}}. Le plus ancien est silencieux depuis {{oldestDays}} jours.",
+      "action": "Demandez à {{rep}} de contacter ces clients dès aujourd’hui.",
+      "title_other": "{{count}} prospects qui refroidissent chez {{rep}}",
+      "title_one": "{{count}} prospect qui refroidit chez {{rep}}"
+    },
+    "overdue_deals": {
+      "summary": "Toujours pas livrées, jusqu’à {{maxOverdueDays}} jours de retard.",
+      "action": "Passez chaque affaire en revue avec le responsable d’agence et fixez une nouvelle date de clôture.",
+      "title_other": "{{count}} affaires au-delà de la clôture prévue à {{branch}}",
+      "title_one": "{{count}} affaire au-delà de la clôture prévue à {{branch}}"
+    },
+    "lagging_branch": {
+      "title": "{{branch}} convertit {{conversion}} % contre {{groupConversion}} %",
+      "summary": "{{units}} voitures pour {{leads}} prospects. Au taux du groupe, environ {{missedUnits}} de plus auraient été vendues.",
+      "action": "Passez en revue cette semaine la relance des prospects et les accords de financement avec le responsable d’agence."
+    },
+    "lagging_rep": {
+      "title": "{{rep}} convertit {{conversion}} % des prospects",
+      "summary": "{{branch}} : {{units}} voitures pour {{leads}} prospects, contre {{groupConversion}} % pour le groupe.",
+      "action": "Associez-le à un meilleur élément et analysez ensemble les affaires perdues."
+    },
+    "behind_target": {
+      "title": "Le chiffre d’affaires atteint {{attainment}} % de l’objectif",
+      "summary": "{{revenue}} livrés pour un objectif de {{target}}.",
+      "action": "Vérifiez que les objectifs correspondent à la capacité actuelle avant d’agir sur cet écart."
+    },
+    "fixable_losses": {
+      "summary": "Motif le plus fréquent : {{topReason}}.",
+      "action": "Convenez d’une solution avec l’agence : accord de financement plus rapide et règle de relance.",
+      "title_other": "{{count}} affaires perdues à {{branch}} pour des raisons corrigeables",
+      "title_one": "{{count}} affaire perdue à {{branch}} pour une raison corrigeable"
+    },
+    "delivery_delays": {
+      "title": "{{count}} livraisons sur {{total}} en retard ({{share}} %)",
+      "summary": "Cause principale : {{topReason}} ({{topReasonCount}} cas).",
+      "action": "Confirmez la date de livraison avec le client à la commande et résorbez les retards d’accessoires et de logistique."
+    }
+  },
+  "breadcrumb": {
+    "label": "Fil d’Ariane"
+  },
+  "branches": {
+    "title": "Agences",
+    "subtitle": "Comparez les agences, puis ouvrez-en une pour voir ses commerciaux, son entonnoir et ses actions.",
+    "reps": "Commerciaux de cette agence",
+    "repsSub": "Classés par chiffre d’affaires. Ouvrez un commercial pour ses propres chiffres.",
+    "funnel": "Où les prospects décrochent",
+    "actions": "Actions pour cette agence",
+    "notFound": "Cette agence est introuvable."
+  },
+  "reps": {
+    "title": "Commerciaux",
+    "subtitle": "Conseillers commerciaux classés par chiffre d’affaires.",
+    "all": "Tous les commerciaux",
+    "table": {
+      "rep": "Commercial",
+      "branch": "Agence",
+      "revenue": "CA",
+      "cars": "Voitures",
+      "leads": "Prospects",
+      "conversion": "Conversion",
+      "days": "Jours",
+      "stale": "Qui refroidissent"
+    },
+    "lagging": "En retard",
+    "notFound": "Ce commercial est introuvable.",
+    "noTarget": "Les objectifs sont fixés par agence, les commerciaux n’en ont donc pas.",
+    "actions": "Actions pour ce commercial"
+  },
+  "funnel": {
+    "title": "Entonnoir",
+    "subtitle": "Combien de prospects atteignent chaque étape, et pourquoi les autres sont perdus.",
+    "stages": "Prospects atteignant chaque étape",
+    "stagesSub": "Parmi les prospects créés sur cette période",
+    "lostReasons": "Pourquoi les prospects ont été perdus",
+    "lostReasonsSub": "Les raisons que le concessionnaire peut corriger sont mises en évidence",
+    "fixable": "Corrigeable",
+    "other": "Autre",
+    "reached": "Atteint",
+    "ofPrevious": "de l’étape précédente",
+    "lostFixable": "dont {{count}} pour des raisons que le concessionnaire peut corriger ({{value}})",
+    "empty": "Aucun prospect sur cette période.",
+    "stage": {
+      "new": "Nouveau prospect",
+      "contacted": "Contacté",
+      "test_drive": "Essai",
+      "negotiation": "Négociation",
+      "order_placed": "Commande passée",
+      "delivered": "Livré"
+    },
+    "lostTotal_other": "{{count}} prospects perdus, d’une valeur de {{value}}",
+    "lostTotal_one": "{{count}} prospect perdu, d’une valeur de {{value}}"
+  },
+  "actions": {
+    "title": "Centre d’actions",
+    "subtitle": "Ce qui demande de l’attention, classé par urgence et par roupies en jeu.",
+    "empty": "Rien ne demande d’attention pour cette vue.",
+    "summary_other": "{{count}} actions, les plus urgentes d’abord",
+    "summary_one": "{{count}} action"
+  },
+  "status": {
+    "new": "Nouveau",
+    "contacted": "Contacté",
+    "test_drive": "Essai",
+    "negotiation": "Négociation",
+    "order_placed": "Commande passée",
+    "delivered": "Livré",
+    "lost": "Perdu"
+  },
+  "downloads": {
+    "title": "Téléchargements",
+    "subtitle": "Les exports et les lignes rejetées des imports sont conservés ici 7 jours.",
+    "empty": "Rien ici pour l’instant",
+    "emptyHint": "Exportez des prospects ou lancez un import et les fichiers apparaîtront ici.",
+    "exportStarted": "Export lancé. Il apparaîtra dans Téléchargements.",
+    "type": {
+      "import_leads": "Import de prospects",
+      "export_leads": "Export de prospects"
+    },
+    "status": {
+      "queued": "En attente",
+      "running": "En cours",
+      "succeeded": "Terminé",
+      "failed": "Échec"
+    },
+    "progress_one": "{{count}} ligne traitée",
+    "progress_other": "{{count}} lignes traitées",
+    "importResult": "{{saved}} enregistrées, {{rejected}} rejetées",
+    "exportResult_one": "{{count}} prospect exporté",
+    "exportResult_other": "{{count}} prospects exportés",
+    "download": "Télécharger",
+    "downloadRejected": "Télécharger les lignes rejetées",
+    "delete": "Supprimer",
+    "expires": "disponible jusqu’au {{date}}",
+    "running_one": "{{count}} tâche en cours",
+    "running_other": "{{count}} tâches en cours"
+  },
+  "import": {
+    "title": "Import",
+    "subtitle": "Apportez vos propres données : téléversez un fichier Excel, faites correspondre ses colonnes et chargez les prospects.",
+    "tabsLabel": "Sections d’import",
+    "tabs": {
+      "upload": "Téléverser Excel",
+      "connectors": "Connecteurs",
+      "history": "Historique"
+    },
+    "back": "Retour",
+    "steps": {
+      "label": "Étapes de l’import",
+      "upload": "Téléverser",
+      "map": "Faire correspondre les colonnes",
+      "review": "Vérifier",
+      "run": "Importer"
+    },
+    "upload": {
+      "drop": "Déposez un fichier Excel ici",
+      "hint": "Excel (.xlsx) jusqu’à 100 Mo. Le fichier part par morceaux directement vers un stockage sécurisé : les gros fichiers ne posent pas de problème. Les agences et commerciaux du fichier doivent déjà exister.",
+      "choose": "Choisir un fichier",
+      "uploading": "Téléversement de {{name}}",
+      "reading": "Lecture du classeur"
+    },
+    "map": {
+      "title": "Quelle colonne contient quoi ?",
+      "hint": "Chaque colonne du tableur ne peut alimenter qu’un seul champ. Les noms et modèles peuvent réunir plusieurs colonnes en une.",
+      "sheet": "Feuille",
+      "column": "Colonne",
+      "none": "Ne pas importer",
+      "choose": "Choisir une colonne",
+      "addColumn": "Ajouter une autre colonne",
+      "remove": "Retirer {{column}}",
+      "separator": "Joindre avec",
+      "example": "p. ex.",
+      "required": "Obligatoire",
+      "missing": "Reste à associer : {{fields}}",
+      "next": "Vérifier les lignes"
+    },
+    "field": {
+      "id": "ID du prospect",
+      "customerName": "Nom du client",
+      "phone": "Téléphone",
+      "source": "Source",
+      "model": "Modèle",
+      "status": "Statut",
+      "repId": "ID du commercial",
+      "branchId": "ID de l’agence",
+      "createdAt": "Créé le",
+      "lastActivityAt": "Dernière activité",
+      "expectedCloseDate": "Clôture prévue",
+      "dealValue": "Valeur de l’affaire",
+      "lostReason": "Motif de perte",
+      "deliveryDate": "Date de livraison"
+    },
+    "hint": {
+      "status": "L’un de : new, contacted, test drive, negotiation, order placed, delivered, lost",
+      "datetime": "Une date. Le jour passe en premier, par exemple 31/12/2025.",
+      "date": "Une date. Le jour passe en premier, par exemple 31/12/2025.",
+      "money": "Un nombre. Le ₹ et les virgules sont acceptés."
+    },
+    "review": {
+      "summary": "{{ok}} des {{scanned}} premières lignes semblent correctes",
+      "rejected_one": "{{count}} ligne sera rejetée",
+      "rejected_other": "{{count}} lignes seront rejetées",
+      "note": "Seules les premières lignes sont vérifiées ici. Le fichier entier est vérifié pendant l’import, et les lignes rejetées reviennent dans un fichier Excel avec le motif de chacune.",
+      "problems": "Lignes qui seraient rejetées",
+      "willSave": "Lignes qui seront enregistrées",
+      "row": "Ligne",
+      "reason": "Pourquoi",
+      "start": "Lancer l’import"
+    },
+    "run": {
+      "working": "Import en arrière-plan",
+      "leaveHint": "Vous pouvez quitter cette page. La progression apparaît aussi dans Téléchargements.",
+      "done": "Import terminé",
+      "failed": "L’import ne s’est pas terminé",
+      "saved_one": "{{formatted}} prospect enregistré",
+      "saved_other": "{{formatted}} prospects enregistrés",
+      "rejected_one": "{{formatted}} ligne rejetée",
+      "rejected_other": "{{formatted}} lignes rejetées",
+      "viewDashboard": "Voir le tableau de bord",
+      "another": "Importer un autre fichier"
+    },
+    "connectors": {
+      "hint": "Sources pouvant alimenter l’espace de travail. Excel est prêt ; les autres se branchent via la même interface de connecteur.",
+      "ready": "Prêt",
+      "soon": "Prévu"
+    },
+    "history": {
+      "empty": "Aucun import pour l’instant.",
+      "when": "Quand",
+      "source": "Source",
+      "file": "Fichier",
+      "saved": "Enregistrées",
+      "rejected": "Rejetées"
+    }
+  },
+  "connectors": {
+    "jsonFile": "Fichier JSON (jeu de données exemple)",
+    "excel": "Classeur Excel",
+    "csv": "Fichier CSV",
+    "restErp": "API REST ERP / DMS"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Adaptez l’application à votre façon de travailler.",
+    "saved": "Paramètres enregistrés.",
+    "save": "Enregistrer",
+    "scope": {
+      "device": "Cet appareil",
+      "account": "Tout le monde"
+    },
+    "appearance": {
+      "title": "Apparence",
+      "hint": "Le thème et la langue sont mémorisés uniquement sur cet appareil.",
+      "language": "Langue"
+    },
+    "currency": {
+      "title": "Devise",
+      "hint": "Les montants sont enregistrés en roupies. Choisissez une autre devise pour les voir convertis au dernier taux.",
+      "show": "Afficher les montants en",
+      "base": "Les données sont enregistrées en roupies.",
+      "rate": "1 {{code}} = ₹{{rupees}}",
+      "noRate": "Aucun taux de change n’est disponible pour le moment, les montants restent donc en roupies.",
+      "live": "taux en direct du {{date}}",
+      "manual": "Taux manuel",
+      "override": "Définir votre propre taux (₹ pour 1 {{code}})",
+      "useLive": "Utiliser le taux en direct",
+      "names": {
+        "INR": "Roupie indienne",
+        "USD": "Dollar américain",
+        "EUR": "Euro",
+        "GBP": "Livre sterling",
+        "JPY": "Yen japonais",
+        "CNY": "Yuan chinois",
+        "KRW": "Won sud-coréen",
+        "AED": "Dirham des Émirats"
+      }
+    },
+    "analysis": {
+      "title": "Analyse",
+      "hint": "Ces réglages modifient les chiffres que tout le monde voit.",
+      "staleDays": "Un prospect est refroidi après (jours)",
+      "asOf": "Considérer cette date comme aujourd’hui",
+      "asOfHint": "Laissez la date vide pour utiliser la dernière activité des données. Les données d’exemple s’arrêtent le 31 déc. 2025, c’est pourquoi ce jour compte comme aujourd’hui."
+    },
+    "data": {
+      "title": "Données",
+      "hint": "Repartir d’un espace de travail vide.",
+      "reset": "Supprimer toutes les données",
+      "confirm": "Cela supprime tous les prospects, agences et commerciaux. Impossible d’annuler.",
+      "yes": "Oui, tout supprimer",
+      "cancel": "Annuler"
+    }
+  },
+  "leads": {
+    "title": "Prospects",
+    "subtitle": "Chaque demande, avec recherche. Choisissez des lignes ou tout ce qui correspond et exportez-les.",
+    "search": "Rechercher",
+    "searchHint": "Nom, téléphone, ID de prospect ou modèle",
+    "allStatuses": "Tous les statuts",
+    "col": {
+      "customer": "Client",
+      "branch": "Agence / commercial",
+      "model": "Modèle",
+      "status": "Statut",
+      "created": "Créé",
+      "lastActivity": "Dernière activité",
+      "value": "Valeur"
+    },
+    "empty": "Aucun prospect ne correspond",
+    "emptyHint": "Essayez de retirer un filtre ou de chercher autre chose.",
+    "showing": "{{shown}} prospects affichés sur {{total}}",
+    "selected_one": "{{formatted}} prospect sélectionné",
+    "selected_other": "{{formatted}} prospects sélectionnés",
+    "exportSelected": "Exporter la sélection",
+    "exportAll": "Exporter tout ce qui correspond",
+    "selectAllLoaded": "Sélectionner tous les prospects chargés",
+    "selectRow": "Sélectionner {{name}}",
+    "loadedSelected_one": "{{count}} prospect de cette page est sélectionné.",
+    "loadedSelected_other": "Les {{count}} prospects chargés sont tous sélectionnés.",
+    "selectAllMatching": "Sélectionner les {{total}} prospects correspondants",
+    "allMatchingSelected": "Les {{total}} prospects correspondants sont tous sélectionnés.",
+    "clear": "Effacer la sélection",
+    "loadMore": "Charger plus",
+    "end": "Voilà tous les prospects pour ces filtres."
+  },
+  "forecast": {
+    "title": "Prévisions",
+    "subtitle": "Perspectives pour les 30 jours après le {{date}}, d’après les livraisons des {{days}} derniers jours et ce qui est ouvert maintenant.",
+    "kpi": {
+      "runRate": "30 prochains jours au rythme actuel",
+      "runRateHint": "d’après les {{days}} derniers jours",
+      "pipeline": "Pipeline ouvert, pondéré",
+      "pipelineHint": "sur {{open}} ouverts",
+      "coverage": "Couverture du pipeline",
+      "months_one": "{{n}} mois",
+      "months_other": "{{n}} mois",
+      "coverageHint": "du rythme actuel que le pipeline couvrirait",
+      "target": "Objectif mensuel",
+      "targetHint": "moyenne des trois derniers mois"
+    },
+    "chart": {
+      "title": "Chiffre d’affaires par mois et 30 prochains jours",
+      "subtitle": "Les barres pleines sont le chiffre d’affaires livré. La barre claire est la perspective au rythme actuel.",
+      "actual": "Livré",
+      "outlook": "Perspective",
+      "next": "30 j suivants"
+    },
+    "branches": {
+      "title": "Par agence",
+      "branch": "Agence",
+      "runRate": "30 prochains jours",
+      "open": "Pipeline ouvert",
+      "weighted": "Pondéré",
+      "coverage": "Couverture",
+      "target": "Objectif mensuel",
+      "leads_one": "{{count}} prospect",
+      "leads_other": "{{count}} prospects",
+      "groupOdds": "Taux du groupe"
+    },
+    "method": "Le pipeline pondéré attribue à chaque prospect ouvert la part des prospects passés qui ont atteint la même étape et abouti à une livraison. Une agence utilise son propre historique dès que 10 prospects clos ont atteint cette étape, sinon celui du groupe (signalé Taux du groupe). Les objectifs des données d’exemple sont très supérieurs aux ventes réelles : lisez les comparaisons avec l’objectif avec prudence.",
+    "whatIf": {
+      "title": "Et si…",
+      "subtitle": "Deux leviers que le concessionnaire maîtrise. Déplacez-les pour voir ce que chacun vaut sur 30 jours.",
+      "winBack": "Récupérer les prospects perdus pour des raisons corrigeables",
+      "lift": "Convertir davantage de prospects entrants (actuellement {{now}})",
+      "points": "points",
+      "result": "Chiffre d’affaires supplémentaire sur 30 jours",
+      "split": "{{winBack}} grâce aux prospects récupérés, {{conversion}} grâce à une meilleure conversion",
+      "share": "Soit {{pct}} de plus que le rythme actuel.",
+      "assumptions": "Un scénario, pas une prédiction. Les prospects récupérés sont valorisés à la valeur de leur affaire (financement refusé, sans réponse après relance). Les conversions supplémentaires sont valorisées au chiffre d’affaires moyen par voiture livrée. Les deux utilisent le rythme de toute la période de données, ramené à 30 jours."
+    }
+  }
+}

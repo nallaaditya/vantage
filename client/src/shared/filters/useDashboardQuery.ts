@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useMeta } from '../api/hooks';
+import { useMeta, useSettings } from '../api/hooks';
+import { DEFAULT_STALE_DAYS } from '@/config/metrics';
 import {
     ApiParams,
     FILTER_KEYS,
@@ -20,6 +21,8 @@ import {
 export function useDashboardQuery(scope: { branchId?: string; repId?: string } = {}) {
     const [search, setSearch] = useSearchParams();
     const meta = useMeta();
+    const settings = useSettings();
+    const { asOf, staleDays } = settings.data ?? { asOf: null, staleDays: DEFAULT_STALE_DAYS };
 
     const filters = useMemo<Filters>(() => {
         const f = filtersFromSearch(search);
@@ -38,15 +41,27 @@ export function useDashboardQuery(scope: { branchId?: string; repId?: string } =
         [search, setSearch],
     );
 
+    // Settings can move "today" earlier than the latest data, and change what counts as a stale lead
     const bounds = useMemo(
-        () => ({ minDate: meta.data?.minDate ?? null, asOf: meta.data?.asOf ?? null }),
-        [meta.data],
+        () => ({ minDate: meta.data?.minDate ?? null, asOf: asOf ?? meta.data?.asOf ?? null }),
+        [meta.data, asOf],
     );
 
     const params = useMemo<ApiParams>(
-        () => toApiParams(filters, bounds, { repId: scope.repId }),
-        [filters, bounds, scope.repId],
+        () => ({
+            ...toApiParams(filters, bounds, { repId: scope.repId }),
+            asOf: asOf ?? undefined,
+            staleDays: staleDays === DEFAULT_STALE_DAYS ? undefined : String(staleDays),
+        }),
+        [filters, bounds, scope.repId, asOf, staleDays],
     );
 
-    return { filters, setFilters, params, meta, bounds, ready: meta.isSuccess };
+    return {
+        filters,
+        setFilters,
+        params,
+        meta,
+        bounds,
+        ready: meta.isSuccess && settings.isSuccess,
+    };
 }
