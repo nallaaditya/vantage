@@ -71,70 +71,107 @@ export function AssistantPage() {
     };
 
     return (
-        <div className="flex max-w-3xl flex-col gap-4">
+        <div className="flex flex-col gap-4">
             <div>
                 <h1 className="text-xl font-semibold">{t('ai.title')}</h1>
                 <p className="text-muted">{t('ai.subtitle')}</p>
             </div>
 
-            {messages.length === 0 && (
-                <div className="flex flex-col gap-2">
-                    <p className="text-sm font-medium text-muted">{t('ai.try')}</p>
-                    <div className="flex flex-wrap gap-2">
-                        {SUGGESTIONS.map((s) => (
-                            <Button key={s} onClick={() => send(t(`ai.suggest.${s}`))}>
-                                <Sparkles size={14} aria-hidden />
-                                {t(`ai.suggest.${s}`)}
-                            </Button>
+            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
+                <section className="flex min-h-[26rem] flex-col rounded-md border border-line bg-surface xl:h-[calc(100dvh-12rem)]">
+                    <ul
+                        className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4"
+                        aria-live="polite"
+                    >
+                        {messages.length === 0 && !ask.isPending && (
+                            <li className="m-auto flex max-w-md flex-col items-center gap-2 py-8 text-center">
+                                <div className="grid h-12 w-12 place-items-center rounded-lg bg-accent-soft text-accent">
+                                    <Bot size={22} aria-hidden />
+                                </div>
+                                <p className="text-muted">{t('ai.empty')}</p>
+                            </li>
+                        )}
+                        {messages.map((m) => (
+                            <li
+                                key={m.id}
+                                className={m.role === 'user' ? 'flex justify-end' : 'flex'}
+                            >
+                                <div
+                                    className={`flex flex-col gap-2 rounded-md border border-line p-4 ${
+                                        m.role === 'user'
+                                            ? 'max-w-[85%] bg-accent-soft'
+                                            : 'w-full bg-surface'
+                                    }`}
+                                >
+                                    {m.role === 'user' ? (
+                                        <p>{m.text}</p>
+                                    ) : (
+                                        <RichText text={m.text} />
+                                    )}
+                                    {m.answer && <AnswerNote answer={m.answer} />}
+                                </div>
+                            </li>
                         ))}
-                    </div>
-                </div>
-            )}
+                        {ask.isPending && (
+                            <li role="status" aria-label={t('ai.thinking')}>
+                                <div className="flex w-full flex-col gap-2 rounded-md border border-line p-4">
+                                    <Skeleton className="h-4 w-2/3" />
+                                    <Skeleton className="h-4 w-1/2" />
+                                    <Skeleton className="h-4 w-3/5" />
+                                </div>
+                            </li>
+                        )}
+                        <div ref={end} />
+                    </ul>
 
-            <ul className="flex flex-col gap-3" aria-live="polite">
-                {messages.map((m) => (
-                    <li key={m.id} className={m.role === 'user' ? 'flex justify-end' : ''}>
-                        <Card
-                            className={`flex max-w-[90%] flex-col gap-2 ${m.role === 'user' ? 'bg-accent-soft' : ''}`}
+                    <form onSubmit={onSubmit} className="flex gap-2 border-t border-line p-3">
+                        <input
+                            value={draft}
+                            onChange={(e) => setDraft(e.target.value)}
+                            maxLength={500}
+                            placeholder={t('ai.placeholder')}
+                            aria-label={t('ai.placeholder')}
+                            className="h-10 min-w-0 flex-1 rounded-md border border-line bg-surface px-3 text-fg"
+                        />
+                        <Button
+                            type="submit"
+                            variant="primary"
+                            className="h-10"
+                            disabled={!draft.trim()}
+                            loading={ask.isPending}
+                            aria-label={t('ai.send')}
                         >
-                            {m.role === 'user' ? <p>{m.text}</p> : <RichText text={m.text} />}
-                            {m.answer && <AnswerNote answer={m.answer} />}
-                        </Card>
-                    </li>
-                ))}
-                {ask.isPending && (
-                    <li role="status" aria-label={t('ai.thinking')}>
-                        <Card className="flex max-w-[90%] flex-col gap-2">
-                            <Skeleton className="h-4 w-64" />
-                            <Skeleton className="h-4 w-48" />
-                        </Card>
-                    </li>
-                )}
-            </ul>
-            <div ref={end} />
+                            <Send size={16} aria-hidden />
+                            <span className="hidden sm:inline">{t('ai.send')}</span>
+                        </Button>
+                    </form>
+                </section>
 
-            <form onSubmit={onSubmit} className="sticky bottom-0 flex gap-2 bg-bg pb-2 pt-1">
-                <input
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    maxLength={500}
-                    placeholder={t('ai.placeholder')}
-                    aria-label={t('ai.placeholder')}
-                    className="h-10 min-w-0 flex-1 rounded-md border border-line bg-surface px-3 text-fg"
-                />
-                <Button
-                    type="submit"
-                    variant="primary"
-                    className="h-10"
-                    disabled={!draft.trim()}
-                    loading={ask.isPending}
-                    aria-label={t('ai.send')}
-                >
-                    <Send size={16} aria-hidden />
-                    <span className="hidden sm:inline">{t('ai.send')}</span>
-                </Button>
-            </form>
-            <p className="text-xs text-muted">{t('ai.disclaimer')}</p>
+                <aside className="order-first flex flex-col gap-4 xl:order-last">
+                    <Card className="flex flex-col gap-2">
+                        <p className="text-sm font-semibold">{t('ai.try')}</p>
+                        <div className="flex flex-col gap-2">
+                            {SUGGESTIONS.map((s) => (
+                                <button
+                                    key={s}
+                                    type="button"
+                                    disabled={ask.isPending}
+                                    onClick={() => send(t(`ai.suggest.${s}`))}
+                                    className="flex items-start gap-2 rounded-md border border-line bg-surface px-3 py-2 text-left text-sm hover:bg-surface-2 disabled:opacity-50"
+                                >
+                                    <Sparkles
+                                        size={14}
+                                        aria-hidden
+                                        className="mt-0.5 shrink-0 text-accent"
+                                    />
+                                    {t(`ai.suggest.${s}`)}
+                                </button>
+                            ))}
+                        </div>
+                    </Card>
+                    <p className="text-xs text-muted">{t('ai.disclaimer')}</p>
+                </aside>
+            </div>
         </div>
     );
 }

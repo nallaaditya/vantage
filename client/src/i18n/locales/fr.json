@@ -670,7 +670,8 @@
       "hint": "Une courte lecture des chiffres de cette page, avec l’action à mener cette semaine."
     },
     "subtitle": "Poser des questions sur la concession en langage courant. Les réponses n'utilisent que les chiffres déjà calculés par l'application.",
-    "placeholder": "Poser une question sur les données"
+    "placeholder": "Poser une question sur les données",
+    "empty": "Poser des questions sur les succursales, les conseillers, les pertes ou le pipeline. Les réponses n'utilisent que des chiffres déjà calculés par l'application."
   },
   "insightType": {
     "stale_leads": "Leads qui refroidissent",

@@ -670,7 +670,8 @@
       "generate": "Write a summary",
       "again": "Write again",
       "hint": "A short read of the numbers on this page, with the one thing to do this week."
-    }
+    },
+    "empty": "Ask about branches, sales executives, losses or the pipeline. Answers use only figures already calculated in this application."
   },
   "insightType": {
     "stale_leads": "Going-cold leads",

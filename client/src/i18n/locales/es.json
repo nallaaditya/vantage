@@ -670,7 +670,8 @@
       "hint": "Una lectura breve de las cifras de esta página, con lo único que hacer esta semana."
     },
     "subtitle": "Preguntar sobre el concesionario con palabras sencillas. Las respuestas usan solo las cifras que la aplicación ya calcula.",
-    "placeholder": "Hacer una pregunta sobre los datos"
+    "placeholder": "Hacer una pregunta sobre los datos",
+    "empty": "Preguntar sobre sucursales, asesores, pérdidas o el pipeline. Las respuestas usan solo cifras ya calculadas por la aplicación."
   },
   "insightType": {
     "stale_leads": "Leads que se enfrían",

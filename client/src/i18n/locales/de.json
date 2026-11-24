@@ -670,7 +670,8 @@
       "hint": "Ein kurzer Blick auf die Zahlen dieser Seite, mit der einen Aufgabe für diese Woche."
     },
     "subtitle": "Fragen zum Autohaus in einfachen Worten stellen. Antworten nutzen nur Zahlen, die die Anwendung bereits berechnet hat.",
-    "placeholder": "Frage zu den Daten stellen"
+    "placeholder": "Frage zu den Daten stellen",
+    "empty": "Fragen zu Filialen, Beratern, Verlusten oder Pipeline stellen. Antworten nutzen nur bereits berechnete Zahlen dieser Anwendung."
   },
   "insightType": {
     "stale_leads": "Erkaltende Leads",
