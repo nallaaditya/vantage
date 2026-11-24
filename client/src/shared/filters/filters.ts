@@ -56,6 +56,9 @@ export function toApiParams(f: Filters, bounds: Bounds, scope: { repId?: string 
     };
 }
 
+/** URL keys owned by the filters */
+export const FILTER_KEYS = ['range', 'from', 'to', 'branch', 'source', 'model'] as const;
+
 const PRESETS = new Set<string>(Object.values(RangePreset));
 
 /** URL <-> filters. Keeping filters in the address makes any view linkable. */

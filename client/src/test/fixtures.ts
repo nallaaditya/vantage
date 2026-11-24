@@ -1,4 +1,4 @@
-import type { Insights, Meta, Overview, WorkspaceStatus } from '@/shared/api/types';
+import type { Funnel, Insights, Meta, Overview, Reps, WorkspaceStatus } from '@/shared/api/types';
 
 export const status = (hasData: boolean): WorkspaceStatus => ({
     hasData,
@@ -96,4 +96,51 @@ export const insights: Insights = {
             },
         },
     ],
+};
+
+export const reps: Reps = {
+    range: overview.range,
+    asOf: '2025-12-31',
+    groupConversion: 0.3137,
+    items: [
+        {
+            id: 'SR16',
+            name: 'Venkat Mishra',
+            branchId: 'B3',
+            branchName: 'Lakeside Toyota',
+            leads: 22,
+            units: 1,
+            revenue: 1_010_000,
+            conversion: 0.046,
+            avgDaysToDeliver: 19,
+            openCount: 2,
+            openValue: 2_000_000,
+            staleCount: 1,
+            staleValue: 980_000,
+        },
+    ],
+};
+
+export const funnel: Funnel = {
+    range: overview.range,
+    stages: [
+        { status: 'new', reached: 79, shareOfStart: 1, conversionFromPrevious: null, dropped: 0 },
+        {
+            status: 'contacted',
+            reached: 40,
+            shareOfStart: 0.5,
+            conversionFromPrevious: 0.5,
+            dropped: 39,
+        },
+    ],
+    lost: {
+        total: 69,
+        value: 173_000_000,
+        fixable: { count: 19, value: 45_000_000 },
+        byStage: [{ status: 'new', count: 39 }],
+        byReason: [
+            { reason: 'Financing not approved', count: 10, value: 20_000_000, fixable: true },
+        ],
+        byStageReason: [{ status: 'new', reason: 'Financing not approved', count: 10 }],
+    },
 };

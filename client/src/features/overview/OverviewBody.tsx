@@ -1,7 +1,7 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useChartTheme } from '@/design-system/charts/chartTheme';
 import { ChartCard } from '@/design-system/charts/ChartCard';
 import { Card, CardHeader } from '@/design-system/components/Card';
@@ -11,6 +11,7 @@ import { FilterBar } from '@/features/filters/FilterBar';
 import { InsightCard } from '@/features/insights/InsightCard';
 import { useInsights, useOverview } from '@/shared/api/hooks';
 import { formatDate } from '@/shared/format';
+import { filtersToSearch } from '@/shared/filters/filters';
 import { formatParams } from '@/shared/labels';
 import type { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
 import { BranchLeague } from './BranchLeague';
@@ -33,7 +34,6 @@ export function OverviewBody({
     hideBranchFilter = false,
 }: OverviewBodyProps) {
     const { t } = useTranslation();
-    const { search } = useLocation();
     const theme = useChartTheme();
     const overview = useOverview(query.params, query.ready);
     const insights = useInsights(query.params, 3, query.ready);
@@ -80,7 +80,7 @@ export function OverviewBody({
                         <ActionPreview
                             insights={insights.data?.items}
                             loading={insights.isPending}
-                            search={search}
+                            search={`?${filtersToSearch(query.filters)}`}
                         />
                     </div>
                     {showLeague && (

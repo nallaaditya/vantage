@@ -1,7 +1,14 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMeta } from '../api/hooks';
-import { ApiParams, Filters, filtersFromSearch, filtersToSearch, toApiParams } from './filters';
+import {
+    ApiParams,
+    FILTER_KEYS,
+    Filters,
+    filtersFromSearch,
+    filtersToSearch,
+    toApiParams,
+} from './filters';
 
 /**
  * Shared by every dashboard screen: the filters from the address bar, the date bounds of the data,
@@ -21,9 +28,12 @@ export function useDashboardQuery(scope: { branchId?: string; repId?: string } =
 
     const setFilters = useCallback(
         (patch: Partial<Filters>) => {
-            setSearch(filtersToSearch({ ...filtersFromSearch(search), ...patch }), {
-                replace: true,
-            });
+            const next = filtersToSearch({ ...filtersFromSearch(search), ...patch });
+            // keep any other parameters in the address; only the filter keys are replaced
+            const merged = new URLSearchParams(search);
+            for (const k of FILTER_KEYS) merged.delete(k);
+            next.forEach((v, k) => merged.set(k, v));
+            setSearch(merged, { replace: true });
         },
         [search, setSearch],
     );

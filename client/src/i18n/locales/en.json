@@ -57,8 +57,9 @@
   "headline": {
     "branchLagging": "{{branch}} converts {{conversion}}% of its leads against {{groupConversion}}% for the group: {{units}} cars from {{leads}} leads.",
     "behindTarget": "Revenue is at {{attainment}}% of target for this period.",
-    "staleLeads": "{{count}} open leads have gone quiet and need a follow-up.",
-    "onTrack": "The business is on track. No urgent issues in this period."
+    "onTrack": "The business is on track. No urgent issues in this period.",
+    "staleLeads_other": "{{count}} open leads have gone quiet and need a follow-up.",
+    "staleLeads_one": "{{count}} open lead has gone quiet and needs a follow-up."
   },
   "kpi": {
     "revenue": "Revenue",
@@ -69,10 +70,11 @@
     "pipeline": "Open pipeline",
     "atRisk": "Going cold",
     "ofTarget": "{{pct}} of {{target}} target",
-    "leadsCount": "{{count}} leads",
     "quietFor": "no contact in {{days}}+ days",
     "vsPrevious": "vs previous period",
-    "leadsWon": "of new leads delivered"
+    "leadsWon": "of new leads delivered",
+    "leadsCount_other": "{{count}} leads",
+    "leadsCount_one": "{{count}} lead"
   },
   "filters": {
     "period": "Period",
@@ -154,14 +156,16 @@
   },
   "insights": {
     "stale_leads": {
-      "title": "{{count}} leads going cold with {{rep}}",
       "summary": "No activity for {{days}}+ days in {{branch}}. The oldest has been quiet for {{oldestDays}} days.",
-      "action": "Ask {{rep}} to contact these customers today."
+      "action": "Ask {{rep}} to contact these customers today.",
+      "title_other": "{{count}} leads going cold with {{rep}}",
+      "title_one": "{{count}} lead going cold with {{rep}}"
     },
     "overdue_deals": {
-      "title": "{{count}} deals past their expected close in {{branch}}",
       "summary": "Still not delivered, up to {{maxOverdueDays}} days overdue.",
-      "action": "Review each deal with the branch manager and set a new close date."
+      "action": "Review each deal with the branch manager and set a new close date.",
+      "title_other": "{{count}} deals past their expected close in {{branch}}",
+      "title_one": "{{count}} deal past its expected close in {{branch}}"
     },
     "lagging_branch": {
       "title": "{{branch}} converts {{conversion}}% against {{groupConversion}}%",
@@ -179,14 +183,77 @@
       "action": "Check that targets match current capacity before acting on this gap."
     },
     "fixable_losses": {
-      "title": "{{count}} deals lost in {{branch}} for reasons we can fix",
       "summary": "Most common: {{topReason}}.",
-      "action": "Agree a fix with the branch: faster finance approval and a rule for follow-up."
+      "action": "Agree a fix with the branch: faster finance approval and a rule for follow-up.",
+      "title_other": "{{count}} deals lost in {{branch}} for reasons we can fix",
+      "title_one": "{{count}} deal lost in {{branch}} for a reason we can fix"
     },
     "delivery_delays": {
       "title": "{{count}} of {{total}} deliveries ran late ({{share}}%)",
       "summary": "Main cause: {{topReason}} ({{topReasonCount}} cases).",
       "action": "Confirm delivery dates with customers at order time and clear accessory and logistics backlogs."
     }
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "branches": {
+    "title": "Branches",
+    "subtitle": "Compare branches, then open one to see its reps, funnel and actions.",
+    "reps": "Reps in this branch",
+    "repsSub": "Ranked by revenue. Open a rep for their own numbers.",
+    "funnel": "Where leads drop out",
+    "actions": "Actions for this branch",
+    "notFound": "This branch was not found."
+  },
+  "reps": {
+    "title": "Reps",
+    "subtitle": "Sales officers ranked by revenue.",
+    "all": "All reps",
+    "table": {
+      "rep": "Rep",
+      "branch": "Branch",
+      "revenue": "Revenue",
+      "cars": "Cars",
+      "leads": "Leads",
+      "conversion": "Conversion",
+      "days": "Days",
+      "stale": "Going cold"
+    },
+    "lagging": "Lagging",
+    "notFound": "This rep was not found.",
+    "noTarget": "Targets are set per branch, so reps show no target.",
+    "actions": "Actions for this rep"
+  },
+  "funnel": {
+    "title": "Funnel",
+    "subtitle": "How many leads reach each stage, and why the rest are lost.",
+    "stages": "Leads reaching each stage",
+    "stagesSub": "Of the leads created in this period",
+    "lostReasons": "Why leads were lost",
+    "lostReasonsSub": "Reasons the dealership can fix are highlighted",
+    "fixable": "Fixable",
+    "other": "Other",
+    "reached": "Reached",
+    "ofPrevious": "of the previous stage",
+    "lostFixable": "{{count}} of them for reasons the dealership can fix ({{value}})",
+    "empty": "No leads in this period.",
+    "stage": {
+      "new": "New lead",
+      "contacted": "Contacted",
+      "test_drive": "Test drive",
+      "negotiation": "Negotiation",
+      "order_placed": "Order placed",
+      "delivered": "Delivered"
+    },
+    "lostTotal_other": "{{count}} leads lost, worth {{value}}",
+    "lostTotal_one": "{{count}} lead lost, worth {{value}}"
+  },
+  "actions": {
+    "title": "Action Center",
+    "subtitle": "What needs attention, ranked by urgency and rupees at stake.",
+    "empty": "Nothing needs attention for this view.",
+    "summary_other": "{{count}} actions, most urgent first",
+    "summary_one": "{{count}} action"
   }
 }

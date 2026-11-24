@@ -15,7 +15,8 @@ export function formatParams(
 ): Record<string, string | number> {
     const out: Record<string, string | number> = {};
     for (const [k, v] of Object.entries(params)) {
-        if (typeof v !== 'number') out[k] = v;
+        // `count` stays a number so i18next can pick the singular or plural sentence
+        if (typeof v !== 'number' || k === 'count') out[k] = v;
         else out[k] = MONEY_PARAMS.has(k) ? formatMoney(v) : formatNumber(v, 1, true);
     }
     return out;
