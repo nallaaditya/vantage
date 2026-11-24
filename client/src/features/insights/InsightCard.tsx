@@ -38,6 +38,20 @@ export function InsightCard({ insight, compact = false }: { insight: Insight; co
             </div>
             <h3 className="text-base font-semibold">{t(`${key}.title`, params)}</h3>
             {!compact && <p className="text-sm text-muted">{t(`${key}.summary`, params)}</p>}
+            {!compact && (
+                <dl className="grid grid-cols-2 gap-2 rounded-md bg-surface-2 p-2 text-sm">
+                    <div>
+                        <dt className="text-xs text-muted">{t('insightCard.owner')}</dt>
+                        <dd className="font-medium">
+                            {insight.owner.name ?? t('insightCard.ownerTeam')}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt className="text-xs text-muted">{t('insightCard.recoverable')}</dt>
+                        <dd className="font-medium">{formatMoney(insight.recoverable)}</dd>
+                    </div>
+                </dl>
+            )}
             <p className="text-sm">
                 <span className="font-medium">{t('insightCard.nextStep')}: </span>
                 {t(`${key}.action`, params)}
