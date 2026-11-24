@@ -7,6 +7,7 @@ import { APP_ENV, AppEnv } from './config/env';
 import { DatabaseModule } from './core/database/database.module';
 import { StorageModule } from './core/storage/storage.module';
 import { AllExceptionsFilter } from './core/http/all-exceptions.filter';
+import { AiModule } from './modules/ai/ai.module';
 import { CurrencyModule } from './modules/currency/currency.module';
 import { ExportsModule } from './modules/exports/exports.module';
 import { FilesModule } from './modules/files/files.module';
@@ -47,6 +48,7 @@ import { SettingsModule } from './modules/settings/settings.module';
         SettingsModule,
         CurrencyModule,
         ForecastModule,
+        AiModule,
         IngestModule,
         MetricsModule,
         InsightsModule,

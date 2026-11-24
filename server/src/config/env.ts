@@ -37,6 +37,11 @@ export const envSchema = z.object({
     AI_PROVIDER: z.enum(['groq', 'gemini']).default('groq'),
     GROQ_API_KEY: z.string().optional(),
     GEMINI_API_KEY: z.string().optional(),
+    GROQ_MODEL: z.string().default('llama-3.3-70b-versatile'),
+    GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+    AI_TIMEOUT_MS: z.coerce.number().int().min(1000).default(25_000),
+    /** Requests to the AI endpoints per minute, all users together, to protect the free-tier quota */
+    AI_RATE_LIMIT_PER_MIN: z.coerce.number().int().min(1).default(20),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
