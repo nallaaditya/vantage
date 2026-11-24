@@ -19,6 +19,7 @@ import { InsightsModule } from './modules/insights/insights.module';
 import { JobsModule } from './modules/jobs/jobs.module';
 import { LeadsModule } from './modules/leads/leads.module';
 import { MetricsModule } from './modules/metrics/metrics.module';
+import { ReportsModule } from './modules/reports/reports.module';
 import { SettingsModule } from './modules/settings/settings.module';
 
 @Module({
@@ -46,6 +47,7 @@ import { SettingsModule } from './modules/settings/settings.module';
         LeadsModule,
         ExportsModule,
         SettingsModule,
+        ReportsModule,
         CurrencyModule,
         ForecastModule,
         AiModule,
