@@ -2,6 +2,13 @@
 
 This is the story of how Vantage was built: what it set out to do, why each choice was made, how it grew phase by phase, what the data showed along the way, and where it goes next.
 
+**Reading guide**
+
+- What was built and why: sections 1 to 5
+- Key product decisions and tradeoffs: sections 6, 7, 8 and 11
+- Interesting patterns in the data: section 9
+- What comes next with more time: section 12
+
 ## 1. Where it started
 
 The brief supplied a dealership group's leads and asked for a real-time dealer dashboard. The first question was who would open it. The answer was a CEO with about a minute and three questions: **what is healthy, what is not, and what to do about it.**
@@ -59,7 +66,7 @@ flowchart TB
     S["Settings<br/>rules, colours, layout"] -.-> O
 ```
 
-## 3. How it grew, phase by phase
+## 3. What was built and why: phase by phase
 
 The build ran in phases, each on its own branch and merged by pull request, so every step can be reviewed on its own. This is the order, with the reasoning at each step.
 
@@ -195,7 +202,7 @@ Free-text SQL would be more powerful. It stays held back until a read-only datab
 | Import        | Excel upload, column mapping, dry run, background job, rejected rows returned with reasons                                                                                                                 |
 | Settings      | Theme, language (8), display currency with live rates, stale-lead threshold, as-of date, business rules, status names and colours, Overview layout                                                         |
 
-## 6. Decisions that make the numbers trustworthy
+## 6. Key product decisions and tradeoffs: trustworthy numbers
 
 A CEO who catches one wrong number stops trusting all of them, so these choices matter more than any feature.
 
@@ -228,7 +235,7 @@ Rules live in the database, one settings row each, with defaults written on firs
 | ECharts, loaded lazily       | Colours are read from design tokens at draw time, so charts follow light and dark                                                                                                                      |
 | Tests and CI                 | Server tests run against a throwaway Postgres; client tests cover screens, import, selection, export and a check that all eight languages have every key; CI runs format, types, lint, tests and build |
 
-## 9. What the data showed
+## 9. Interesting patterns in the data
 
 Once the dashboard worked, running it on the supplied data surfaced things nobody had asked for.
 
@@ -250,7 +257,7 @@ This is the first version of the intelligence layer. The next phases add a knowl
 - No login, as the brief says; the public deployment has the demo reset switched off.
 - One process and one database, with REST and a typed client. The brief's "real-time" is met by a connector model that can poll a dealer system, without streaming infrastructure the data size does not need.
 
-## 12. What comes next
+## 12. What comes next with more time
 
 1. **Import sets for branches, reps, targets and deliveries,** each with a template, so a group can start from spreadsheets alone.
 2. **Alerts where managers already are** (WhatsApp, email): "5 leads at Highway have gone quiet" as a message, not a dashboard visit.
