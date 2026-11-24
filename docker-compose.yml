@@ -1,0 +1,21 @@
+# Local development database. Production uses AWS RDS PostgreSQL.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: vantage-db
+    environment:
+      POSTGRES_USER: vantage
+      POSTGRES_PASSWORD: vantage
+      POSTGRES_DB: vantage
+    ports:
+      - '5432:5432'
+    volumes:
+      - vantage-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U vantage -d vantage']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  vantage-pgdata:

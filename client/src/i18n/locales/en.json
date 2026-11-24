@@ -1,0 +1,40 @@
+{
+  "brand": { "tagline": "Dealership intelligence" },
+  "nav": {
+    "group": {
+      "intelligence": "Intelligence",
+      "analytics": "Analytics",
+      "data": "Data",
+      "settings": "Settings"
+    },
+    "actions": "Action Center",
+    "assistant": "AI Assistant",
+    "overview": "Overview",
+    "branches": "Branches",
+    "reps": "Reps",
+    "funnel": "Funnel",
+    "forecast": "Forecast",
+    "leads": "Leads",
+    "import": "Import",
+    "downloads": "Downloads",
+    "settings": "Settings",
+    "main": "Main navigation"
+  },
+  "theme": {
+    "label": "Theme",
+    "auto": "Auto",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "page": {
+    "comingSoon": "Coming in a later phase",
+    "comingSoonHint": "This screen is part of the build plan and is not available yet."
+  },
+  "errors": {
+    "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+    "VALIDATION_FAILED": "Some of the information is not valid.",
+    "NOT_FOUND": "We could not find what you asked for.",
+    "RATE_LIMITED": "Too many requests. Please wait a moment.",
+    "BAD_REQUEST": "The request could not be understood."
+  }
+}
