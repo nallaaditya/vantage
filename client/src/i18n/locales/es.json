@@ -21,7 +21,8 @@
     "downloads": "Descargas",
     "settings": "Ajustes",
     "main": "Navegación principal",
-    "compare": "Comparar"
+    "compare": "Comparar",
+    "reports": "Informes"
   },
   "theme": {
     "label": "Tema",
@@ -711,6 +712,91 @@
       "leaks": "Por dónde se escapa el dinero",
       "heatmap": "Excepciones por sucursal",
       "briefing": "Resumen de IA"
+    }
+  },
+  "reports": {
+    "title": "Informes",
+    "subtitle": "Crea tus gráficos y tablas, guárdalos y elige cuáles aparecen en el resumen.",
+    "new": "Nuevo informe",
+    "edit": "Editar informe",
+    "editShort": "Editar",
+    "builderSubtitle": "Elige qué dibujar, por qué agrupar y qué calcular. La vista previa se actualiza sobre la marcha.",
+    "empty": "Aún no hay informes. Crea el primero.",
+    "saved": "Informe guardado.",
+    "name": "Nombre",
+    "description": "Descripción (opcional)",
+    "chart": "Tipo de gráfico",
+    "groupBy": "Agrupar por (eje X)",
+    "measures": "Qué calcular (eje Y)",
+    "fieldLabel": "Campo",
+    "aggregateLabel": "Cómo",
+    "addMeasure": "Añadir una medida",
+    "removeMeasure": "Quitar esta medida",
+    "scatterNeedsTwo": "Un gráfico de dispersión necesita dos medidas, una por eje.",
+    "filters": "Incluir solo",
+    "status": "Estado del lead",
+    "anyStatus": "Cualquier estado",
+    "sortBy": "Ordenar por",
+    "order": "Orden",
+    "limit": "Mostrar como máximo",
+    "sort": {
+      "value": "El valor",
+      "label": "El nombre"
+    },
+    "dir": {
+      "desc": "Mayor primero",
+      "asc": "Menor primero"
+    },
+    "showOnDashboard": "Mostrar en el resumen",
+    "hideFromDashboard": "Quitar del resumen",
+    "onDashboard": "En el resumen",
+    "cancel": "Cancelar",
+    "preview": "Vista previa",
+    "untitled": "Informe sin título",
+    "delete": "Eliminar",
+    "confirmDelete": "¿Eliminar el informe «{{name}}»? No se puede deshacer.",
+    "noRows": "Ningún dato coincide con estas opciones.",
+    "measureName": "{{aggregate}} de {{field}}",
+    "correlation": "Correlación r = {{r}}: una relación {{strength}}; {{direction}}.",
+    "strength": {
+      "strong": "fuerte",
+      "moderate": "moderada",
+      "weak": "débil"
+    },
+    "direction": {
+      "up": "suben juntas",
+      "down": "cuando una sube, la otra baja"
+    },
+    "chartType": {
+      "bar": "Barras",
+      "line": "Líneas",
+      "pie": "Circular",
+      "scatter": "Dispersión (dos medidas)",
+      "table": "Tabla"
+    },
+    "dimension": {
+      "branch": "Sucursal",
+      "rep": "Asesor comercial",
+      "source": "Origen del lead",
+      "model": "Modelo",
+      "status": "Estado del lead",
+      "lostReason": "Motivo de pérdida",
+      "createdMonth": "Mes de entrada del lead",
+      "deliveredMonth": "Mes de entrega"
+    },
+    "field": {
+      "leads": "Leads",
+      "dealValue": "Valor de la venta",
+      "daysToDeliver": "Días hasta la entrega",
+      "conversion": "Conversión"
+    },
+    "aggregate": {
+      "count": "Cantidad",
+      "sum": "Total",
+      "avg": "Promedio",
+      "min": "Mínimo",
+      "max": "Máximo",
+      "rate": "Tasa"
     }
   }
 }

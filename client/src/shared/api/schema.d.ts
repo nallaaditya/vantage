@@ -346,6 +346,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/api/v1/reports/catalog': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What a report can group by, measure and draw */
+        get: operations['ReportsController_catalog'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports/preview': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run a report description without saving it */
+        post: operations['ReportsController_preview'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Saved reports */
+        get: operations['ReportsController_list'];
+        put?: never;
+        /** Save a report */
+        post: operations['ReportsController_create'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports/{id}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One saved report */
+        get: operations['ReportsController_get'];
+        /** Change a saved report, including whether it shows on the dashboard */
+        put: operations['ReportsController_update'];
+        post?: never;
+        /** Delete a saved report */
+        delete: operations['ReportsController_remove'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/api/v1/reports/{id}/result': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Run a saved report now */
+        get: operations['ReportsController_result'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/api/v1/currency/rates': {
         parameters: {
             query?: never;
@@ -1002,6 +1090,286 @@ export interface components {
                     visible: boolean;
                 }[];
             };
+        };
+        CatalogDto_Output: {
+            charts: ('bar' | 'line' | 'pie' | 'scatter' | 'table')[];
+            dimensions: (
+                | 'branch'
+                | 'rep'
+                | 'source'
+                | 'model'
+                | 'status'
+                | 'lostReason'
+                | 'createdMonth'
+                | 'deliveredMonth'
+            )[];
+            fields: {
+                /** @enum {string} */
+                id: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                aggregates: ('count' | 'sum' | 'avg' | 'min' | 'max' | 'rate')[];
+            }[];
+        };
+        ReportConfigDto: {
+            /** @enum {string} */
+            chart: 'bar' | 'line' | 'pie' | 'scatter' | 'table';
+            /**
+             * @description What to group by (the X axis)
+             * @enum {string}
+             */
+            dimension:
+                | 'branch'
+                | 'rep'
+                | 'source'
+                | 'model'
+                | 'status'
+                | 'lostReason'
+                | 'createdMonth'
+                | 'deliveredMonth';
+            /** @description What to calculate for each group (the Y axis; a scatter uses the first two) */
+            measures: {
+                /** @enum {string} */
+                field: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                /** @enum {string} */
+                aggregate: 'count' | 'sum' | 'avg' | 'min' | 'max' | 'rate';
+            }[];
+            /** @default {} */
+            filters: {
+                from?: string;
+                to?: string;
+                branchId?: string;
+                repId?: string;
+                source?: string;
+                model?: string;
+                statuses?: (
+                    | 'new'
+                    | 'contacted'
+                    | 'test_drive'
+                    | 'negotiation'
+                    | 'order_placed'
+                    | 'delivered'
+                    | 'lost'
+                )[];
+            };
+            /**
+             * @default {
+             *       "by": "value",
+             *       "dir": "desc"
+             *     }
+             */
+            sort: {
+                /** @enum {string} */
+                by: 'label' | 'value';
+                /** @enum {string} */
+                dir: 'asc' | 'desc';
+            };
+            /** @default 20 */
+            limit: number;
+        };
+        ReportResultDto_Output: {
+            labels: string[];
+            /** @description One list of values per measure */
+            series: (number | null)[][];
+            /** @description Pearson r between the first two measures, when there are two and enough groups */
+            correlation: number | null;
+        };
+        ReportListDto_Output: {
+            items: {
+                name: string;
+                /** @default null */
+                description: string | null;
+                config: {
+                    /** @enum {string} */
+                    chart: 'bar' | 'line' | 'pie' | 'scatter' | 'table';
+                    /**
+                     * @description What to group by (the X axis)
+                     * @enum {string}
+                     */
+                    dimension:
+                        | 'branch'
+                        | 'rep'
+                        | 'source'
+                        | 'model'
+                        | 'status'
+                        | 'lostReason'
+                        | 'createdMonth'
+                        | 'deliveredMonth';
+                    /** @description What to calculate for each group (the Y axis; a scatter uses the first two) */
+                    measures: {
+                        /** @enum {string} */
+                        field: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                        /** @enum {string} */
+                        aggregate: 'count' | 'sum' | 'avg' | 'min' | 'max' | 'rate';
+                    }[];
+                    /** @default {} */
+                    filters: {
+                        from?: string;
+                        to?: string;
+                        branchId?: string;
+                        repId?: string;
+                        source?: string;
+                        model?: string;
+                        statuses?: (
+                            | 'new'
+                            | 'contacted'
+                            | 'test_drive'
+                            | 'negotiation'
+                            | 'order_placed'
+                            | 'delivered'
+                            | 'lost'
+                        )[];
+                    };
+                    /**
+                     * @default {
+                     *       "by": "value",
+                     *       "dir": "desc"
+                     *     }
+                     */
+                    sort: {
+                        /** @enum {string} */
+                        by: 'label' | 'value';
+                        /** @enum {string} */
+                        dir: 'asc' | 'desc';
+                    };
+                    /** @default 20 */
+                    limit: number;
+                };
+                /** @default false */
+                showOnDashboard: boolean;
+                /** Format: uuid */
+                id: string;
+                createdAt: string;
+                updatedAt: string;
+            }[];
+        };
+        ReportBodyDto: {
+            name: string;
+            /** @default null */
+            description: string | null;
+            config: {
+                /** @enum {string} */
+                chart: 'bar' | 'line' | 'pie' | 'scatter' | 'table';
+                /**
+                 * @description What to group by (the X axis)
+                 * @enum {string}
+                 */
+                dimension:
+                    | 'branch'
+                    | 'rep'
+                    | 'source'
+                    | 'model'
+                    | 'status'
+                    | 'lostReason'
+                    | 'createdMonth'
+                    | 'deliveredMonth';
+                /** @description What to calculate for each group (the Y axis; a scatter uses the first two) */
+                measures: {
+                    /** @enum {string} */
+                    field: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                    /** @enum {string} */
+                    aggregate: 'count' | 'sum' | 'avg' | 'min' | 'max' | 'rate';
+                }[];
+                /** @default {} */
+                filters: {
+                    from?: string;
+                    to?: string;
+                    branchId?: string;
+                    repId?: string;
+                    source?: string;
+                    model?: string;
+                    statuses?: (
+                        | 'new'
+                        | 'contacted'
+                        | 'test_drive'
+                        | 'negotiation'
+                        | 'order_placed'
+                        | 'delivered'
+                        | 'lost'
+                    )[];
+                };
+                /**
+                 * @default {
+                 *       "by": "value",
+                 *       "dir": "desc"
+                 *     }
+                 */
+                sort: {
+                    /** @enum {string} */
+                    by: 'label' | 'value';
+                    /** @enum {string} */
+                    dir: 'asc' | 'desc';
+                };
+                /** @default 20 */
+                limit: number;
+            };
+            /** @default false */
+            showOnDashboard: boolean;
+        };
+        ReportDto_Output: {
+            name: string;
+            /** @default null */
+            description: string | null;
+            config: {
+                /** @enum {string} */
+                chart: 'bar' | 'line' | 'pie' | 'scatter' | 'table';
+                /**
+                 * @description What to group by (the X axis)
+                 * @enum {string}
+                 */
+                dimension:
+                    | 'branch'
+                    | 'rep'
+                    | 'source'
+                    | 'model'
+                    | 'status'
+                    | 'lostReason'
+                    | 'createdMonth'
+                    | 'deliveredMonth';
+                /** @description What to calculate for each group (the Y axis; a scatter uses the first two) */
+                measures: {
+                    /** @enum {string} */
+                    field: 'leads' | 'dealValue' | 'daysToDeliver' | 'conversion';
+                    /** @enum {string} */
+                    aggregate: 'count' | 'sum' | 'avg' | 'min' | 'max' | 'rate';
+                }[];
+                /** @default {} */
+                filters: {
+                    from?: string;
+                    to?: string;
+                    branchId?: string;
+                    repId?: string;
+                    source?: string;
+                    model?: string;
+                    statuses?: (
+                        | 'new'
+                        | 'contacted'
+                        | 'test_drive'
+                        | 'negotiation'
+                        | 'order_placed'
+                        | 'delivered'
+                        | 'lost'
+                    )[];
+                };
+                /**
+                 * @default {
+                 *       "by": "value",
+                 *       "dir": "desc"
+                 *     }
+                 */
+                sort: {
+                    /** @enum {string} */
+                    by: 'label' | 'value';
+                    /** @enum {string} */
+                    dir: 'asc' | 'desc';
+                };
+                /** @default 20 */
+                limit: number;
+            };
+            /** @default false */
+            showOnDashboard: boolean;
+            /** Format: uuid */
+            id: string;
+            createdAt: string;
+            updatedAt: string;
         };
         RatesDto_Output: {
             /** @enum {string} */
@@ -1934,6 +2302,176 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['SettingsDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_catalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CatalogDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ReportConfigDto'];
+            };
+        };
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportResultDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportListDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ReportBodyDto'];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['ReportBodyDto'];
+            };
+        };
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportDto_Output'];
+                };
+            };
+        };
+    };
+    ReportsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ReportsController_result: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ReportResultDto_Output'];
                 };
             };
         };

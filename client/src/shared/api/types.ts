@@ -32,6 +32,11 @@ export type AiStatus = S['AiStatusDto_Output'];
 export type Settings = S['SettingsDto_Output'];
 export type Rates = S['RatesDto_Output'];
 
+export type Report = S['ReportDto_Output'];
+export type ReportConfig = Report['config'];
+export type ReportResult = S['ReportResultDto_Output'];
+export type ReportCatalog = S['CatalogDto_Output'];
+
 export type Rank = S['RankDto_Output'];
 export type Compare = S['CompareDto_Output'];
 export type RankMetric = Rank['metric'];

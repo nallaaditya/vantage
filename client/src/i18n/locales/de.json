@@ -21,7 +21,8 @@
     "downloads": "Downloads",
     "settings": "Einstellungen",
     "main": "Hauptnavigation",
-    "compare": "Vergleich"
+    "compare": "Vergleich",
+    "reports": "Berichte"
   },
   "theme": {
     "label": "Design",
@@ -711,6 +712,91 @@
       "leaks": "Wo Geld abfließt",
       "heatmap": "Ausreißer nach Filiale",
       "briefing": "KI-Zusammenfassung"
+    }
+  },
+  "reports": {
+    "title": "Berichte",
+    "subtitle": "Erstellen Sie eigene Diagramme und Tabellen, speichern Sie sie und wählen Sie, welche in der Übersicht erscheinen.",
+    "new": "Neuer Bericht",
+    "edit": "Bericht bearbeiten",
+    "editShort": "Bearbeiten",
+    "builderSubtitle": "Wählen Sie, was dargestellt, wonach gruppiert und was berechnet wird. Die Vorschau aktualisiert sich laufend.",
+    "empty": "Noch keine Berichte. Erstellen Sie den ersten.",
+    "saved": "Bericht gespeichert.",
+    "name": "Name",
+    "description": "Beschreibung (optional)",
+    "chart": "Diagrammtyp",
+    "groupBy": "Gruppieren nach (X-Achse)",
+    "measures": "Was berechnet wird (Y-Achse)",
+    "fieldLabel": "Feld",
+    "aggregateLabel": "Wie",
+    "addMeasure": "Kennzahl hinzufügen",
+    "removeMeasure": "Diese Kennzahl entfernen",
+    "scatterNeedsTwo": "Ein Streudiagramm braucht zwei Kennzahlen, eine pro Achse.",
+    "filters": "Nur einbeziehen",
+    "status": "Lead-Status",
+    "anyStatus": "Jeder Status",
+    "sortBy": "Sortieren nach",
+    "order": "Reihenfolge",
+    "limit": "Höchstens anzeigen",
+    "sort": {
+      "value": "Wert",
+      "label": "Name"
+    },
+    "dir": {
+      "desc": "Höchste zuerst",
+      "asc": "Niedrigste zuerst"
+    },
+    "showOnDashboard": "In der Übersicht anzeigen",
+    "hideFromDashboard": "Aus der Übersicht entfernen",
+    "onDashboard": "In der Übersicht",
+    "cancel": "Abbrechen",
+    "preview": "Vorschau",
+    "untitled": "Unbenannter Bericht",
+    "delete": "Löschen",
+    "confirmDelete": "Den Bericht „{{name}}\" löschen? Das lässt sich nicht rückgängig machen.",
+    "noRows": "Keine Daten passen zu dieser Auswahl.",
+    "measureName": "{{aggregate}} von {{field}}",
+    "correlation": "Korrelation r = {{r}}: ein {{strength}}er Zusammenhang; {{direction}}.",
+    "strength": {
+      "strong": "stark",
+      "moderate": "mäßig",
+      "weak": "schwach"
+    },
+    "direction": {
+      "up": "sie steigen gemeinsam",
+      "down": "steigt die eine, sinkt die andere"
+    },
+    "chartType": {
+      "bar": "Balken",
+      "line": "Linie",
+      "pie": "Kreis",
+      "scatter": "Streuung (zwei Kennzahlen)",
+      "table": "Tabelle"
+    },
+    "dimension": {
+      "branch": "Filiale",
+      "rep": "Verkaufsberater",
+      "source": "Lead-Quelle",
+      "model": "Modell",
+      "status": "Lead-Status",
+      "lostReason": "Verlustgrund",
+      "createdMonth": "Monat des Lead-Eingangs",
+      "deliveredMonth": "Lieferungsmonat"
+    },
+    "field": {
+      "leads": "Leads",
+      "dealValue": "Auftragswert",
+      "daysToDeliver": "Tage bis zur Lieferung",
+      "conversion": "Conversion"
+    },
+    "aggregate": {
+      "count": "Anzahl",
+      "sum": "Summe",
+      "avg": "Durchschnitt",
+      "min": "Minimum",
+      "max": "Maximum",
+      "rate": "Quote"
     }
   }
 }

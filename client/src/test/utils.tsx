@@ -60,6 +60,7 @@ const BASE_ROUTES: Record<string, unknown> = {
         source: null,
         items: [{ code: 'INR', rate: 1, overridden: false }],
     },
+    'GET /reports': { items: [] },
     'GET /jobs': { items: [] },
     'GET /ai/status': { configured: false, provider: null, model: null },
 };

@@ -21,7 +21,8 @@
     "downloads": "Downloads",
     "settings": "Settings",
     "main": "Main navigation",
-    "compare": "Compare"
+    "compare": "Compare",
+    "reports": "Reports"
   },
   "theme": {
     "label": "Theme",
@@ -711,6 +712,91 @@
       "leaks": "Where money is leaking",
       "heatmap": "Exceptions by branch",
       "briefing": "AI summary"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Build your own charts and tables, save them, and choose which ones appear on the Overview.",
+    "new": "New report",
+    "edit": "Edit report",
+    "editShort": "Edit",
+    "builderSubtitle": "Choose what to draw, what to group by and what to calculate. The preview updates as you go.",
+    "empty": "No reports yet. Build your first one.",
+    "saved": "Report saved.",
+    "name": "Name",
+    "description": "Description (optional)",
+    "chart": "Chart type",
+    "groupBy": "Group by (X axis)",
+    "measures": "What to calculate (Y axis)",
+    "fieldLabel": "Field",
+    "aggregateLabel": "How",
+    "addMeasure": "Add a measure",
+    "removeMeasure": "Remove this measure",
+    "scatterNeedsTwo": "A scatter chart needs two measures, one for each axis.",
+    "filters": "Only include",
+    "status": "Lead status",
+    "anyStatus": "Any status",
+    "sortBy": "Sort by",
+    "order": "Order",
+    "limit": "Show at most",
+    "sort": {
+      "value": "The value",
+      "label": "The name"
+    },
+    "dir": {
+      "desc": "Highest first",
+      "asc": "Lowest first"
+    },
+    "showOnDashboard": "Show on the Overview",
+    "hideFromDashboard": "Remove from the Overview",
+    "onDashboard": "On the Overview",
+    "cancel": "Cancel",
+    "preview": "Preview",
+    "untitled": "Untitled report",
+    "delete": "Delete",
+    "confirmDelete": "Delete the report \"{{name}}\"? This cannot be undone.",
+    "noRows": "No data matches these choices.",
+    "measureName": "{{aggregate}} of {{field}}",
+    "correlation": "Correlation r = {{r}}: a {{strength}} relationship; {{direction}}.",
+    "strength": {
+      "strong": "strong",
+      "moderate": "moderate",
+      "weak": "weak"
+    },
+    "direction": {
+      "up": "they rise together",
+      "down": "one rises as the other falls"
+    },
+    "chartType": {
+      "bar": "Bar",
+      "line": "Line",
+      "pie": "Pie",
+      "scatter": "Scatter (compare two measures)",
+      "table": "Table"
+    },
+    "dimension": {
+      "branch": "Branch",
+      "rep": "Sales officer",
+      "source": "Lead source",
+      "model": "Model",
+      "status": "Lead status",
+      "lostReason": "Reason lost",
+      "createdMonth": "Month the lead came in",
+      "deliveredMonth": "Month delivered"
+    },
+    "field": {
+      "leads": "Leads",
+      "dealValue": "Deal value",
+      "daysToDeliver": "Days to deliver",
+      "conversion": "Conversion"
+    },
+    "aggregate": {
+      "count": "Count",
+      "sum": "Total",
+      "avg": "Average",
+      "min": "Lowest",
+      "max": "Highest",
+      "rate": "Rate"
     }
   }
 }

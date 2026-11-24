@@ -21,7 +21,8 @@
     "downloads": "Téléchargements",
     "settings": "Paramètres",
     "main": "Navigation principale",
-    "compare": "Comparer"
+    "compare": "Comparer",
+    "reports": "Rapports"
   },
   "theme": {
     "label": "Thème",
@@ -711,6 +712,91 @@
       "leaks": "Où l'argent s'échappe",
       "heatmap": "Exceptions par succursale",
       "briefing": "Résumé IA"
+    }
+  },
+  "reports": {
+    "title": "Rapports",
+    "subtitle": "Créez vos graphiques et tableaux, enregistrez-les et choisissez ceux qui apparaissent dans l'aperçu.",
+    "new": "Nouveau rapport",
+    "edit": "Modifier le rapport",
+    "editShort": "Modifier",
+    "builderSubtitle": "Choisissez ce qu'il faut tracer, regrouper et calculer. L'aperçu se met à jour au fur et à mesure.",
+    "empty": "Aucun rapport pour l'instant. Créez le premier.",
+    "saved": "Rapport enregistré.",
+    "name": "Nom",
+    "description": "Description (facultatif)",
+    "chart": "Type de graphique",
+    "groupBy": "Regrouper par (axe X)",
+    "measures": "Ce qu'il faut calculer (axe Y)",
+    "fieldLabel": "Champ",
+    "aggregateLabel": "Comment",
+    "addMeasure": "Ajouter une mesure",
+    "removeMeasure": "Retirer cette mesure",
+    "scatterNeedsTwo": "Un nuage de points demande deux mesures, une par axe.",
+    "filters": "Inclure seulement",
+    "status": "Statut du lead",
+    "anyStatus": "Tous les statuts",
+    "sortBy": "Trier par",
+    "order": "Ordre",
+    "limit": "Afficher au plus",
+    "sort": {
+      "value": "La valeur",
+      "label": "Le nom"
+    },
+    "dir": {
+      "desc": "Plus élevé d'abord",
+      "asc": "Plus bas d'abord"
+    },
+    "showOnDashboard": "Afficher dans l'aperçu",
+    "hideFromDashboard": "Retirer de l'aperçu",
+    "onDashboard": "Dans l'aperçu",
+    "cancel": "Annuler",
+    "preview": "Aperçu",
+    "untitled": "Rapport sans titre",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer le rapport « {{name}} » ? Cette action est irréversible.",
+    "noRows": "Aucune donnée ne correspond à ces choix.",
+    "measureName": "{{aggregate}} de {{field}}",
+    "correlation": "Corrélation r = {{r}} : une relation {{strength}} ; {{direction}}.",
+    "strength": {
+      "strong": "forte",
+      "moderate": "modérée",
+      "weak": "faible"
+    },
+    "direction": {
+      "up": "elles augmentent ensemble",
+      "down": "quand l'une monte, l'autre baisse"
+    },
+    "chartType": {
+      "bar": "Barres",
+      "line": "Courbe",
+      "pie": "Camembert",
+      "scatter": "Nuage de points (deux mesures)",
+      "table": "Tableau"
+    },
+    "dimension": {
+      "branch": "Succursale",
+      "rep": "Conseiller commercial",
+      "source": "Source du lead",
+      "model": "Modèle",
+      "status": "Statut du lead",
+      "lostReason": "Motif de perte",
+      "createdMonth": "Mois d'arrivée du lead",
+      "deliveredMonth": "Mois de livraison"
+    },
+    "field": {
+      "leads": "Leads",
+      "dealValue": "Valeur de la vente",
+      "daysToDeliver": "Jours avant livraison",
+      "conversion": "Conversion"
+    },
+    "aggregate": {
+      "count": "Nombre",
+      "sum": "Total",
+      "avg": "Moyenne",
+      "min": "Minimum",
+      "max": "Maximum",
+      "rate": "Taux"
     }
   }
 }

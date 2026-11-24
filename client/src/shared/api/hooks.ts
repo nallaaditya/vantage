@@ -22,6 +22,10 @@ import type {
     Overview,
     Rank,
     Compare,
+    Report,
+    ReportCatalog,
+    ReportConfig,
+    ReportResult,
     Reps,
     WorkspaceStatus,
 } from './types';
@@ -54,6 +58,60 @@ export const useOverview = (p: ApiParams, enabled = true) =>
         queryFn: () => api.get<Overview>('/metrics/overview', p),
         enabled,
     });
+
+export const useReportCatalog = () =>
+    useQuery({
+        queryKey: ['reports', 'catalog'],
+        queryFn: () => api.get<ReportCatalog>('/reports/catalog'),
+        staleTime: Infinity,
+    });
+
+export const useReports = () =>
+    useQuery({
+        queryKey: ['reports', 'list'],
+        queryFn: () => api.get<{ items: Report[] }>('/reports'),
+    });
+
+export const useReportPreview = (config: ReportConfig | null) =>
+    useQuery({
+        queryKey: ['reports', 'preview', config],
+        queryFn: () => api.post<ReportResult>('/reports/preview', config),
+        enabled: config !== null,
+        placeholderData: (previous) => previous,
+    });
+
+export const useReportResult = (id: string) =>
+    useQuery({
+        queryKey: ['reports', 'result', id],
+        queryFn: () => api.get<ReportResult>(`/reports/${id}/result`),
+    });
+
+export interface ReportInput {
+    name: string;
+    description: string | null;
+    config: ReportConfig;
+    showOnDashboard: boolean;
+}
+
+export function useSaveReport(id?: string) {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (body: ReportInput) =>
+            id ? api.put<Report>(`/reports/${id}`, body) : api.post<Report>('/reports', body),
+        onSuccess: () => {
+            toast.success('reports.saved');
+            return qc.invalidateQueries({ queryKey: ['reports'] });
+        },
+    });
+}
+
+export function useDeleteReport() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (id: string) => api.delete<void>(`/reports/${id}`),
+        onSuccess: () => qc.invalidateQueries({ queryKey: ['reports'] }),
+    });
+}
 
 export const useRank = (p: Record<string, string | undefined>, enabled = true) =>
     useQuery({

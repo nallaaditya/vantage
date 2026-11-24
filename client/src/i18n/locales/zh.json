@@ -21,7 +21,8 @@
     "downloads": "下载",
     "settings": "设置",
     "main": "主导航",
-    "compare": "对比"
+    "compare": "对比",
+    "reports": "报表"
   },
   "theme": {
     "label": "主题",
@@ -694,6 +695,91 @@
       "leaks": "资金流失之处",
       "heatmap": "各分店异常情况",
       "briefing": "AI 摘要"
+    }
+  },
+  "reports": {
+    "title": "报表",
+    "subtitle": "自建图表和表格并保存,选择哪些显示在概览页。",
+    "new": "新建报表",
+    "edit": "编辑报表",
+    "editShort": "编辑",
+    "builderSubtitle": "选择要绘制的图表、分组方式和计算内容。预览会实时更新。",
+    "empty": "还没有报表。创建第一个吧。",
+    "saved": "报表已保存。",
+    "name": "名称",
+    "description": "说明(可选)",
+    "chart": "图表类型",
+    "groupBy": "分组依据(X 轴)",
+    "measures": "计算内容(Y 轴)",
+    "fieldLabel": "字段",
+    "aggregateLabel": "方式",
+    "addMeasure": "添加指标",
+    "removeMeasure": "移除此指标",
+    "scatterNeedsTwo": "散点图需要两个指标,每个坐标轴一个。",
+    "filters": "仅包含",
+    "status": "线索状态",
+    "anyStatus": "任意状态",
+    "sortBy": "排序依据",
+    "order": "顺序",
+    "limit": "最多显示",
+    "sort": {
+      "value": "数值",
+      "label": "名称"
+    },
+    "dir": {
+      "desc": "从高到低",
+      "asc": "从低到高"
+    },
+    "showOnDashboard": "显示在概览页",
+    "hideFromDashboard": "从概览页移除",
+    "onDashboard": "已在概览页",
+    "cancel": "取消",
+    "preview": "预览",
+    "untitled": "未命名报表",
+    "delete": "删除",
+    "confirmDelete": "删除报表“{{name}}”?此操作无法撤销。",
+    "noRows": "没有符合这些条件的数据。",
+    "measureName": "{{field}}的{{aggregate}}",
+    "correlation": "相关系数 r = {{r}}:{{strength}}关系;{{direction}}。",
+    "strength": {
+      "strong": "强",
+      "moderate": "中等",
+      "weak": "弱"
+    },
+    "direction": {
+      "up": "两者同增",
+      "down": "一个上升另一个下降"
+    },
+    "chartType": {
+      "bar": "柱状图",
+      "line": "折线图",
+      "pie": "饼图",
+      "scatter": "散点图(两项指标关系)",
+      "table": "表格"
+    },
+    "dimension": {
+      "branch": "分店",
+      "rep": "销售顾问",
+      "source": "线索来源",
+      "model": "车型",
+      "status": "线索状态",
+      "lostReason": "流失原因",
+      "createdMonth": "线索进入月份",
+      "deliveredMonth": "交付月份"
+    },
+    "field": {
+      "leads": "线索",
+      "dealValue": "订单金额",
+      "daysToDeliver": "交付天数",
+      "conversion": "转化率"
+    },
+    "aggregate": {
+      "count": "数量",
+      "sum": "总和",
+      "avg": "平均值",
+      "min": "最小值",
+      "max": "最大值",
+      "rate": "比率"
     }
   }
 }

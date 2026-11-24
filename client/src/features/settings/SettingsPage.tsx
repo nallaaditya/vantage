@@ -7,7 +7,13 @@ import { Select } from '@/design-system/components/Select';
 import { Skeleton } from '@/design-system/components/Skeleton';
 import { ThemeSwitch } from '@/design-system/components/ThemeSwitch';
 import { CURRENCY_CODES, LANGUAGES, isLanguage, type CurrencyCode } from '@/config/languages';
-import { useRates, useResetData, useSettings, useUpdateSettings } from '@/shared/api/hooks';
+import {
+    useRates,
+    useReports,
+    useResetData,
+    useSettings,
+    useUpdateSettings,
+} from '@/shared/api/hooks';
 import type { Settings } from '@/shared/api/types';
 import { formatDate, formatNumber } from '@/shared/format';
 import { DashboardSection } from './DashboardSection';
@@ -225,13 +231,28 @@ export function SettingsPage() {
                         key={JSON.stringify(settings.data.appearance)}
                         settings={settings.data}
                     />
-                    <DashboardSection
-                        key={JSON.stringify(settings.data.dashboard)}
-                        settings={settings.data}
-                    />
+                    <DashboardSettings settings={settings.data} />
                     <DataSection />
                 </>
             )}
         </div>
+    );
+}
+
+/** The layout section, aware of the reports that are set to show on the dashboard. */
+function DashboardSettings({ settings }: { settings: Settings }) {
+    const pinned = useReports().data?.items.filter((r) => r.showOnDashboard) ?? [];
+    const extra = pinned.map((r) => ({
+        id: `report:${r.id}`,
+        visible: true,
+        width: 'half' as const,
+    }));
+    return (
+        <DashboardSection
+            key={JSON.stringify(settings.dashboard) + pinned.map((r) => r.id).join()}
+            settings={settings}
+            extraWidgets={extra}
+            widgetLabel={(id) => pinned.find((r) => `report:${r.id}` === id)?.name ?? null}
+        />
     );
 }

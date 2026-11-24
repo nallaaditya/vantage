@@ -6,6 +6,8 @@ import { BranchesPage } from '@/features/branches/BranchesPage';
 import { DownloadsPage } from '@/features/downloads/DownloadsPage';
 import { ImportPage } from '@/features/import/ImportPage';
 import { ComparePage } from '@/features/compare/ComparePage';
+import { ReportBuilder } from '@/features/reports/ReportBuilder';
+import { ReportsPage } from '@/features/reports/ReportsPage';
 import { ForecastPage } from '@/features/forecast/ForecastPage';
 import { FunnelPage } from '@/features/funnel/FunnelPage';
 import { ActionsPage } from '@/features/insights/ActionsPage';
@@ -29,6 +31,7 @@ const BUILT = new Set([
     '/downloads',
     '/settings',
     '/compare',
+    '/reports',
 ]);
 
 export function App() {
@@ -49,6 +52,9 @@ export function App() {
                     <Route path="/leads" element={<LeadsPage />} />
                     <Route path="/forecast" element={<ForecastPage />} />
                     <Route path="/compare" element={<ComparePage />} />
+                    <Route path="/reports" element={<ReportsPage />} />
+                    <Route path="/reports/new" element={<ReportBuilder />} />
+                    <Route path="/reports/:id" element={<ReportBuilder />} />
                     <Route path="/assistant" element={<AssistantPage />} />
                     {NAV_ITEMS.filter((i) => !BUILT.has(i.path)).map((item) => (
                         <Route key={item.path} path={item.path} element={<PlaceholderPage />} />

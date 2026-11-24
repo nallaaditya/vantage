@@ -10,13 +10,14 @@ import { Skeleton } from '@/design-system/components/Skeleton';
 import { BriefingCard } from '@/features/ai/BriefingCard';
 import { FilterBar } from '@/features/filters/FilterBar';
 import { InsightCard } from '@/features/insights/InsightCard';
-import { useInsights, useOverview } from '@/shared/api/hooks';
+import { useInsights, useOverview, useReports } from '@/shared/api/hooks';
 import { formatDate } from '@/shared/format';
 import { filtersToSearch } from '@/shared/filters/filters';
 import { useDashboardLayout } from '@/shared/settings/layout';
 import { formatParams } from '@/shared/labels';
 import type { useDashboardQuery } from '@/shared/filters/useDashboardQuery';
 import { KpiStrip } from './KpiStrip';
+import { ReportWidget } from '@/features/reports/ReportWidget';
 import { BranchHeatmap } from './BranchHeatmap';
 import { cumulativeOption } from './cumulativeOption';
 import { DriversCard } from './DriversCard';
@@ -58,7 +59,10 @@ export function OverviewBody({
         [theme, data, t],
     );
 
-    const layout = useDashboardLayout().widgets;
+    const reports = useReports().data?.items.filter((r) => r.showOnDashboard) ?? [];
+    const layout = useDashboardLayout(
+        reports.map((r) => ({ id: `report:${r.id}`, visible: true, width: 'half' as const })),
+    ).widgets;
     const parts: Record<string, ReactNode> = {
         headline: <HeadlineCard data={data} />,
         pace: data?.pacing ? <PacingCard pacing={data.pacing} /> : null,
@@ -94,6 +98,9 @@ export function OverviewBody({
         leaks: data ? <LeaksCard leaks={data.leaks} /> : <Skeleton className="h-64 w-full" />,
         heatmap: showLeague ? <BranchHeatmap overview={data} /> : null,
         briefing: <BriefingCard branchId={scope.branchId} repId={scope.repId} />,
+        ...Object.fromEntries(
+            reports.map((r) => [`report:${r.id}`, <ReportWidget key={r.id} report={r} />]),
+        ),
     };
 
     return (

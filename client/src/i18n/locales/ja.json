@@ -21,7 +21,8 @@
     "downloads": "ダウンロード",
     "settings": "設定",
     "main": "メインナビゲーション",
-    "compare": "比較"
+    "compare": "比較",
+    "reports": "レポート"
   },
   "theme": {
     "label": "テーマ",
@@ -694,6 +695,91 @@
       "leaks": "お金が漏れている場所",
       "heatmap": "支店別の例外",
       "briefing": "AI要約"
+    }
+  },
+  "reports": {
+    "title": "レポート",
+    "subtitle": "自分でグラフや表を作って保存し、概要画面に表示するものを選べます。",
+    "new": "新しいレポート",
+    "edit": "レポートを編集",
+    "editShort": "編集",
+    "builderSubtitle": "何を描くか、何でまとめるか、何を計算するかを選びます。プレビューはその場で更新されます。",
+    "empty": "レポートはまだありません。最初の1つを作りましょう。",
+    "saved": "レポートを保存しました。",
+    "name": "名前",
+    "description": "説明(任意)",
+    "chart": "グラフの種類",
+    "groupBy": "グループ化(X軸)",
+    "measures": "計算する内容(Y軸)",
+    "fieldLabel": "項目",
+    "aggregateLabel": "集計方法",
+    "addMeasure": "指標を追加",
+    "removeMeasure": "この指標を削除",
+    "scatterNeedsTwo": "散布図には、各軸に1つずつ、計2つの指標が必要です。",
+    "filters": "対象を絞る",
+    "status": "リードの状態",
+    "anyStatus": "すべての状態",
+    "sortBy": "並び替え",
+    "order": "順序",
+    "limit": "最大表示数",
+    "sort": {
+      "value": "値",
+      "label": "名前"
+    },
+    "dir": {
+      "desc": "大きい順",
+      "asc": "小さい順"
+    },
+    "showOnDashboard": "概要画面に表示",
+    "hideFromDashboard": "概要画面から外す",
+    "onDashboard": "概要画面に表示中",
+    "cancel": "キャンセル",
+    "preview": "プレビュー",
+    "untitled": "無題のレポート",
+    "delete": "削除",
+    "confirmDelete": "レポート「{{name}}」を削除しますか? 元に戻せません。",
+    "noRows": "条件に合うデータがありません。",
+    "measureName": "{{field}}の{{aggregate}}",
+    "correlation": "相関 r = {{r}}: {{strength}}関係。{{direction}}。",
+    "strength": {
+      "strong": "強い",
+      "moderate": "中程度の",
+      "weak": "弱い"
+    },
+    "direction": {
+      "up": "一緒に増える傾向",
+      "down": "一方が増えると他方は減る"
+    },
+    "chartType": {
+      "bar": "棒グラフ",
+      "line": "折れ線",
+      "pie": "円グラフ",
+      "scatter": "散布図(2指標の関係)",
+      "table": "表"
+    },
+    "dimension": {
+      "branch": "支店",
+      "rep": "営業担当",
+      "source": "リード獲得元",
+      "model": "モデル",
+      "status": "リードの状態",
+      "lostReason": "失注理由",
+      "createdMonth": "リード発生月",
+      "deliveredMonth": "納車月"
+    },
+    "field": {
+      "leads": "リード",
+      "dealValue": "商談金額",
+      "daysToDeliver": "納車までの日数",
+      "conversion": "成約率"
+    },
+    "aggregate": {
+      "count": "件数",
+      "sum": "合計",
+      "avg": "平均",
+      "min": "最小",
+      "max": "最大",
+      "rate": "率"
     }
   }
 }
