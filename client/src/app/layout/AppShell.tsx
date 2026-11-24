@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BRAND } from '@/config/brand';
 import { NAV_GROUP_ORDER, NAV_ITEMS, type NavItem } from '@/config/routes';
 import { ThemeSwitch } from '@/design-system/components/ThemeSwitch';
+import { ToastHost } from '@/design-system/components/ToastHost';
 
 function SideLink({ item }: { item: NavItem }) {
     const { t } = useTranslation();
@@ -98,6 +99,7 @@ export function AppShell() {
                     })}
                 </nav>
             </div>
+            <ToastHost />
         </div>
     );
 }
