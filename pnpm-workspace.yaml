@@ -1,0 +1,7 @@
+packages:
+  - client
+  - server
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@swc/core'
+  - esbuild
