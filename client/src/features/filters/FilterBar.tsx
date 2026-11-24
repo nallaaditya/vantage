@@ -43,7 +43,7 @@ export function FilterBar({
     return (
         <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-end gap-3">
-                <div className="w-40">
+                <div className="w-56">
                     <Select
                         label={t('filters.period')}
                         options={presets}
