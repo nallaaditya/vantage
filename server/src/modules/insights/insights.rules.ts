@@ -1,15 +1,13 @@
 import { Severity } from '../../shared/enums/insight.enum';
+import { SETTING_DEFAULTS } from '../settings/settings.registry';
 
-/** Rupee value above which an issue is worth a manager's attention today. */
-export const HIGH_VALUE = 10_000_000; // ₹1 crore
-export const MEDIUM_VALUE = 3_000_000; // ₹30 lakh
-
-/** Share of deliveries running late above which delays count as a systemic problem. */
-export const HIGH_DELAY_SHARE = 0.4;
-
-export function severityForValue(value: number): Severity {
-    if (value >= HIGH_VALUE) return Severity.High;
-    if (value >= MEDIUM_VALUE) return Severity.Medium;
+/** Severity from the rupees at stake; the cut-offs are the account's `rules.severity`. */
+export function severityForValue(
+    value: number,
+    cutoffs: { high: number; medium: number } = SETTING_DEFAULTS.rules.severity,
+): Severity {
+    if (value >= cutoffs.high) return Severity.High;
+    if (value >= cutoffs.medium) return Severity.Medium;
     return Severity.Low;
 }
 

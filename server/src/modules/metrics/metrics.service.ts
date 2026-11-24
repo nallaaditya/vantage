@@ -1,6 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { ApiException } from '../../core/http/api-exception';
-import { FIXABLE_LOSS_REASONS } from '../../shared/constants/metrics.constants';
 import {
     addDays,
     daysInMonth,
@@ -12,7 +11,9 @@ import {
 import { ErrorCode } from '../../shared/enums/error-code.enum';
 import { FUNNEL_STAGES } from '../../shared/enums/lead.enum';
 import { MetricsQuery } from './metrics.dto';
-import { buildHeadline, deltaPct, Health, healthFor, ratio } from './metrics.calc';
+import { SettingsService } from '../settings/settings.service';
+import type { Rules } from '../settings/settings.registry';
+import { buildHeadline, deltaPct, Health, healthFor, ratio, relativeHealth } from './metrics.calc';
 import { BranchRow, LeadFilters, MetricsRepository, Totals } from './metrics.repository';
 
 export interface ResolvedQuery {
@@ -20,6 +21,7 @@ export interface ResolvedQuery {
     asOf: string;
     staleDays: number;
     filters: LeadFilters;
+    rules: Rules;
 }
 
 const round = (v: number | null, digits = 4): number | null =>
@@ -27,11 +29,17 @@ const round = (v: number | null, digits = 4): number | null =>
 
 @Injectable()
 export class MetricsService {
-    constructor(private readonly repo: MetricsRepository) {}
+    constructor(
+        private readonly repo: MetricsRepository,
+        private readonly settings: SettingsService,
+    ) {}
 
     /** Fills defaults: asOf = latest activity in the data, to = asOf, from = first lead. */
     async resolve(q: MetricsQuery): Promise<ResolvedQuery> {
-        const { minDate, asOf: dataAsOf } = await this.repo.bounds();
+        const [{ minDate, asOf: dataAsOf }, { rules }] = await Promise.all([
+            this.repo.bounds(),
+            this.settings.get(),
+        ]);
         if (!minDate || !dataAsOf) {
             throw new ApiException(ErrorCode.NO_DATA, HttpStatus.CONFLICT);
         }
@@ -47,6 +55,7 @@ export class MetricsService {
             asOf,
             staleDays: q.staleDays,
             filters: { branchId: q.branchId, repId: q.repId, source: q.source, model: q.model },
+            rules,
         };
     }
 
@@ -56,7 +65,7 @@ export class MetricsService {
     }
 
     async overview(q: MetricsQuery) {
-        const { range, asOf, staleDays, filters } = await this.resolve(q);
+        const { range, asOf, staleDays, filters, rules } = await this.resolve(q);
         const prev = previousRange(range);
 
         // Targets exist per branch per month; they only compare to numbers that are not narrowed further.
@@ -96,7 +105,7 @@ export class MetricsService {
                 deltaPct: deltaPct(value, previous),
                 target: target === null ? null : round(target, 1),
                 attainment: round(attainment),
-                status: withHealth ? healthFor(attainment) : ('neutral' as Health),
+                status: withHealth ? healthFor(attainment, rules.health) : ('neutral' as Health),
             };
         };
 
@@ -104,12 +113,17 @@ export class MetricsService {
         const revenueAttainment = ratio(cur.revenue, curTarget?.revenue ?? null);
 
         const branches = branchRows.map((b) =>
-            this.branchRow(b, range, targetRows, targetsComparable),
+            this.branchRow(b, range, targetRows, targetsComparable, rules),
         );
+        if (rules.healthMode === 'relative') {
+            const ranked = relativeHealth(branches.map((b) => b.attainment));
+            branches.forEach((b, i) => (b.status = ranked[i]));
+        }
         const headline = buildHeadline({
             groupConversion: conversion(cur),
             revenueAttainment,
             staleCount: pipeline.staleCount,
+            rules,
             branches: branches.map((b) => ({
                 name: b.name,
                 leads: b.leads,
@@ -160,6 +174,7 @@ export class MetricsService {
         range: DateRange,
         targetRows: Awaited<ReturnType<MetricsRepository['targets']>>,
         comparable: boolean,
+        rules: Rules,
     ) {
         const mine: MonthlyTarget[] = targetRows
             .filter((t) => t.branchId === b.id)
@@ -177,7 +192,7 @@ export class MetricsService {
             attainment: round(attainment),
             conversion: round(ratio(b.cohortDelivered, b.leads)),
             avgDaysToDeliver: round(b.avgDays, 1),
-            status: healthFor(attainment),
+            status: healthFor(attainment, rules.health) as Health,
             openCount: b.openCount,
             openValue: b.openValue,
             staleCount: b.staleCount,
@@ -214,7 +229,8 @@ export class MetricsService {
     }
 
     async funnel(q: MetricsQuery) {
-        const { range, filters } = await this.resolve(q);
+        const { range, filters, rules } = await this.resolve(q);
+        const fixableReasons = rules.fixableLossReasons;
         const [reach, lostRows] = await Promise.all([
             this.repo.stageReach(range, filters),
             this.repo.lostBreakdown(range, filters),
@@ -247,7 +263,7 @@ export class MetricsService {
             const key = reasonKey(row.reason);
             const cur = byReason.get(key) ?? { count: 0, value: 0 };
             byReason.set(key, { count: cur.count + row.n, value: cur.value + row.value });
-            if (FIXABLE_LOSS_REASONS.includes(key)) {
+            if (fixableReasons.includes(key)) {
                 fixable.count += row.n;
                 fixable.value += row.value;
             }
@@ -268,7 +284,7 @@ export class MetricsService {
                     .map(([reason, v]) => ({
                         reason,
                         ...v,
-                        fixable: FIXABLE_LOSS_REASONS.includes(reason),
+                        fixable: fixableReasons.includes(reason),
                     }))
                     .sort((a, b) => b.count - a.count),
                 byStageReason: lostRows

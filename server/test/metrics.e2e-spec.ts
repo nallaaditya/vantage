@@ -170,4 +170,33 @@ describe('Metrics (e2e)', () => {
             expect(body.items.every((r: { branchId: string }) => r.branchId === 'B3')).toBe(true);
         });
     });
+
+    describe('rules from settings', () => {
+        const put = (body: object) =>
+            request(app.getHttpServer()).put(api('/settings')).send(body).expect(200);
+        afterEach(async () => {
+            await request(app.getHttpServer()).post(api('/settings/reset/rules')).expect(201);
+        });
+
+        it('relative mode ranks branches instead of judging them against targets', async () => {
+            const before = (await get('/metrics/overview').expect(200)).body.branches;
+            expect(new Set(before.map((b: { status: string }) => b.status))).toEqual(
+                new Set(['bad']),
+            );
+
+            const rules = (await get('/settings').expect(200)).body.rules;
+            await put({ rules: { ...rules, healthMode: 'relative' } });
+            const after = (await get('/metrics/overview').expect(200)).body;
+            const statuses = after.branches.map((b: { status: string }) => b.status);
+            expect(statuses).toEqual(expect.arrayContaining(['good', 'bad']));
+            expect(after.headline.key).not.toBe('headline.behindTarget');
+        });
+
+        it('a looser threshold changes the status of the same numbers', async () => {
+            const rules = (await get('/settings').expect(200)).body.rules;
+            await put({ rules: { ...rules, health: { good: 0.3, warn: 0.05 } } });
+            const { body } = await get('/metrics/overview').expect(200);
+            expect(body.kpis.revenue.status).not.toBe('bad');
+        });
+    });
 });

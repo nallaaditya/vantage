@@ -1,4 +1,4 @@
-import { buildHeadline, deltaPct, healthFor, ratio } from './metrics.calc';
+import { buildHeadline, deltaPct, healthFor, ratio, relativeHealth } from './metrics.calc';
 
 describe('metrics.calc', () => {
     it('ratio and deltaPct never divide by zero', () => {
@@ -58,6 +58,21 @@ describe('metrics.calc', () => {
             expect(buildHeadline({ ...none, revenueAttainment: 0.95, staleCount: 0 }).key).toBe(
                 'headline.onTrack',
             );
+        });
+    });
+
+    describe('relativeHealth', () => {
+        it('ranks thirds against each other and ignores missing values', () => {
+            expect(relativeHealth([0.1, 0.5, 0.3, null, 0.2, 0.4])).toEqual([
+                'bad',
+                'good',
+                'warn',
+                'neutral',
+                'bad',
+                'good',
+            ]);
+            expect(relativeHealth([0.2])).toEqual(['neutral']);
+            expect(relativeHealth([0.2, 0.1])).toEqual(['good', 'bad']);
         });
     });
 });
