@@ -1,0 +1,522 @@
+{
+  "brand": {
+    "tagline": "经销商智能分析"
+  },
+  "nav": {
+    "group": {
+      "intelligence": "智能",
+      "analytics": "分析",
+      "data": "数据",
+      "settings": "设置"
+    },
+    "actions": "行动中心",
+    "assistant": "AI 助手",
+    "overview": "概览",
+    "branches": "门店",
+    "reps": "销售顾问",
+    "funnel": "漏斗",
+    "forecast": "预测",
+    "leads": "线索",
+    "import": "导入",
+    "downloads": "下载",
+    "settings": "设置",
+    "main": "主导航"
+  },
+  "theme": {
+    "label": "主题",
+    "auto": "自动",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "page": {
+    "comingSoon": "将在后续阶段推出",
+    "comingSoonHint": "此页面在开发计划中，目前尚不可用。"
+  },
+  "errors": {
+    "INTERNAL_ERROR": "我们这边出了点问题，请重试。",
+    "VALIDATION_FAILED": "部分信息无效。",
+    "NOT_FOUND": "找不到您请求的内容。",
+    "RATE_LIMITED": "请求过多，请稍候。",
+    "BAD_REQUEST": "无法理解该请求。",
+    "NETWORK_ERROR": "无法连接到服务器。请检查网络后重试。",
+    "NO_DATA": "还没有数据。请先加载数据集。",
+    "FORBIDDEN": "您没有执行此操作的权限。",
+    "STORAGE_NOT_CONFIGURED": "此服务器尚未配置文件存储。",
+    "FILE_TOO_LARGE": "文件过大，上限为 100 MB。",
+    "UPLOAD_INCOMPLETE": "上传未完成，请重新上传文件。",
+    "FILE_UNREADABLE": "无法读取该文件。请上传有效的 Excel (.xlsx) 文件。",
+    "MAPPING_INVALID": "列映射有问题，请检查高亮的字段。",
+    "JOB_NOT_READY": "该文件尚未准备好。",
+    "UNSUPPORTED_FILE": "请选择 Excel (.xlsx) 文件。"
+  },
+  "health": {
+    "good": "正常",
+    "warn": "留意",
+    "bad": "立即处理",
+    "neutral": "无目标"
+  },
+  "state": {
+    "errorTitle": "无法加载",
+    "retry": "重试",
+    "requestId": "请求 ID",
+    "loading": "加载中",
+    "dismiss": "关闭"
+  },
+  "headline": {
+    "branchLagging": "{{branch}}的线索转化率为 {{conversion}}%，集团为 {{groupConversion}}%：{{leads}} 条线索仅成交 {{units}} 辆。",
+    "behindTarget": "本期收入为目标的 {{attainment}}%。",
+    "onTrack": "业务运行正常，本期没有紧急问题。",
+    "staleLeads_other": "有 {{count}} 条未结线索已经沉寂，需要跟进。"
+  },
+  "kpi": {
+    "revenue": "收入",
+    "units": "交付车辆",
+    "leads": "新线索",
+    "conversion": "转化率",
+    "avgDays": "交付天数",
+    "pipeline": "在途漏斗",
+    "atRisk": "正在变冷",
+    "ofTarget": "目标 {{target}} 的 {{pct}}",
+    "quietFor": "{{days}} 天以上无联系",
+    "vsPrevious": "较上一期",
+    "leadsWon": "新线索已交付",
+    "leadsCount_other": "{{count}} 条线索"
+  },
+  "filters": {
+    "period": "时间段",
+    "presetAll": "全部时间",
+    "preset30d": "最近 30 天",
+    "preset90d": "最近 90 天",
+    "presetMonth": "本月",
+    "presetCustom": "自定义",
+    "from": "起",
+    "to": "止",
+    "branch": "门店",
+    "allBranches": "所有门店",
+    "source": "来源",
+    "allSources": "所有来源",
+    "model": "车型",
+    "allModels": "所有车型",
+    "asOf": "数据截至 {{date}}"
+  },
+  "source": {
+    "walk_in": "到店",
+    "website": "官网",
+    "referral": "转介绍",
+    "social_media": "社交媒体",
+    "phone_enquiry": "电话咨询",
+    "auto_expo": "车展"
+  },
+  "onboarding": {
+    "title": "欢迎使用 {{brand}}",
+    "subtitle": "从原始经销商数据到决策，只需三步。",
+    "data": {
+      "title": "数据",
+      "body": "连接数据源。今天我们加载随题附带的经销商导出数据：5 家门店、30 名销售顾问和 510 条线索。"
+    },
+    "analytics": {
+      "title": "分析",
+      "body": "查看整个集团、每家门店和每位销售的收入、转化率和销售漏斗。"
+    },
+    "intelligence": {
+      "title": "智能",
+      "body": "获得按优先级排序的待处理事项，并标明涉及的金额。"
+    },
+    "cta": "加载经销商数据",
+    "loading": "正在加载数据…",
+    "hint": "可放心重复：再次加载只会更新相同的记录。"
+  },
+  "overview": {
+    "title": "概览",
+    "comparing": "对比 {{from}} 至 {{to}}",
+    "trend": "按月收入",
+    "trendSub": "已交付收入与目标对比",
+    "league": "门店",
+    "leagueSub": "选择一家门店，查看其销售顾问、漏斗和行动",
+    "actions": "需要关注的事项",
+    "actionsAll": "查看全部行动",
+    "noActions": "目前没有需要关注的事项。",
+    "revenue": "收入",
+    "target": "目标",
+    "empty": "此时间段没有数据。",
+    "table": {
+      "branch": "门店",
+      "revenue": "收入",
+      "vsTarget": "对比目标",
+      "cars": "车辆",
+      "conversion": "转化率",
+      "days": "天数",
+      "stale": "正在变冷"
+    }
+  },
+  "severity": {
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "insightCard": {
+    "atStake": "涉及金额",
+    "viewBranch": "打开门店",
+    "viewRep": "打开销售顾问",
+    "nextStep": "下一步"
+  },
+  "insights": {
+    "stale_leads": {
+      "summary": "{{branch}}已有 {{days}} 天以上没有动态，最久的已沉寂 {{oldestDays}} 天。",
+      "action": "请 {{rep}} 今天就联系这些客户。",
+      "title_other": "{{rep}}有 {{count}} 条线索正在变冷"
+    },
+    "overdue_deals": {
+      "summary": "仍未交付，最多已逾期 {{maxOverdueDays}} 天。",
+      "action": "与门店经理逐笔复盘，并设定新的成交日期。",
+      "title_other": "{{branch}}有 {{count}} 笔订单已超过预计成交日期"
+    },
+    "lagging_branch": {
+      "title": "{{branch}}转化率 {{conversion}}%，集团为 {{groupConversion}}%",
+      "summary": "{{leads}} 条线索成交 {{units}} 辆。按集团转化率本可多卖约 {{missedUnits}} 辆。",
+      "action": "本周与门店经理一起复盘线索跟进和金融审批。"
+    },
+    "lagging_rep": {
+      "title": "{{rep}}的线索转化率为 {{conversion}}%",
+      "summary": "{{branch}}：{{leads}} 条线索成交 {{units}} 辆，集团为 {{groupConversion}}%。",
+      "action": "安排与业绩突出的同事结对，一起复盘丢单案例。"
+    },
+    "behind_target": {
+      "title": "收入为目标的 {{attainment}}%",
+      "summary": "目标 {{target}}，已交付 {{revenue}}。",
+      "action": "处理这一差距之前，先确认目标是否与当前产能相符。"
+    },
+    "fixable_losses": {
+      "summary": "最常见原因：{{topReason}}。",
+      "action": "与门店商定对策：加快金融审批，并建立跟进规则。",
+      "title_other": "{{branch}}有 {{count}} 笔订单因可改善的原因流失"
+    },
+    "delivery_delays": {
+      "title": "{{total}} 次交付中有 {{count}} 次延迟（{{share}}%）",
+      "summary": "主要原因：{{topReason}}（{{topReasonCount}} 例）。",
+      "action": "下单时就与客户确认交付日期，并清理精品配件和物流积压。"
+    }
+  },
+  "breadcrumb": {
+    "label": "面包屑导航"
+  },
+  "branches": {
+    "title": "门店",
+    "subtitle": "对比各门店，再打开其中一家查看销售顾问、漏斗和行动。",
+    "reps": "本店销售顾问",
+    "repsSub": "按收入排序。打开销售顾问可查看其个人数据。",
+    "funnel": "线索在哪里流失",
+    "actions": "本店待办行动",
+    "notFound": "未找到该门店。"
+  },
+  "reps": {
+    "title": "销售顾问",
+    "subtitle": "按收入排序的销售顾问。",
+    "all": "全部销售顾问",
+    "table": {
+      "rep": "销售顾问",
+      "branch": "门店",
+      "revenue": "收入",
+      "cars": "车辆",
+      "leads": "线索",
+      "conversion": "转化率",
+      "days": "天数",
+      "stale": "正在变冷"
+    },
+    "lagging": "落后",
+    "notFound": "未找到该销售顾问。",
+    "noTarget": "目标按门店设定，因此销售顾问没有目标。",
+    "actions": "该销售顾问的待办行动"
+  },
+  "funnel": {
+    "title": "漏斗",
+    "subtitle": "有多少线索到达每个阶段，以及其余线索为何流失。",
+    "stages": "到达各阶段的线索",
+    "stagesSub": "来自本期创建的线索",
+    "lostReasons": "线索流失原因",
+    "lostReasonsSub": "经销商可以改善的原因已高亮显示",
+    "fixable": "可改善",
+    "other": "其他",
+    "reached": "到达",
+    "ofPrevious": "占上一阶段",
+    "lostFixable": "其中 {{count}} 条因经销商可以改善的原因流失（{{value}}）",
+    "empty": "此时间段没有线索。",
+    "stage": {
+      "new": "新线索",
+      "contacted": "已联系",
+      "test_drive": "试驾",
+      "negotiation": "洽谈",
+      "order_placed": "已下单",
+      "delivered": "已交付"
+    },
+    "lostTotal_other": "流失 {{count}} 条线索，价值 {{value}}"
+  },
+  "actions": {
+    "title": "行动中心",
+    "subtitle": "需要关注的事项，按紧急程度和涉及金额排序。",
+    "empty": "此视图下没有需要关注的事项。",
+    "summary_other": "共 {{count}} 项行动，最紧急的在前"
+  },
+  "status": {
+    "new": "新建",
+    "contacted": "已联系",
+    "test_drive": "试驾",
+    "negotiation": "洽谈",
+    "order_placed": "已下单",
+    "delivered": "已交付",
+    "lost": "已流失"
+  },
+  "downloads": {
+    "title": "下载",
+    "subtitle": "导出文件和导入中被拒绝的行会在这里保留 7 天。",
+    "empty": "这里还没有内容",
+    "emptyHint": "导出线索或运行导入后，文件会显示在这里。",
+    "exportStarted": "已开始导出，完成后会出现在下载中。",
+    "type": {
+      "import_leads": "线索导入",
+      "export_leads": "线索导出"
+    },
+    "status": {
+      "queued": "等待中",
+      "running": "运行中",
+      "succeeded": "已完成",
+      "failed": "失败"
+    },
+    "progress_other": "已处理 {{count}} 行",
+    "importResult": "已保存 {{saved}} 行，拒绝 {{rejected}} 行",
+    "exportResult_other": "已导出 {{count}} 条线索",
+    "download": "下载",
+    "downloadRejected": "下载被拒绝的行",
+    "delete": "移除",
+    "expires": "可用至 {{date}}",
+    "running_other": "{{count}} 个任务运行中"
+  },
+  "import": {
+    "title": "导入",
+    "subtitle": "导入您自己的数据：上传 Excel 文件，匹配列，然后加载线索。",
+    "tabsLabel": "导入分区",
+    "tabs": {
+      "upload": "上传 Excel",
+      "connectors": "连接器",
+      "history": "历史"
+    },
+    "back": "返回",
+    "steps": {
+      "label": "导入步骤",
+      "upload": "上传",
+      "map": "匹配列",
+      "review": "检查",
+      "run": "导入"
+    },
+    "upload": {
+      "drop": "将 Excel 文件拖到这里",
+      "hint": "Excel (.xlsx)，最大 100 MB。文件会分块直接发送到安全存储，因此大文件也没问题。文件中的门店和销售顾问必须已经存在。",
+      "choose": "选择文件",
+      "uploading": "正在上传 {{name}}",
+      "reading": "正在读取工作簿"
+    },
+    "map": {
+      "title": "哪一列对应什么？",
+      "hint": "每个表格列只能填充一个字段。姓名和车型可以把多列合并为一个字段。",
+      "sheet": "工作表",
+      "column": "列",
+      "none": "不导入",
+      "choose": "选择一列",
+      "addColumn": "再添加一列",
+      "remove": "移除 {{column}}",
+      "separator": "连接符",
+      "example": "例如",
+      "required": "必填",
+      "missing": "尚未匹配：{{fields}}",
+      "next": "检查行"
+    },
+    "field": {
+      "id": "线索 ID",
+      "customerName": "客户姓名",
+      "phone": "电话",
+      "source": "来源",
+      "model": "车型",
+      "status": "状态",
+      "repId": "销售顾问 ID",
+      "branchId": "门店 ID",
+      "createdAt": "创建日期",
+      "lastActivityAt": "最近活动",
+      "expectedCloseDate": "预计成交日期",
+      "dealValue": "订单金额",
+      "lostReason": "流失原因",
+      "deliveryDate": "交付日期"
+    },
+    "hint": {
+      "status": "以下之一：new, contacted, test drive, negotiation, order placed, delivered, lost",
+      "datetime": "日期。按日在前读取，例如 31/12/2025。",
+      "date": "日期。按日在前读取，例如 31/12/2025。",
+      "money": "数字。可以带 ₹ 和逗号。"
+    },
+    "review": {
+      "summary": "前 {{scanned}} 行中有 {{ok}} 行没有问题",
+      "rejected_other": "将拒绝 {{count}} 行",
+      "note": "这里只检查前几行。导入时会检查整个文件，被拒绝的行会连同原因一起以 Excel 文件返回。",
+      "problems": "将被拒绝的行",
+      "willSave": "将被保存的行",
+      "row": "行",
+      "reason": "原因",
+      "start": "开始导入"
+    },
+    "run": {
+      "working": "正在后台导入",
+      "leaveHint": "您可以离开此页面，进度也会显示在下载中。",
+      "done": "导入完成",
+      "failed": "导入未能完成",
+      "saved_other": "已保存 {{formatted}} 条线索",
+      "rejected_other": "已拒绝 {{formatted}} 行",
+      "viewDashboard": "查看仪表盘",
+      "another": "导入另一个文件"
+    },
+    "connectors": {
+      "hint": "可以为工作区提供数据的来源。Excel 已就绪，其他来源将通过同一连接器接口接入。",
+      "ready": "就绪",
+      "soon": "计划中"
+    },
+    "history": {
+      "empty": "还没有导入记录。",
+      "when": "时间",
+      "source": "来源",
+      "file": "文件",
+      "saved": "已保存",
+      "rejected": "已拒绝"
+    }
+  },
+  "connectors": {
+    "jsonFile": "JSON 文件（示例数据集）",
+    "excel": "Excel 工作簿",
+    "csv": "CSV 文件",
+    "restErp": "ERP / DMS REST API"
+  },
+  "settings": {
+    "title": "设置",
+    "subtitle": "让应用贴合您的工作方式。",
+    "saved": "设置已保存。",
+    "save": "保存",
+    "scope": {
+      "device": "此设备",
+      "account": "所有人"
+    },
+    "appearance": {
+      "title": "外观",
+      "hint": "主题和语言仅保存在此设备上。",
+      "language": "语言"
+    },
+    "currency": {
+      "title": "货币",
+      "hint": "金额以卢比记录。选择其他货币，可按最新汇率换算显示。",
+      "show": "金额显示为",
+      "base": "数据以卢比记录。",
+      "rate": "1 {{code}} = ₹{{rupees}}",
+      "noRate": "目前没有可用汇率，因此金额仍以卢比显示。",
+      "live": "{{date}} 的实时汇率",
+      "manual": "手动汇率",
+      "override": "设置自己的汇率（每 1 {{code}} 对应 ₹）",
+      "useLive": "使用实时汇率",
+      "names": {
+        "INR": "印度卢比",
+        "USD": "美元",
+        "EUR": "欧元",
+        "GBP": "英镑",
+        "JPY": "日元",
+        "CNY": "人民币",
+        "KRW": "韩元",
+        "AED": "阿联酋迪拉姆"
+      }
+    },
+    "analysis": {
+      "title": "分析",
+      "hint": "这些设置会改变所有人看到的数字。",
+      "staleDays": "线索超过多少天算沉寂",
+      "asOf": "将此日期视为今天",
+      "asOfHint": "留空则使用数据中的最近活动日期。示例数据截止于 2025 年 12 月 31 日，所以那一天被视为今天。"
+    },
+    "data": {
+      "title": "数据",
+      "hint": "以空白工作区重新开始。",
+      "reset": "删除所有数据",
+      "confirm": "这会删除所有线索、门店和销售顾问，且无法撤销。",
+      "yes": "是，全部删除",
+      "cancel": "取消"
+    }
+  },
+  "leads": {
+    "title": "线索",
+    "subtitle": "每一条咨询都可搜索。选择若干行或全部匹配项，然后导出。",
+    "search": "搜索",
+    "searchHint": "姓名、电话、线索 ID 或车型",
+    "allStatuses": "所有状态",
+    "col": {
+      "customer": "客户",
+      "branch": "门店 / 销售顾问",
+      "model": "车型",
+      "status": "状态",
+      "created": "创建",
+      "lastActivity": "最近活动",
+      "value": "金额"
+    },
+    "empty": "没有匹配的线索",
+    "emptyHint": "试着去掉一个筛选条件，或搜索其他内容。",
+    "showing": "显示 {{shown}} / {{total}} 条线索",
+    "selected_other": "已选择 {{formatted}} 条线索",
+    "exportSelected": "导出所选",
+    "exportAll": "导出全部匹配项",
+    "selectAllLoaded": "选择所有已加载的线索",
+    "selectRow": "选择 {{name}}",
+    "loadedSelected_other": "已选择全部 {{count}} 条已加载的线索。",
+    "selectAllMatching": "选择全部 {{total}} 条匹配的线索",
+    "allMatchingSelected": "已选择全部 {{total}} 条匹配的线索。",
+    "clear": "清除选择",
+    "loadMore": "加载更多",
+    "end": "这就是这些筛选条件下的全部线索。"
+  },
+  "forecast": {
+    "title": "预测",
+    "subtitle": "{{date}} 之后 30 天的展望，依据最近 {{days}} 天的交付和当前未结线索。",
+    "kpi": {
+      "runRate": "按当前速度未来 30 天",
+      "runRateHint": "基于最近 {{days}} 天",
+      "pipeline": "在途漏斗（加权）",
+      "pipelineHint": "共 {{open}} 未结",
+      "coverage": "漏斗覆盖",
+      "months_other": "{{n}} 个月",
+      "coverageHint": "漏斗可填满的当前速度",
+      "target": "月度目标",
+      "targetHint": "最近三个月平均"
+    },
+    "chart": {
+      "title": "按月收入及未来 30 天",
+      "subtitle": "实心柱为已交付收入，浅色柱为按当前速度的展望。",
+      "actual": "已交付",
+      "outlook": "展望",
+      "next": "未来30天"
+    },
+    "branches": {
+      "title": "按门店",
+      "branch": "门店",
+      "runRate": "未来 30 天",
+      "open": "在途漏斗",
+      "weighted": "加权",
+      "coverage": "覆盖",
+      "target": "月度目标",
+      "leads_other": "{{count}} 条线索",
+      "groupOdds": "集团概率"
+    },
+    "method": "加权漏斗为每条未结线索乘以历史上到达同一阶段并最终交付的线索比例。门店在有 10 条已结案线索到达该阶段后使用自己的历史数据，否则使用集团数据（标记为集团概率）。示例数据中的目标远高于实际销量，请谨慎看待目标对比。",
+    "whatIf": {
+      "title": "如果……",
+      "subtitle": "经销商可以掌控的两个杠杆。拖动它们，看看各自在 30 天内的价值。",
+      "winBack": "挽回因可改善原因流失的线索",
+      "lift": "转化更多新进线索（目前 {{now}}）",
+      "points": "个百分点",
+      "result": "30 天内额外收入",
+      "split": "挽回线索带来 {{winBack}}，转化率提升带来 {{conversion}}",
+      "share": "相当于在当前速度基础上增加 {{pct}}。",
+      "assumptions": "这是情景模拟，而非预测。挽回的线索按订单金额计价（金融未获批、跟进后无回应）。额外成交按每辆已交付车辆的平均收入计价。两者都采用整个数据期间的速度，并折算为 30 天。"
+    }
+  }
+}

@@ -1,0 +1,522 @@
+{
+  "brand": {
+    "tagline": "딜러십 인텔리전스"
+  },
+  "nav": {
+    "group": {
+      "intelligence": "인텔리전스",
+      "analytics": "분석",
+      "data": "데이터",
+      "settings": "설정"
+    },
+    "actions": "액션 센터",
+    "assistant": "AI 어시스턴트",
+    "overview": "개요",
+    "branches": "지점",
+    "reps": "영업 담당",
+    "funnel": "퍼널",
+    "forecast": "예측",
+    "leads": "리드",
+    "import": "가져오기",
+    "downloads": "다운로드",
+    "settings": "설정",
+    "main": "주 메뉴"
+  },
+  "theme": {
+    "label": "테마",
+    "auto": "자동",
+    "light": "라이트",
+    "dark": "다크"
+  },
+  "page": {
+    "comingSoon": "이후 단계에서 제공됩니다",
+    "comingSoonHint": "이 화면은 개발 계획에 포함되어 있으며 아직 사용할 수 없습니다."
+  },
+  "errors": {
+    "INTERNAL_ERROR": "서버에서 문제가 발생했습니다. 다시 시도해 주세요.",
+    "VALIDATION_FAILED": "일부 정보가 올바르지 않습니다.",
+    "NOT_FOUND": "요청하신 항목을 찾을 수 없습니다.",
+    "RATE_LIMITED": "요청이 너무 많습니다. 잠시 기다려 주세요.",
+    "BAD_REQUEST": "요청을 이해할 수 없습니다.",
+    "NETWORK_ERROR": "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.",
+    "NO_DATA": "아직 데이터가 없습니다. 데이터 세트를 불러와 시작하세요.",
+    "FORBIDDEN": "이 작업을 할 권한이 없습니다.",
+    "STORAGE_NOT_CONFIGURED": "이 서버에는 아직 파일 저장소가 설정되어 있지 않습니다.",
+    "FILE_TOO_LARGE": "파일이 너무 큽니다. 최대 100 MB까지 가능합니다.",
+    "UPLOAD_INCOMPLETE": "업로드가 완료되지 않았습니다. 파일을 다시 업로드해 주세요.",
+    "FILE_UNREADABLE": "파일을 읽을 수 없습니다. 올바른 Excel (.xlsx) 파일을 업로드해 주세요.",
+    "MAPPING_INVALID": "열 매핑에 문제가 있습니다. 강조된 필드를 확인해 주세요.",
+    "JOB_NOT_READY": "해당 파일이 아직 준비되지 않았습니다.",
+    "UNSUPPORTED_FILE": "Excel (.xlsx) 파일을 선택해 주세요."
+  },
+  "health": {
+    "good": "순조로움",
+    "warn": "주의",
+    "bad": "즉시 조치",
+    "neutral": "목표 없음"
+  },
+  "state": {
+    "errorTitle": "불러오지 못했습니다",
+    "retry": "다시 시도",
+    "requestId": "요청 ID",
+    "loading": "불러오는 중",
+    "dismiss": "닫기"
+  },
+  "headline": {
+    "branchLagging": "{{branch}}은(는) 리드의 {{conversion}}%를 전환했으며 그룹 평균은 {{groupConversion}}%입니다. 리드 {{leads}}건에서 {{units}}대.",
+    "behindTarget": "이 기간의 매출은 목표의 {{attainment}}%입니다.",
+    "onTrack": "사업이 순조롭습니다. 이 기간에 긴급한 문제는 없습니다.",
+    "staleLeads_other": "진행 중인 리드 {{count}}건이 식었습니다. 후속 연락이 필요합니다."
+  },
+  "kpi": {
+    "revenue": "매출",
+    "units": "인도 대수",
+    "leads": "신규 리드",
+    "conversion": "전환율",
+    "avgDays": "인도까지 일수",
+    "pipeline": "진행 중 파이프라인",
+    "atRisk": "식어 가는 중",
+    "ofTarget": "목표 {{target}}의 {{pct}}",
+    "quietFor": "{{days}}일 이상 연락 없음",
+    "vsPrevious": "이전 기간 대비",
+    "leadsWon": "인도까지 이어진 신규 리드",
+    "leadsCount_other": "리드 {{count}}건"
+  },
+  "filters": {
+    "period": "기간",
+    "presetAll": "전체 기간",
+    "preset30d": "최근 30일",
+    "preset90d": "최근 90일",
+    "presetMonth": "이번 달",
+    "presetCustom": "직접 지정",
+    "from": "시작",
+    "to": "종료",
+    "branch": "지점",
+    "allBranches": "모든 지점",
+    "source": "유입 경로",
+    "allSources": "모든 유입 경로",
+    "model": "모델",
+    "allModels": "모든 모델",
+    "asOf": "데이터 기준일 {{date}}"
+  },
+  "source": {
+    "walk_in": "방문",
+    "website": "웹사이트",
+    "referral": "소개",
+    "social_media": "소셜 미디어",
+    "phone_enquiry": "전화 문의",
+    "auto_expo": "모터쇼"
+  },
+  "onboarding": {
+    "title": "{{brand}}에 오신 것을 환영합니다",
+    "subtitle": "원시 딜러십 데이터에서 의사결정까지 세 단계.",
+    "data": {
+      "title": "데이터",
+      "body": "데이터 소스를 연결합니다. 오늘은 과제와 함께 제공된 딜러십 데이터를 불러옵니다. 지점 5곳, 영업 담당 30명, 리드 510건입니다."
+    },
+    "analytics": {
+      "title": "분석",
+      "body": "그룹 전체, 각 지점, 각 영업 담당의 매출, 전환율, 파이프라인을 확인하세요."
+    },
+    "intelligence": {
+      "title": "인텔리전스",
+      "body": "무엇을 고쳐야 하는지 우선순위 목록과 걸려 있는 금액을 함께 받아 보세요."
+    },
+    "cta": "딜러십 데이터 불러오기",
+    "loading": "데이터를 불러오는 중…",
+    "hint": "반복해도 안전합니다. 다시 불러오면 같은 레코드가 갱신됩니다."
+  },
+  "overview": {
+    "title": "개요",
+    "comparing": "{{from}}~{{to}}와 비교",
+    "trend": "월별 매출",
+    "trendSub": "목표 대비 인도 매출",
+    "league": "지점",
+    "leagueSub": "지점을 선택하면 담당자, 퍼널, 액션을 볼 수 있습니다",
+    "actions": "주의가 필요한 사항",
+    "actionsAll": "모든 액션 보기",
+    "noActions": "지금은 주의가 필요한 사항이 없습니다.",
+    "revenue": "매출",
+    "target": "목표",
+    "empty": "이 기간에는 데이터가 없습니다.",
+    "table": {
+      "branch": "지점",
+      "revenue": "매출",
+      "vsTarget": "목표 대비",
+      "cars": "대수",
+      "conversion": "전환율",
+      "days": "일수",
+      "stale": "식어 가는 중"
+    }
+  },
+  "severity": {
+    "high": "높음",
+    "medium": "중간",
+    "low": "낮음"
+  },
+  "insightCard": {
+    "atStake": "걸린 금액",
+    "viewBranch": "지점 열기",
+    "viewRep": "담당자 열기",
+    "nextStep": "다음 단계"
+  },
+  "insights": {
+    "stale_leads": {
+      "summary": "{{branch}}에서 {{days}}일 이상 활동이 없습니다. 가장 오래된 건은 {{oldestDays}}일째 조용합니다.",
+      "action": "{{rep}}에게 오늘 중으로 이 고객들에게 연락하도록 요청하세요.",
+      "title_other": "{{rep}} 담당 리드 {{count}}건이 식어 가고 있습니다"
+    },
+    "overdue_deals": {
+      "summary": "아직 인도되지 않았으며 최대 {{maxOverdueDays}}일 지연되었습니다.",
+      "action": "지점장과 각 거래를 검토하고 새로운 마감일을 정하세요.",
+      "title_other": "{{branch}}에서 예상 마감일이 지난 거래 {{count}}건"
+    },
+    "lagging_branch": {
+      "title": "{{branch}} 전환율 {{conversion}}%, 그룹은 {{groupConversion}}%",
+      "summary": "리드 {{leads}}건에서 {{units}}대. 그룹 전환율이었다면 약 {{missedUnits}}대를 더 팔았을 것입니다.",
+      "action": "이번 주에 지점장과 리드 후속 조치 및 금융 승인을 점검하세요."
+    },
+    "lagging_rep": {
+      "title": "{{rep}}의 리드 전환율은 {{conversion}}%입니다",
+      "summary": "{{branch}}: 리드 {{leads}}건에서 {{units}}대, 그룹은 {{groupConversion}}%입니다.",
+      "action": "성과가 좋은 담당자와 짝지어 놓친 거래를 함께 검토하세요."
+    },
+    "behind_target": {
+      "title": "매출이 목표의 {{attainment}}%입니다",
+      "summary": "목표 {{target}} 대비 {{revenue}}가 인도되었습니다.",
+      "action": "이 격차에 대응하기 전에 목표가 현재 역량에 맞는지 확인하세요."
+    },
+    "fixable_losses": {
+      "summary": "가장 많은 사유: {{topReason}}.",
+      "action": "지점과 해결책을 정하세요. 금융 승인 속도를 높이고 후속 연락 규칙을 마련합니다.",
+      "title_other": "{{branch}}에서 개선 가능한 사유로 놓친 거래 {{count}}건"
+    },
+    "delivery_delays": {
+      "title": "인도 {{total}}건 중 {{count}}건 지연 ({{share}}%)",
+      "summary": "주요 원인: {{topReason}} ({{topReasonCount}}건).",
+      "action": "주문 시점에 고객과 인도일을 확정하고, 액세서리와 물류 적체를 해소하세요."
+    }
+  },
+  "breadcrumb": {
+    "label": "이동 경로"
+  },
+  "branches": {
+    "title": "지점",
+    "subtitle": "지점을 비교하고, 하나를 열어 담당자, 퍼널, 액션을 확인하세요.",
+    "reps": "이 지점의 담당자",
+    "repsSub": "매출 순. 담당자를 열면 개인별 수치를 볼 수 있습니다.",
+    "funnel": "리드가 이탈하는 지점",
+    "actions": "이 지점을 위한 액션",
+    "notFound": "이 지점을 찾을 수 없습니다."
+  },
+  "reps": {
+    "title": "영업 담당",
+    "subtitle": "매출 순으로 정렬한 영업 담당자.",
+    "all": "모든 담당자",
+    "table": {
+      "rep": "담당자",
+      "branch": "지점",
+      "revenue": "매출",
+      "cars": "대수",
+      "leads": "리드",
+      "conversion": "전환율",
+      "days": "일수",
+      "stale": "식어 가는 중"
+    },
+    "lagging": "부진",
+    "notFound": "이 담당자를 찾을 수 없습니다.",
+    "noTarget": "목표는 지점 단위로 설정되므로 담당자에게는 목표가 표시되지 않습니다.",
+    "actions": "이 담당자를 위한 액션"
+  },
+  "funnel": {
+    "title": "퍼널",
+    "subtitle": "각 단계에 도달한 리드 수와 나머지가 이탈한 이유.",
+    "stages": "단계별 도달 리드",
+    "stagesSub": "이 기간에 생성된 리드 중",
+    "lostReasons": "리드를 놓친 이유",
+    "lostReasonsSub": "딜러십이 개선할 수 있는 사유를 강조해 표시합니다",
+    "fixable": "개선 가능",
+    "other": "기타",
+    "reached": "도달",
+    "ofPrevious": "이전 단계 중",
+    "lostFixable": "이 중 {{count}}건은 딜러십이 개선할 수 있는 사유입니다 ({{value}})",
+    "empty": "이 기간에는 리드가 없습니다.",
+    "stage": {
+      "new": "신규 리드",
+      "contacted": "연락 완료",
+      "test_drive": "시승",
+      "negotiation": "협상",
+      "order_placed": "주문",
+      "delivered": "인도 완료"
+    },
+    "lostTotal_other": "리드 {{count}}건 이탈, 가치 {{value}}"
+  },
+  "actions": {
+    "title": "액션 센터",
+    "subtitle": "주의가 필요한 사항을 긴급도와 걸린 금액 순으로 보여 줍니다.",
+    "empty": "이 보기에서는 주의가 필요한 사항이 없습니다.",
+    "summary_other": "액션 {{count}}건, 긴급한 순"
+  },
+  "status": {
+    "new": "신규",
+    "contacted": "연락 완료",
+    "test_drive": "시승",
+    "negotiation": "협상",
+    "order_placed": "주문",
+    "delivered": "인도 완료",
+    "lost": "이탈"
+  },
+  "downloads": {
+    "title": "다운로드",
+    "subtitle": "내보내기 파일과 가져오기에서 거부된 행은 여기에 7일간 보관됩니다.",
+    "empty": "아직 아무것도 없습니다",
+    "emptyHint": "리드를 내보내거나 가져오기를 실행하면 파일이 여기에 표시됩니다.",
+    "exportStarted": "내보내기를 시작했습니다. 다운로드에 표시됩니다.",
+    "type": {
+      "import_leads": "리드 가져오기",
+      "export_leads": "리드 내보내기"
+    },
+    "status": {
+      "queued": "대기 중",
+      "running": "실행 중",
+      "succeeded": "완료",
+      "failed": "실패"
+    },
+    "progress_other": "{{count}}행 처리됨",
+    "importResult": "{{saved}}건 저장, {{rejected}}건 거부",
+    "exportResult_other": "리드 {{count}}건 내보냄",
+    "download": "다운로드",
+    "downloadRejected": "거부된 행 다운로드",
+    "delete": "삭제",
+    "expires": "{{date}}까지 사용 가능",
+    "running_other": "작업 {{count}}건 실행 중"
+  },
+  "import": {
+    "title": "가져오기",
+    "subtitle": "직접 가진 데이터를 가져옵니다. Excel 파일을 업로드하고 열을 맞춘 뒤 리드를 불러오세요.",
+    "tabsLabel": "가져오기 섹션",
+    "tabs": {
+      "upload": "Excel 업로드",
+      "connectors": "커넥터",
+      "history": "기록"
+    },
+    "back": "뒤로",
+    "steps": {
+      "label": "가져오기 단계",
+      "upload": "업로드",
+      "map": "열 맞추기",
+      "review": "검토",
+      "run": "가져오기"
+    },
+    "upload": {
+      "drop": "Excel 파일을 여기에 놓으세요",
+      "hint": "Excel (.xlsx), 최대 100 MB. 파일은 조각으로 나뉘어 보안 저장소로 바로 전송되므로 큰 파일도 괜찮습니다. 파일에 있는 지점과 영업 담당은 이미 등록되어 있어야 합니다.",
+      "choose": "파일 선택",
+      "uploading": "{{name}} 업로드 중",
+      "reading": "통합 문서 읽는 중"
+    },
+    "map": {
+      "title": "어떤 열에 무엇이 들어 있나요?",
+      "hint": "스프레드시트의 각 열은 하나의 필드에만 사용할 수 있습니다. 이름과 모델은 여러 열을 합칠 수 있습니다.",
+      "sheet": "시트",
+      "column": "열",
+      "none": "가져오지 않음",
+      "choose": "열 선택",
+      "addColumn": "열 추가",
+      "remove": "{{column}} 제거",
+      "separator": "연결 문자",
+      "example": "예",
+      "required": "필수",
+      "missing": "아직 맞추지 않음: {{fields}}",
+      "next": "행 검토"
+    },
+    "field": {
+      "id": "리드 ID",
+      "customerName": "고객 이름",
+      "phone": "전화번호",
+      "source": "유입 경로",
+      "model": "모델",
+      "status": "상태",
+      "repId": "영업 담당 ID",
+      "branchId": "지점 ID",
+      "createdAt": "생성일",
+      "lastActivityAt": "마지막 활동",
+      "expectedCloseDate": "예상 마감일",
+      "dealValue": "거래 금액",
+      "lostReason": "이탈 사유",
+      "deliveryDate": "인도일"
+    },
+    "hint": {
+      "status": "다음 중 하나: new, contacted, test drive, negotiation, order placed, delivered, lost",
+      "datetime": "날짜. 일이 앞에 오는 형식(31/12/2025)으로 읽습니다.",
+      "date": "날짜. 일이 앞에 오는 형식(31/12/2025)으로 읽습니다.",
+      "money": "숫자. ₹와 쉼표가 있어도 됩니다."
+    },
+    "review": {
+      "summary": "처음 {{scanned}}행 중 {{ok}}행이 정상으로 보입니다",
+      "rejected_other": "{{count}}행이 거부됩니다",
+      "note": "여기서는 처음 몇 행만 확인합니다. 전체 파일은 가져오는 동안 검사하며, 거부된 행은 사유와 함께 Excel 파일로 돌려드립니다.",
+      "problems": "거부될 행",
+      "willSave": "저장될 행",
+      "row": "행",
+      "reason": "사유",
+      "start": "가져오기 시작"
+    },
+    "run": {
+      "working": "백그라운드에서 가져오는 중",
+      "leaveHint": "이 페이지를 떠나도 됩니다. 진행 상황은 다운로드에도 표시됩니다.",
+      "done": "가져오기 완료",
+      "failed": "가져오기를 완료하지 못했습니다",
+      "saved_other": "리드 {{formatted}}건 저장됨",
+      "rejected_other": "{{formatted}}행 거부됨",
+      "viewDashboard": "대시보드 보기",
+      "another": "다른 파일 가져오기"
+    },
+    "connectors": {
+      "hint": "워크스페이스에 데이터를 공급할 수 있는 소스입니다. Excel은 사용 가능하며, 나머지는 같은 커넥터 인터페이스로 연결됩니다.",
+      "ready": "사용 가능",
+      "soon": "예정"
+    },
+    "history": {
+      "empty": "아직 가져오기 기록이 없습니다.",
+      "when": "일시",
+      "source": "소스",
+      "file": "파일",
+      "saved": "저장됨",
+      "rejected": "거부됨"
+    }
+  },
+  "connectors": {
+    "jsonFile": "JSON 파일 (샘플 데이터 세트)",
+    "excel": "Excel 통합 문서",
+    "csv": "CSV 파일",
+    "restErp": "ERP / DMS REST API"
+  },
+  "settings": {
+    "title": "설정",
+    "subtitle": "앱을 나의 업무 방식에 맞추세요.",
+    "saved": "설정이 저장되었습니다.",
+    "save": "저장",
+    "scope": {
+      "device": "이 기기",
+      "account": "모두"
+    },
+    "appearance": {
+      "title": "화면",
+      "hint": "테마와 언어는 이 기기에만 저장됩니다.",
+      "language": "언어"
+    },
+    "currency": {
+      "title": "통화",
+      "hint": "금액은 루피로 기록됩니다. 다른 통화를 선택하면 최신 환율로 환산해 볼 수 있습니다.",
+      "show": "금액 표시 통화",
+      "base": "데이터는 루피로 기록되어 있습니다.",
+      "rate": "1 {{code}} = ₹{{rupees}}",
+      "noRate": "현재 사용할 수 있는 환율이 없어 금액은 루피로 유지됩니다.",
+      "live": "{{date}} 실시간 환율",
+      "manual": "수동 환율",
+      "override": "직접 환율 설정 (1 {{code}}당 ₹)",
+      "useLive": "실시간 환율 사용",
+      "names": {
+        "INR": "인도 루피",
+        "USD": "미국 달러",
+        "EUR": "유로",
+        "GBP": "영국 파운드",
+        "JPY": "일본 엔",
+        "CNY": "중국 위안",
+        "KRW": "한국 원",
+        "AED": "UAE 디르함"
+      }
+    },
+    "analysis": {
+      "title": "분석",
+      "hint": "이 설정은 모두에게 보이는 수치를 바꿉니다.",
+      "staleDays": "리드가 식었다고 보는 기준(일)",
+      "asOf": "이 날짜를 오늘로 간주",
+      "asOfHint": "비워 두면 데이터의 가장 최근 활동일을 사용합니다. 샘플 데이터는 2025년 12월 31일에 끝나므로 그날이 오늘로 간주됩니다."
+    },
+    "data": {
+      "title": "데이터",
+      "hint": "빈 워크스페이스로 다시 시작합니다.",
+      "reset": "모든 데이터 삭제",
+      "confirm": "모든 리드, 지점, 담당자가 삭제됩니다. 되돌릴 수 없습니다.",
+      "yes": "예, 모두 삭제",
+      "cancel": "취소"
+    }
+  },
+  "leads": {
+    "title": "리드",
+    "subtitle": "모든 문의를 검색할 수 있습니다. 행을 고르거나 조건에 맞는 전체를 선택해 내보내세요.",
+    "search": "검색",
+    "searchHint": "이름, 전화번호, 리드 ID 또는 모델",
+    "allStatuses": "모든 상태",
+    "col": {
+      "customer": "고객",
+      "branch": "지점 / 담당자",
+      "model": "모델",
+      "status": "상태",
+      "created": "생성",
+      "lastActivity": "마지막 활동",
+      "value": "금액"
+    },
+    "empty": "일치하는 리드가 없습니다",
+    "emptyHint": "필터를 하나 제거하거나 다른 검색어를 입력해 보세요.",
+    "showing": "전체 {{total}}건 중 {{shown}}건 표시",
+    "selected_other": "리드 {{formatted}}건 선택됨",
+    "exportSelected": "선택 항목 내보내기",
+    "exportAll": "일치하는 전체 내보내기",
+    "selectAllLoaded": "불러온 리드 모두 선택",
+    "selectRow": "{{name}} 선택",
+    "loadedSelected_other": "불러온 리드 {{count}}건이 모두 선택되었습니다.",
+    "selectAllMatching": "일치하는 리드 {{total}}건 모두 선택",
+    "allMatchingSelected": "일치하는 리드 {{total}}건이 모두 선택되었습니다.",
+    "clear": "선택 해제",
+    "loadMore": "더 불러오기",
+    "end": "이 필터의 리드는 여기까지입니다."
+  },
+  "forecast": {
+    "title": "예측",
+    "subtitle": "{{date}} 이후 30일의 전망. 최근 {{days}}일의 인도 실적과 현재 진행 중인 건을 기준으로 합니다.",
+    "kpi": {
+      "runRate": "현재 속도로 앞으로 30일",
+      "runRateHint": "최근 {{days}}일 기준",
+      "pipeline": "진행 중 파이프라인(가중)",
+      "pipelineHint": "진행 중 {{open}} 중",
+      "coverage": "파이프라인 커버리지",
+      "months_other": "{{n}}개월",
+      "coverageHint": "파이프라인이 채울 수 있는 현재 속도의 양",
+      "target": "월 목표",
+      "targetHint": "최근 3개월 평균"
+    },
+    "chart": {
+      "title": "월별 매출과 앞으로 30일",
+      "subtitle": "진한 막대는 인도 매출, 옅은 막대는 현재 속도 기준 전망입니다.",
+      "actual": "인도",
+      "outlook": "전망",
+      "next": "향후 30일"
+    },
+    "branches": {
+      "title": "지점별",
+      "branch": "지점",
+      "runRate": "앞으로 30일",
+      "open": "진행 중 파이프라인",
+      "weighted": "가중",
+      "coverage": "커버리지",
+      "target": "월 목표",
+      "leads_other": "리드 {{count}}건",
+      "groupOdds": "그룹 확률"
+    },
+    "method": "가중 파이프라인은 각 진행 중 리드에, 과거에 같은 단계에 도달해 인도까지 이어진 리드의 비율을 적용합니다. 지점은 해당 단계에 도달한 종결 리드가 10건 이상이면 자체 이력을, 아니면 그룹 이력을 사용합니다(그룹 확률로 표시). 샘플 데이터의 목표는 실제 판매보다 훨씬 높으므로 목표 비교는 신중히 보세요.",
+    "whatIf": {
+      "title": "만약…",
+      "subtitle": "딜러십이 직접 움직일 수 있는 두 가지 요소입니다. 슬라이더를 움직여 30일 동안의 가치를 확인하세요.",
+      "winBack": "개선 가능한 사유로 놓친 리드 되찾기",
+      "lift": "들어오는 리드를 더 전환하기 (현재 {{now}})",
+      "points": "포인트",
+      "result": "30일간 추가 매출",
+      "split": "되찾은 리드에서 {{winBack}}, 전환율 향상에서 {{conversion}}",
+      "share": "현재 속도 대비 {{pct}} 추가입니다.",
+      "assumptions": "예측이 아닌 시나리오입니다. 되찾은 리드는 거래 금액으로 평가합니다(금융 승인 불가, 후속 연락 후 무응답). 추가 전환은 인도 1대당 평균 매출로 평가합니다. 둘 다 전체 데이터 기간의 속도를 30일로 환산해 사용합니다."
+    }
+  }
+}

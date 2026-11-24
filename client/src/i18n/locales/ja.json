@@ -1,0 +1,522 @@
+{
+  "brand": {
+    "tagline": "ディーラーシップ・インテリジェンス"
+  },
+  "nav": {
+    "group": {
+      "intelligence": "インテリジェンス",
+      "analytics": "分析",
+      "data": "データ",
+      "settings": "設定"
+    },
+    "actions": "アクションセンター",
+    "assistant": "AIアシスタント",
+    "overview": "概要",
+    "branches": "拠点",
+    "reps": "営業担当",
+    "funnel": "ファネル",
+    "forecast": "予測",
+    "leads": "リード",
+    "import": "インポート",
+    "downloads": "ダウンロード",
+    "settings": "設定",
+    "main": "メインナビゲーション"
+  },
+  "theme": {
+    "label": "テーマ",
+    "auto": "自動",
+    "light": "ライト",
+    "dark": "ダーク"
+  },
+  "page": {
+    "comingSoon": "次のフェーズで提供予定",
+    "comingSoonHint": "この画面は計画に含まれていますが、まだ利用できません。"
+  },
+  "errors": {
+    "INTERNAL_ERROR": "サーバー側で問題が発生しました。もう一度お試しください。",
+    "VALIDATION_FAILED": "入力内容に正しくないものがあります。",
+    "NOT_FOUND": "お探しの情報が見つかりませんでした。",
+    "RATE_LIMITED": "リクエストが多すぎます。しばらくお待ちください。",
+    "BAD_REQUEST": "リクエストを理解できませんでした。",
+    "NETWORK_ERROR": "サーバーに接続できません。接続を確認してもう一度お試しください。",
+    "NO_DATA": "まだデータがありません。データセットを読み込んでください。",
+    "FORBIDDEN": "この操作を行う権限がありません。",
+    "STORAGE_NOT_CONFIGURED": "このサーバーではファイルストレージがまだ設定されていません。",
+    "FILE_TOO_LARGE": "ファイルが大きすぎます。上限は100 MBです。",
+    "UPLOAD_INCOMPLETE": "アップロードが完了しませんでした。もう一度アップロードしてください。",
+    "FILE_UNREADABLE": "ファイルを読み取れませんでした。有効なExcel (.xlsx) ファイルをアップロードしてください。",
+    "MAPPING_INVALID": "列の対応付けに問題があります。強調表示された項目を確認してください。",
+    "JOB_NOT_READY": "そのファイルはまだ準備できていません。",
+    "UNSUPPORTED_FILE": "Excel (.xlsx) ファイルを選択してください。"
+  },
+  "health": {
+    "good": "順調",
+    "warn": "要注意",
+    "bad": "要対応",
+    "neutral": "目標なし"
+  },
+  "state": {
+    "errorTitle": "読み込めませんでした",
+    "retry": "再試行",
+    "requestId": "リクエストID",
+    "loading": "読み込み中",
+    "dismiss": "閉じる"
+  },
+  "headline": {
+    "branchLagging": "{{branch}}のリード転換率は{{conversion}}%で、グループ平均の{{groupConversion}}%を下回っています。{{leads}}件のリードから{{units}}台。",
+    "behindTarget": "この期間の売上は目標の{{attainment}}%です。",
+    "onTrack": "事業は順調です。この期間に緊急の問題はありません。",
+    "staleLeads_other": "対応が止まっているオープンリードが{{count}}件あり、フォローが必要です。"
+  },
+  "kpi": {
+    "revenue": "売上",
+    "units": "納車台数",
+    "leads": "新規リード",
+    "conversion": "転換率",
+    "avgDays": "納車までの日数",
+    "pipeline": "オープンパイプライン",
+    "atRisk": "冷え込み中",
+    "ofTarget": "目標{{target}}の{{pct}}",
+    "quietFor": "{{days}}日以上連絡なし",
+    "vsPrevious": "前の期間比",
+    "leadsWon": "納車に至った新規リード",
+    "leadsCount_other": "{{count}}件のリード"
+  },
+  "filters": {
+    "period": "期間",
+    "presetAll": "全期間",
+    "preset30d": "過去30日",
+    "preset90d": "過去90日",
+    "presetMonth": "今月",
+    "presetCustom": "カスタム",
+    "from": "開始",
+    "to": "終了",
+    "branch": "拠点",
+    "allBranches": "すべての拠点",
+    "source": "流入元",
+    "allSources": "すべての流入元",
+    "model": "モデル",
+    "allModels": "すべてのモデル",
+    "asOf": "データ基準日 {{date}}"
+  },
+  "source": {
+    "walk_in": "来店",
+    "website": "ウェブサイト",
+    "referral": "紹介",
+    "social_media": "SNS",
+    "phone_enquiry": "電話問い合わせ",
+    "auto_expo": "モーターショー"
+  },
+  "onboarding": {
+    "title": "{{brand}}へようこそ",
+    "subtitle": "ディーラーの生データから意思決定まで、3つのステップ。",
+    "data": {
+      "title": "データ",
+      "body": "データソースに接続します。今回は課題に付属のディーラーデータを読み込みます。5拠点、営業担当30名、リード510件です。"
+    },
+    "analytics": {
+      "title": "分析",
+      "body": "グループ全体、各拠点、各営業担当の売上、転換率、パイプラインを確認できます。"
+    },
+    "intelligence": {
+      "title": "インテリジェンス",
+      "body": "直すべきことを、かかっている金額とともに優先順位付きで提示します。"
+    },
+    "cta": "ディーラーデータを読み込む",
+    "loading": "データを読み込み中…",
+    "hint": "繰り返しても安全です。再度読み込むと同じレコードが更新されます。"
+  },
+  "overview": {
+    "title": "概要",
+    "comparing": "{{from}}〜{{to}}との比較",
+    "trend": "月別売上",
+    "trendSub": "目標に対する納車売上",
+    "league": "拠点",
+    "leagueSub": "拠点を選ぶと、担当者、ファネル、アクションを確認できます",
+    "actions": "注意が必要なこと",
+    "actionsAll": "すべてのアクションを見る",
+    "noActions": "現在、注意が必要なことはありません。",
+    "revenue": "売上",
+    "target": "目標",
+    "empty": "この期間のデータはありません。",
+    "table": {
+      "branch": "拠点",
+      "revenue": "売上",
+      "vsTarget": "目標比",
+      "cars": "台数",
+      "conversion": "転換率",
+      "days": "日数",
+      "stale": "冷え込み中"
+    }
+  },
+  "severity": {
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "insightCard": {
+    "atStake": "影響額",
+    "viewBranch": "拠点を開く",
+    "viewRep": "担当者を開く",
+    "nextStep": "次のステップ"
+  },
+  "insights": {
+    "stale_leads": {
+      "summary": "{{branch}}で{{days}}日以上動きがありません。最も古いものは{{oldestDays}}日止まっています。",
+      "action": "{{rep}}に、これらのお客様へ今日中に連絡するよう依頼してください。",
+      "title_other": "{{rep}}のリード{{count}}件が冷え込んでいます"
+    },
+    "overdue_deals": {
+      "summary": "まだ納車されておらず、最大{{maxOverdueDays}}日超過しています。",
+      "action": "拠点長と各案件を見直し、新しいクローズ日を設定してください。",
+      "title_other": "{{branch}}で予定クローズ日を過ぎた案件が{{count}}件"
+    },
+    "lagging_branch": {
+      "title": "{{branch}}の転換率は{{conversion}}%（グループは{{groupConversion}}%）",
+      "summary": "{{leads}}件のリードから{{units}}台。グループの転換率なら約{{missedUnits}}台多く販売できていた計算です。",
+      "action": "今週、拠点長とリードのフォローとローン審査を見直してください。"
+    },
+    "lagging_rep": {
+      "title": "{{rep}}のリード転換率は{{conversion}}%です",
+      "summary": "{{branch}}：{{leads}}件のリードから{{units}}台。グループは{{groupConversion}}%です。",
+      "action": "好成績の担当者と組ませ、失注案件を一緒に振り返ってください。"
+    },
+    "behind_target": {
+      "title": "売上は目標の{{attainment}}%です",
+      "summary": "目標{{target}}に対し、納車売上は{{revenue}}です。",
+      "action": "この差に対応する前に、目標が現在の体制に合っているか確認してください。"
+    },
+    "fixable_losses": {
+      "summary": "最も多い理由：{{topReason}}。",
+      "action": "拠点と対策を決めてください。ローン審査の迅速化とフォローのルール化です。",
+      "title_other": "{{branch}}で、改善可能な理由で失注した案件が{{count}}件"
+    },
+    "delivery_delays": {
+      "title": "納車{{total}}件のうち{{count}}件が遅延（{{share}}%）",
+      "summary": "主な原因：{{topReason}}（{{topReasonCount}}件）。",
+      "action": "注文時にお客様と納車日を確認し、アクセサリーと物流の滞留を解消してください。"
+    }
+  },
+  "breadcrumb": {
+    "label": "パンくずリスト"
+  },
+  "branches": {
+    "title": "拠点",
+    "subtitle": "拠点を比較し、1つ開くと担当者、ファネル、アクションを確認できます。",
+    "reps": "この拠点の担当者",
+    "repsSub": "売上順。担当者を開くと個別の数値が見られます。",
+    "funnel": "リードが離脱する場所",
+    "actions": "この拠点へのアクション",
+    "notFound": "この拠点は見つかりませんでした。"
+  },
+  "reps": {
+    "title": "営業担当",
+    "subtitle": "売上順の営業担当者。",
+    "all": "すべての担当者",
+    "table": {
+      "rep": "担当者",
+      "branch": "拠点",
+      "revenue": "売上",
+      "cars": "台数",
+      "leads": "リード",
+      "conversion": "転換率",
+      "days": "日数",
+      "stale": "冷え込み中"
+    },
+    "lagging": "遅れ",
+    "notFound": "この担当者は見つかりませんでした。",
+    "noTarget": "目標は拠点単位で設定されるため、担当者には目標が表示されません。",
+    "actions": "この担当者へのアクション"
+  },
+  "funnel": {
+    "title": "ファネル",
+    "subtitle": "各段階に到達したリード数と、失注した理由。",
+    "stages": "各段階に到達したリード",
+    "stagesSub": "この期間に作成されたリードのうち",
+    "lostReasons": "失注の理由",
+    "lostReasonsSub": "ディーラー側で改善できる理由を強調表示しています",
+    "fixable": "改善可能",
+    "other": "その他",
+    "reached": "到達",
+    "ofPrevious": "前の段階のうち",
+    "lostFixable": "うち{{count}}件はディーラーが改善できる理由です（{{value}}）",
+    "empty": "この期間のリードはありません。",
+    "stage": {
+      "new": "新規リード",
+      "contacted": "連絡済み",
+      "test_drive": "試乗",
+      "negotiation": "商談",
+      "order_placed": "注文済み",
+      "delivered": "納車済み"
+    },
+    "lostTotal_other": "失注{{count}}件、総額{{value}}"
+  },
+  "actions": {
+    "title": "アクションセンター",
+    "subtitle": "注意が必要なことを、緊急度と影響額の順に表示します。",
+    "empty": "この表示には注意が必要なことはありません。",
+    "summary_other": "アクション{{count}}件（緊急度の高い順）"
+  },
+  "status": {
+    "new": "新規",
+    "contacted": "連絡済み",
+    "test_drive": "試乗",
+    "negotiation": "商談",
+    "order_placed": "注文済み",
+    "delivered": "納車済み",
+    "lost": "失注"
+  },
+  "downloads": {
+    "title": "ダウンロード",
+    "subtitle": "エクスポートとインポートの却下行は7日間ここに保管されます。",
+    "empty": "まだありません",
+    "emptyHint": "リードをエクスポートするかインポートを実行すると、ファイルがここに表示されます。",
+    "exportStarted": "エクスポートを開始しました。ダウンロードに表示されます。",
+    "type": {
+      "import_leads": "リードのインポート",
+      "export_leads": "リードのエクスポート"
+    },
+    "status": {
+      "queued": "待機中",
+      "running": "実行中",
+      "succeeded": "完了",
+      "failed": "失敗"
+    },
+    "progress_other": "{{count}}行を処理済み",
+    "importResult": "{{saved}}件保存、{{rejected}}件却下",
+    "exportResult_other": "リード{{count}}件をエクスポート",
+    "download": "ダウンロード",
+    "downloadRejected": "却下された行をダウンロード",
+    "delete": "削除",
+    "expires": "{{date}}まで利用可能",
+    "running_other": "ジョブ{{count}}件を実行中"
+  },
+  "import": {
+    "title": "インポート",
+    "subtitle": "お持ちのデータを取り込みます。Excelファイルをアップロードし、列を対応付けてリードを読み込みます。",
+    "tabsLabel": "インポートのセクション",
+    "tabs": {
+      "upload": "Excelをアップロード",
+      "connectors": "コネクタ",
+      "history": "履歴"
+    },
+    "back": "戻る",
+    "steps": {
+      "label": "インポートの手順",
+      "upload": "アップロード",
+      "map": "列の対応付け",
+      "review": "確認",
+      "run": "インポート"
+    },
+    "upload": {
+      "drop": "Excelファイルをここにドロップ",
+      "hint": "Excel (.xlsx)、最大100 MB。ファイルは分割されて安全なストレージへ直接送られるため、大きなファイルでも問題ありません。ファイル内の拠点と営業担当は、あらかじめ登録されている必要があります。",
+      "choose": "ファイルを選択",
+      "uploading": "{{name}}をアップロード中",
+      "reading": "ブックを読み取り中"
+    },
+    "map": {
+      "title": "どの列に何が入っていますか？",
+      "hint": "スプレッドシートの各列は1つの項目にのみ使えます。氏名やモデルは複数の列を結合できます。",
+      "sheet": "シート",
+      "column": "列",
+      "none": "インポートしない",
+      "choose": "列を選択",
+      "addColumn": "列を追加",
+      "remove": "{{column}}を削除",
+      "separator": "結合文字",
+      "example": "例",
+      "required": "必須",
+      "missing": "未対応：{{fields}}",
+      "next": "行を確認"
+    },
+    "field": {
+      "id": "リードID",
+      "customerName": "お客様名",
+      "phone": "電話番号",
+      "source": "流入元",
+      "model": "モデル",
+      "status": "ステータス",
+      "repId": "営業担当ID",
+      "branchId": "拠点ID",
+      "createdAt": "作成日",
+      "lastActivityAt": "最終活動日",
+      "expectedCloseDate": "予定クローズ日",
+      "dealValue": "案件金額",
+      "lostReason": "失注理由",
+      "deliveryDate": "納車日"
+    },
+    "hint": {
+      "status": "次のいずれか：new, contacted, test drive, negotiation, order placed, delivered, lost",
+      "datetime": "日付。日が先の形式（31/12/2025）として読み取ります。",
+      "date": "日付。日が先の形式（31/12/2025）として読み取ります。",
+      "money": "数値。₹やカンマがあっても構いません。"
+    },
+    "review": {
+      "summary": "最初の{{scanned}}行のうち{{ok}}行は問題ありません",
+      "rejected_other": "{{count}}行が却下されます",
+      "note": "ここでは最初の数行のみ確認します。ファイル全体はインポート中に確認され、却下された行は理由付きのExcelファイルで返されます。",
+      "problems": "却下される行",
+      "willSave": "保存される行",
+      "row": "行",
+      "reason": "理由",
+      "start": "インポートを開始"
+    },
+    "run": {
+      "working": "バックグラウンドでインポート中",
+      "leaveHint": "このページを離れても構いません。進行状況はダウンロードにも表示されます。",
+      "done": "インポートが完了しました",
+      "failed": "インポートを完了できませんでした",
+      "saved_other": "リード{{formatted}}件を保存しました",
+      "rejected_other": "{{formatted}}行を却下しました",
+      "viewDashboard": "ダッシュボードを見る",
+      "another": "別のファイルをインポート"
+    },
+    "connectors": {
+      "hint": "ワークスペースにデータを供給できるソースです。Excelは利用可能で、その他も同じコネクタインターフェースで接続します。",
+      "ready": "利用可能",
+      "soon": "予定"
+    },
+    "history": {
+      "empty": "まだインポートはありません。",
+      "when": "日時",
+      "source": "ソース",
+      "file": "ファイル",
+      "saved": "保存",
+      "rejected": "却下"
+    }
+  },
+  "connectors": {
+    "jsonFile": "JSONファイル（サンプルデータ）",
+    "excel": "Excelブック",
+    "csv": "CSVファイル",
+    "restErp": "ERP / DMS REST API"
+  },
+  "settings": {
+    "title": "設定",
+    "subtitle": "アプリを自分の使い方に合わせます。",
+    "saved": "設定を保存しました。",
+    "save": "保存",
+    "scope": {
+      "device": "この端末",
+      "account": "全員"
+    },
+    "appearance": {
+      "title": "外観",
+      "hint": "テーマと言語はこの端末にのみ保存されます。",
+      "language": "言語"
+    },
+    "currency": {
+      "title": "通貨",
+      "hint": "金額はルピーで記録されています。別の通貨を選ぶと、最新レートで換算して表示します。",
+      "show": "金額の表示通貨",
+      "base": "データはルピーで記録されています。",
+      "rate": "1 {{code}} = ₹{{rupees}}",
+      "noRate": "現在利用できる為替レートがないため、金額はルピーのままです。",
+      "live": "{{date}}のライブレート",
+      "manual": "手動レート",
+      "override": "独自のレートを設定（1 {{code}}あたり₹）",
+      "useLive": "ライブレートを使う",
+      "names": {
+        "INR": "インド・ルピー",
+        "USD": "米ドル",
+        "EUR": "ユーロ",
+        "GBP": "英ポンド",
+        "JPY": "日本円",
+        "CNY": "中国元",
+        "KRW": "韓国ウォン",
+        "AED": "UAEディルハム"
+      }
+    },
+    "analysis": {
+      "title": "分析",
+      "hint": "ここを変更すると、全員に表示される数値が変わります。",
+      "staleDays": "リードが冷え込んだとみなす日数",
+      "asOf": "この日付を今日として扱う",
+      "asOfHint": "空欄にすると、データ内の最新の活動日を使います。サンプルデータは2025年12月31日で終わるため、その日が今日として扱われます。"
+    },
+    "data": {
+      "title": "データ",
+      "hint": "空のワークスペースからやり直します。",
+      "reset": "すべてのデータを削除",
+      "confirm": "すべてのリード、拠点、担当者が削除されます。元に戻せません。",
+      "yes": "はい、すべて削除します",
+      "cancel": "キャンセル"
+    }
+  },
+  "leads": {
+    "title": "リード",
+    "subtitle": "すべての問い合わせを検索できます。行、または条件に一致するすべてを選んでエクスポートできます。",
+    "search": "検索",
+    "searchHint": "氏名、電話番号、リードID、モデル",
+    "allStatuses": "すべてのステータス",
+    "col": {
+      "customer": "お客様",
+      "branch": "拠点 / 担当者",
+      "model": "モデル",
+      "status": "ステータス",
+      "created": "作成日",
+      "lastActivity": "最終活動日",
+      "value": "金額"
+    },
+    "empty": "一致するリードがありません",
+    "emptyHint": "フィルターを外すか、別の言葉で検索してください。",
+    "showing": "{{total}}件中{{shown}}件を表示",
+    "selected_other": "{{formatted}}件のリードを選択中",
+    "exportSelected": "選択をエクスポート",
+    "exportAll": "一致するすべてをエクスポート",
+    "selectAllLoaded": "読み込み済みのリードをすべて選択",
+    "selectRow": "{{name}}を選択",
+    "loadedSelected_other": "読み込み済みの{{count}}件をすべて選択中です。",
+    "selectAllMatching": "一致する{{total}}件をすべて選択",
+    "allMatchingSelected": "一致する{{total}}件をすべて選択中です。",
+    "clear": "選択を解除",
+    "loadMore": "さらに読み込む",
+    "end": "このフィルターのリードはこれで全部です。"
+  },
+  "forecast": {
+    "title": "予測",
+    "subtitle": "{{date}}以降30日間の見通し。直近{{days}}日間の納車実績と現在のオープン案件にもとづきます。",
+    "kpi": {
+      "runRate": "現在のペースでの今後30日",
+      "runRateHint": "直近{{days}}日間にもとづく",
+      "pipeline": "オープンパイプライン（加重）",
+      "pipelineHint": "オープン{{open}}のうち",
+      "coverage": "パイプラインのカバー率",
+      "months_other": "{{n}}か月分",
+      "coverageHint": "パイプラインが埋める現行ペースの量",
+      "target": "月次目標",
+      "targetHint": "直近3か月の平均"
+    },
+    "chart": {
+      "title": "月別売上と今後30日",
+      "subtitle": "実線の棒は納車売上、薄い棒は現在のペースでの見通しです。",
+      "actual": "納車",
+      "outlook": "見通し",
+      "next": "今後30日"
+    },
+    "branches": {
+      "title": "拠点別",
+      "branch": "拠点",
+      "runRate": "今後30日",
+      "open": "オープンパイプライン",
+      "weighted": "加重",
+      "coverage": "カバー率",
+      "target": "月次目標",
+      "leads_other": "{{count}}件",
+      "groupOdds": "グループ確率"
+    },
+    "method": "加重パイプラインは、各オープンリードに、過去に同じ段階に到達して納車に至ったリードの割合を掛けます。拠点は、その段階に到達した完結済みリードが10件以上あれば自拠点の実績を使い、なければグループの実績を使います（グループ確率と表示）。サンプルデータの目標は実際の販売よりはるかに高いため、目標との比較は慎重にご覧ください。",
+    "whatIf": {
+      "title": "もしも…",
+      "subtitle": "ディーラーが動かせる2つのレバーです。動かして、30日間での価値を確認してください。",
+      "winBack": "改善可能な理由で失ったリードを取り戻す",
+      "lift": "入ってくるリードの転換率を上げる（現在{{now}}）",
+      "points": "ポイント",
+      "result": "30日間の追加売上",
+      "split": "取り戻したリードから{{winBack}}、転換率向上から{{conversion}}",
+      "share": "現在のペースに対して{{pct}}の上積みです。",
+      "assumptions": "予測ではなくシナリオです。取り戻したリードは案件金額で評価しています（ローン審査未承認、フォロー後も無反応）。追加の成約は、納車1台あたりの平均売上で評価しています。どちらもデータ全期間のペースを30日に換算しています。"
+    }
+  }
+}

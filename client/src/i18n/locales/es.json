@@ -1,0 +1,539 @@
+{
+  "brand": {
+    "tagline": "Inteligencia para concesionarios"
+  },
+  "nav": {
+    "group": {
+      "intelligence": "Inteligencia",
+      "analytics": "Análisis",
+      "data": "Datos",
+      "settings": "Ajustes"
+    },
+    "actions": "Centro de acciones",
+    "assistant": "Asistente de IA",
+    "overview": "Resumen",
+    "branches": "Sucursales",
+    "reps": "Vendedores",
+    "funnel": "Embudo",
+    "forecast": "Previsión",
+    "leads": "Leads",
+    "import": "Importar",
+    "downloads": "Descargas",
+    "settings": "Ajustes",
+    "main": "Navegación principal"
+  },
+  "theme": {
+    "label": "Tema",
+    "auto": "Auto",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "page": {
+    "comingSoon": "Llegará en una fase posterior",
+    "comingSoonHint": "Esta pantalla forma parte del plan y todavía no está disponible."
+  },
+  "errors": {
+    "INTERNAL_ERROR": "Algo salió mal de nuestro lado. Inténtalo de nuevo.",
+    "VALIDATION_FAILED": "Parte de la información no es válida.",
+    "NOT_FOUND": "No encontramos lo que pediste.",
+    "RATE_LIMITED": "Demasiadas solicitudes. Espera un momento.",
+    "BAD_REQUEST": "No se pudo entender la solicitud.",
+    "NETWORK_ERROR": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+    "NO_DATA": "Todavía no hay datos. Carga un conjunto de datos para empezar.",
+    "FORBIDDEN": "No tienes permiso para hacer eso.",
+    "STORAGE_NOT_CONFIGURED": "El almacenamiento de archivos aún no está configurado en este servidor.",
+    "FILE_TOO_LARGE": "El archivo es demasiado grande. El límite es de 100 MB.",
+    "UPLOAD_INCOMPLETE": "La subida no se completó. Sube el archivo de nuevo.",
+    "FILE_UNREADABLE": "No pudimos leer ese archivo. Sube un archivo Excel (.xlsx) válido.",
+    "MAPPING_INVALID": "La asignación de columnas tiene un problema. Revisa los campos resaltados.",
+    "JOB_NOT_READY": "Ese archivo todavía no está listo.",
+    "UNSUPPORTED_FILE": "Elige un archivo Excel (.xlsx)."
+  },
+  "health": {
+    "good": "En camino",
+    "warn": "Vigilar",
+    "bad": "Actuar ya",
+    "neutral": "Sin objetivo"
+  },
+  "state": {
+    "errorTitle": "No se pudo cargar",
+    "retry": "Reintentar",
+    "requestId": "ID de solicitud",
+    "loading": "Cargando",
+    "dismiss": "Cerrar"
+  },
+  "headline": {
+    "branchLagging": "{{branch}} convierte el {{conversion}} % de sus leads frente al {{groupConversion}} % del grupo: {{units}} autos de {{leads}} leads.",
+    "behindTarget": "Los ingresos están al {{attainment}} % del objetivo en este periodo.",
+    "onTrack": "El negocio va por buen camino. Ningún problema urgente en este periodo.",
+    "staleLeads_other": "{{count}} leads abiertos se han enfriado y necesitan seguimiento.",
+    "staleLeads_one": "{{count}} lead abierto se ha enfriado y necesita seguimiento."
+  },
+  "kpi": {
+    "revenue": "Ingresos",
+    "units": "Autos entregados",
+    "leads": "Leads nuevos",
+    "conversion": "Conversión",
+    "avgDays": "Días hasta la entrega",
+    "pipeline": "Pipeline abierto",
+    "atRisk": "Enfriándose",
+    "ofTarget": "{{pct}} del objetivo de {{target}}",
+    "quietFor": "sin contacto en {{days}}+ días",
+    "vsPrevious": "vs periodo anterior",
+    "leadsWon": "de los leads nuevos entregados",
+    "leadsCount_other": "{{count}} leads",
+    "leadsCount_one": "{{count}} lead"
+  },
+  "filters": {
+    "period": "Periodo",
+    "presetAll": "Todo el tiempo",
+    "preset30d": "Últimos 30 días",
+    "preset90d": "Últimos 90 días",
+    "presetMonth": "Este mes",
+    "presetCustom": "Personalizado",
+    "from": "Desde",
+    "to": "Hasta",
+    "branch": "Sucursal",
+    "allBranches": "Todas las sucursales",
+    "source": "Origen",
+    "allSources": "Todos los orígenes",
+    "model": "Modelo",
+    "allModels": "Todos los modelos",
+    "asOf": "Datos al {{date}}"
+  },
+  "source": {
+    "walk_in": "Visita en tienda",
+    "website": "Sitio web",
+    "referral": "Recomendación",
+    "social_media": "Redes sociales",
+    "phone_enquiry": "Consulta telefónica",
+    "auto_expo": "Salón del automóvil"
+  },
+  "onboarding": {
+    "title": "Te damos la bienvenida a {{brand}}",
+    "subtitle": "Tres pasos de los datos en bruto del concesionario a las decisiones.",
+    "data": {
+      "title": "Datos",
+      "body": "Conecta una fuente. Hoy cargamos la exportación del concesionario incluida con el enunciado: 5 sucursales, 30 vendedores y 510 leads."
+    },
+    "analytics": {
+      "title": "Análisis",
+      "body": "Mira ingresos, conversión y pipeline de todo el grupo, de cada sucursal y de cada vendedor."
+    },
+    "intelligence": {
+      "title": "Inteligencia",
+      "body": "Obtén una lista priorizada de qué corregir, con las rupias en juego."
+    },
+    "cta": "Cargar los datos del concesionario",
+    "loading": "Cargando datos…",
+    "hint": "Se puede repetir sin riesgo: volver a cargar actualiza los mismos registros."
+  },
+  "overview": {
+    "title": "Resumen",
+    "comparing": "Comparado con {{from}} a {{to}}",
+    "trend": "Ingresos por mes",
+    "trendSub": "Ingresos entregados frente al objetivo",
+    "league": "Sucursales",
+    "leagueSub": "Elige una sucursal para ver sus vendedores, embudo y acciones",
+    "actions": "Qué necesita atención",
+    "actionsAll": "Ver todas las acciones",
+    "noActions": "Nada necesita atención ahora mismo.",
+    "revenue": "Ingresos",
+    "target": "Objetivo",
+    "empty": "No hay datos para este periodo.",
+    "table": {
+      "branch": "Sucursal",
+      "revenue": "Ingresos",
+      "vsTarget": "vs objetivo",
+      "cars": "Autos",
+      "conversion": "Conversión",
+      "days": "Días",
+      "stale": "Enfriándose"
+    }
+  },
+  "severity": {
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baja"
+  },
+  "insightCard": {
+    "atStake": "en juego",
+    "viewBranch": "Abrir sucursal",
+    "viewRep": "Abrir vendedor",
+    "nextStep": "Siguiente paso"
+  },
+  "insights": {
+    "stale_leads": {
+      "summary": "Sin actividad desde hace {{days}}+ días en {{branch}}. El más antiguo lleva {{oldestDays}} días en silencio.",
+      "action": "Pide a {{rep}} que contacte hoy a estos clientes.",
+      "title_other": "{{count}} leads enfriándose con {{rep}}",
+      "title_one": "{{count}} lead enfriándose con {{rep}}"
+    },
+    "overdue_deals": {
+      "summary": "Aún sin entregar, con hasta {{maxOverdueDays}} días de retraso.",
+      "action": "Revisa cada operación con el gerente de la sucursal y fija una nueva fecha de cierre.",
+      "title_other": "{{count}} operaciones en {{branch}} pasaron su cierre previsto",
+      "title_one": "{{count}} operación en {{branch}} pasó su cierre previsto"
+    },
+    "lagging_branch": {
+      "title": "{{branch}} convierte el {{conversion}} % frente al {{groupConversion}} %",
+      "summary": "{{units}} autos de {{leads}} leads. Con la tasa del grupo habría vendido unos {{missedUnits}} más.",
+      "action": "Revisa esta semana con el gerente el seguimiento de leads y las aprobaciones de financiación."
+    },
+    "lagging_rep": {
+      "title": "{{rep}} convierte el {{conversion}} % de los leads",
+      "summary": "{{branch}}: {{units}} autos de {{leads}} leads, frente al {{groupConversion}} % del grupo.",
+      "action": "Júntalo con un vendedor destacado y revisen juntos las operaciones perdidas."
+    },
+    "behind_target": {
+      "title": "Los ingresos están al {{attainment}} % del objetivo",
+      "summary": "{{revenue}} entregados frente a un objetivo de {{target}}.",
+      "action": "Comprueba que los objetivos se ajusten a la capacidad actual antes de actuar sobre esta brecha."
+    },
+    "fixable_losses": {
+      "summary": "Motivo más frecuente: {{topReason}}.",
+      "action": "Acuerda una solución con la sucursal: aprobación de financiación más rápida y una regla de seguimiento.",
+      "title_other": "{{count}} operaciones perdidas en {{branch}} por motivos corregibles",
+      "title_one": "{{count}} operación perdida en {{branch}} por un motivo corregible"
+    },
+    "delivery_delays": {
+      "title": "{{count}} de {{total}} entregas llegaron tarde ({{share}} %)",
+      "summary": "Causa principal: {{topReason}} ({{topReasonCount}} casos).",
+      "action": "Confirma la fecha de entrega con el cliente al hacer el pedido y despeja los retrasos de accesorios y logística."
+    }
+  },
+  "breadcrumb": {
+    "label": "Ruta de navegación"
+  },
+  "branches": {
+    "title": "Sucursales",
+    "subtitle": "Compara sucursales y abre una para ver sus vendedores, embudo y acciones.",
+    "reps": "Vendedores de esta sucursal",
+    "repsSub": "Ordenados por ingresos. Abre un vendedor para ver sus propias cifras.",
+    "funnel": "Dónde se caen los leads",
+    "actions": "Acciones para esta sucursal",
+    "notFound": "No se encontró esta sucursal."
+  },
+  "reps": {
+    "title": "Vendedores",
+    "subtitle": "Asesores comerciales ordenados por ingresos.",
+    "all": "Todos los vendedores",
+    "table": {
+      "rep": "Vendedor",
+      "branch": "Sucursal",
+      "revenue": "Ingresos",
+      "cars": "Autos",
+      "leads": "Leads",
+      "conversion": "Conversión",
+      "days": "Días",
+      "stale": "Enfriándose"
+    },
+    "lagging": "Rezagado",
+    "notFound": "No se encontró este vendedor.",
+    "noTarget": "Los objetivos se fijan por sucursal, así que los vendedores no muestran objetivo.",
+    "actions": "Acciones para este vendedor"
+  },
+  "funnel": {
+    "title": "Embudo",
+    "subtitle": "Cuántos leads llegan a cada etapa y por qué se pierden los demás.",
+    "stages": "Leads que llegan a cada etapa",
+    "stagesSub": "De los leads creados en este periodo",
+    "lostReasons": "Por qué se perdieron los leads",
+    "lostReasonsSub": "Los motivos que el concesionario puede corregir aparecen resaltados",
+    "fixable": "Corregible",
+    "other": "Otros",
+    "reached": "Llegaron",
+    "ofPrevious": "de la etapa anterior",
+    "lostFixable": "{{count}} de ellos por motivos que el concesionario puede corregir ({{value}})",
+    "empty": "No hay leads en este periodo.",
+    "stage": {
+      "new": "Lead nuevo",
+      "contacted": "Contactado",
+      "test_drive": "Prueba de manejo",
+      "negotiation": "Negociación",
+      "order_placed": "Pedido realizado",
+      "delivered": "Entregado"
+    },
+    "lostTotal_other": "{{count}} leads perdidos, por valor de {{value}}",
+    "lostTotal_one": "{{count}} lead perdido, por valor de {{value}}"
+  },
+  "actions": {
+    "title": "Centro de acciones",
+    "subtitle": "Qué necesita atención, ordenado por urgencia y rupias en juego.",
+    "empty": "Nada necesita atención en esta vista.",
+    "summary_other": "{{count}} acciones, las más urgentes primero",
+    "summary_one": "{{count}} acción"
+  },
+  "status": {
+    "new": "Nuevo",
+    "contacted": "Contactado",
+    "test_drive": "Prueba de manejo",
+    "negotiation": "Negociación",
+    "order_placed": "Pedido realizado",
+    "delivered": "Entregado",
+    "lost": "Perdido"
+  },
+  "downloads": {
+    "title": "Descargas",
+    "subtitle": "Las exportaciones y las filas rechazadas de las importaciones se guardan aquí durante 7 días.",
+    "empty": "Aún no hay nada aquí",
+    "emptyHint": "Exporta leads o ejecuta una importación y los archivos aparecerán aquí.",
+    "exportStarted": "Exportación iniciada. Aparecerá en Descargas.",
+    "type": {
+      "import_leads": "Importación de leads",
+      "export_leads": "Exportación de leads"
+    },
+    "status": {
+      "queued": "En espera",
+      "running": "En curso",
+      "succeeded": "Hecho",
+      "failed": "Falló"
+    },
+    "progress_one": "{{count}} fila procesada",
+    "progress_other": "{{count}} filas procesadas",
+    "importResult": "{{saved}} guardadas, {{rejected}} rechazadas",
+    "exportResult_one": "{{count}} lead exportado",
+    "exportResult_other": "{{count}} leads exportados",
+    "download": "Descargar",
+    "downloadRejected": "Descargar filas rechazadas",
+    "delete": "Quitar",
+    "expires": "disponible hasta el {{date}}",
+    "running_one": "{{count}} tarea en curso",
+    "running_other": "{{count}} tareas en curso"
+  },
+  "import": {
+    "title": "Importar",
+    "subtitle": "Trae tus propios datos: sube un archivo Excel, asigna sus columnas y carga los leads.",
+    "tabsLabel": "Secciones de importación",
+    "tabs": {
+      "upload": "Subir Excel",
+      "connectors": "Conectores",
+      "history": "Historial"
+    },
+    "back": "Atrás",
+    "steps": {
+      "label": "Pasos de la importación",
+      "upload": "Subir",
+      "map": "Asignar columnas",
+      "review": "Revisar",
+      "run": "Importar"
+    },
+    "upload": {
+      "drop": "Suelta aquí un archivo Excel",
+      "hint": "Excel (.xlsx) de hasta 100 MB. El archivo va por partes directo a un almacenamiento seguro, así que los archivos grandes no son problema. Las sucursales y los vendedores del archivo deben existir ya.",
+      "choose": "Elegir un archivo",
+      "uploading": "Subiendo {{name}}",
+      "reading": "Leyendo el libro"
+    },
+    "map": {
+      "title": "¿Qué columna contiene qué?",
+      "hint": "Cada columna de la hoja solo puede alimentar un campo. Los nombres y modelos pueden unir varias columnas en una.",
+      "sheet": "Hoja",
+      "column": "Columna",
+      "none": "No importar",
+      "choose": "Elegir una columna",
+      "addColumn": "Añadir otra columna",
+      "remove": "Quitar {{column}}",
+      "separator": "Unir con",
+      "example": "p. ej.",
+      "required": "Obligatorio",
+      "missing": "Falta asignar: {{fields}}",
+      "next": "Revisar filas"
+    },
+    "field": {
+      "id": "ID del lead",
+      "customerName": "Nombre del cliente",
+      "phone": "Teléfono",
+      "source": "Origen",
+      "model": "Modelo",
+      "status": "Estado",
+      "repId": "ID del vendedor",
+      "branchId": "ID de la sucursal",
+      "createdAt": "Fecha de creación",
+      "lastActivityAt": "Última actividad",
+      "expectedCloseDate": "Cierre previsto",
+      "dealValue": "Valor de la operación",
+      "lostReason": "Motivo de pérdida",
+      "deliveryDate": "Fecha de entrega"
+    },
+    "hint": {
+      "status": "Uno de: new, contacted, test drive, negotiation, order placed, delivered, lost",
+      "datetime": "Una fecha. El día va primero, por ejemplo 31/12/2025.",
+      "date": "Una fecha. El día va primero, por ejemplo 31/12/2025.",
+      "money": "Un número. Se admiten ₹ y comas."
+    },
+    "review": {
+      "summary": "{{ok}} de las primeras {{scanned}} filas se ven bien",
+      "rejected_one": "{{count}} fila será rechazada",
+      "rejected_other": "{{count}} filas serán rechazadas",
+      "note": "Aquí solo se revisan las primeras filas. El archivo completo se comprueba durante la importación y las filas rechazadas vuelven en un archivo Excel con el motivo de cada una.",
+      "problems": "Filas que serían rechazadas",
+      "willSave": "Filas que se guardarán",
+      "row": "Fila",
+      "reason": "Motivo",
+      "start": "Iniciar importación"
+    },
+    "run": {
+      "working": "Importando en segundo plano",
+      "leaveHint": "Puedes salir de esta página. El progreso también aparece en Descargas.",
+      "done": "Importación terminada",
+      "failed": "La importación no se completó",
+      "saved_one": "{{formatted}} lead guardado",
+      "saved_other": "{{formatted}} leads guardados",
+      "rejected_one": "{{formatted}} fila rechazada",
+      "rejected_other": "{{formatted}} filas rechazadas",
+      "viewDashboard": "Ver el panel",
+      "another": "Importar otro archivo"
+    },
+    "connectors": {
+      "hint": "Fuentes que pueden alimentar el espacio de trabajo. Excel está listo; las demás se conectan con la misma interfaz de conectores.",
+      "ready": "Listo",
+      "soon": "Previsto"
+    },
+    "history": {
+      "empty": "Aún no hay importaciones.",
+      "when": "Cuándo",
+      "source": "Origen",
+      "file": "Archivo",
+      "saved": "Guardadas",
+      "rejected": "Rechazadas"
+    }
+  },
+  "connectors": {
+    "jsonFile": "Archivo JSON (datos de ejemplo)",
+    "excel": "Libro de Excel",
+    "csv": "Archivo CSV",
+    "restErp": "API REST de ERP / DMS"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subtitle": "Haz que la aplicación funcione como tú trabajas.",
+    "saved": "Ajustes guardados.",
+    "save": "Guardar",
+    "scope": {
+      "device": "Este dispositivo",
+      "account": "Todos"
+    },
+    "appearance": {
+      "title": "Apariencia",
+      "hint": "El tema y el idioma se recuerdan solo en este dispositivo.",
+      "language": "Idioma"
+    },
+    "currency": {
+      "title": "Moneda",
+      "hint": "Los importes se registran en rupias. Elige otra moneda para verlos convertidos al tipo de cambio más reciente.",
+      "show": "Mostrar dinero en",
+      "base": "Los datos se registran en rupias.",
+      "rate": "1 {{code}} = ₹{{rupees}}",
+      "noRate": "Ahora mismo no hay tipo de cambio disponible, así que los importes siguen en rupias.",
+      "live": "tipo en vivo del {{date}}",
+      "manual": "Tipo manual",
+      "override": "Fija tu propio tipo (₹ por 1 {{code}})",
+      "useLive": "Usar el tipo en vivo",
+      "names": {
+        "INR": "Rupia india",
+        "USD": "Dólar estadounidense",
+        "EUR": "Euro",
+        "GBP": "Libra esterlina",
+        "JPY": "Yen japonés",
+        "CNY": "Yuan chino",
+        "KRW": "Won surcoreano",
+        "AED": "Dírham de los EAU"
+      }
+    },
+    "analysis": {
+      "title": "Análisis",
+      "hint": "Estos ajustes cambian las cifras que ve todo el mundo.",
+      "staleDays": "Un lead se considera frío tras (días)",
+      "asOf": "Tratar esta fecha como hoy",
+      "asOfHint": "Deja la fecha vacía para usar la última actividad de los datos. Los datos de ejemplo terminan el 31 dic 2025, por eso ese día cuenta como hoy."
+    },
+    "data": {
+      "title": "Datos",
+      "hint": "Empieza de nuevo con un espacio de trabajo vacío.",
+      "reset": "Eliminar todos los datos",
+      "confirm": "Esto borra todos los leads, sucursales y vendedores. No se puede deshacer.",
+      "yes": "Sí, borrar todo",
+      "cancel": "Cancelar"
+    }
+  },
+  "leads": {
+    "title": "Leads",
+    "subtitle": "Cada consulta, con búsqueda. Elige filas o todo lo que coincida y expórtalo.",
+    "search": "Buscar",
+    "searchHint": "Nombre, teléfono, ID de lead o modelo",
+    "allStatuses": "Todos los estados",
+    "col": {
+      "customer": "Cliente",
+      "branch": "Sucursal / vendedor",
+      "model": "Modelo",
+      "status": "Estado",
+      "created": "Creado",
+      "lastActivity": "Última actividad",
+      "value": "Valor"
+    },
+    "empty": "Ningún lead coincide",
+    "emptyHint": "Prueba a quitar un filtro o a buscar otra cosa.",
+    "showing": "Mostrando {{shown}} de {{total}} leads",
+    "selected_one": "{{formatted}} lead seleccionado",
+    "selected_other": "{{formatted}} leads seleccionados",
+    "exportSelected": "Exportar selección",
+    "exportAll": "Exportar todo lo que coincide",
+    "selectAllLoaded": "Seleccionar todos los leads cargados",
+    "selectRow": "Seleccionar a {{name}}",
+    "loadedSelected_one": "{{count}} lead de esta página está seleccionado.",
+    "loadedSelected_other": "Los {{count}} leads cargados están seleccionados.",
+    "selectAllMatching": "Seleccionar los {{total}} leads que coinciden",
+    "allMatchingSelected": "Los {{total}} leads que coinciden están seleccionados.",
+    "clear": "Borrar selección",
+    "loadMore": "Cargar más",
+    "end": "Estos son todos los leads para estos filtros."
+  },
+  "forecast": {
+    "title": "Previsión",
+    "subtitle": "Perspectiva de los 30 días posteriores al {{date}}, a partir de las entregas de los últimos {{days}} días y lo que está abierto ahora.",
+    "kpi": {
+      "runRate": "Próximos 30 días al ritmo actual",
+      "runRateHint": "según los últimos {{days}} días",
+      "pipeline": "Pipeline abierto, ponderado",
+      "pipelineHint": "de {{open}} abiertos",
+      "coverage": "Cobertura del pipeline",
+      "months_one": "{{n}} mes",
+      "months_other": "{{n}} meses",
+      "coverageHint": "del ritmo actual que cubriría el pipeline",
+      "target": "Objetivo mensual",
+      "targetHint": "promedio de los últimos tres meses"
+    },
+    "chart": {
+      "title": "Ingresos por mes y los próximos 30 días",
+      "subtitle": "Las barras sólidas son ingresos entregados. La barra clara es la perspectiva al ritmo actual.",
+      "actual": "Entregado",
+      "outlook": "Perspectiva",
+      "next": "Próx. 30 d"
+    },
+    "branches": {
+      "title": "Por sucursal",
+      "branch": "Sucursal",
+      "runRate": "Próximos 30 días",
+      "open": "Pipeline abierto",
+      "weighted": "Ponderado",
+      "coverage": "Cobertura",
+      "target": "Objetivo mensual",
+      "leads_one": "{{count}} lead",
+      "leads_other": "{{count}} leads",
+      "groupOdds": "Probabilidad del grupo"
+    },
+    "method": "El pipeline ponderado da a cada lead abierto la proporción de leads pasados que llegaron a la misma etapa y terminaron en entrega. Una sucursal usa su propio historial cuando 10 leads cerrados llegaron a esa etapa; si no, el del grupo (marcado como Probabilidad del grupo). Los objetivos de los datos de ejemplo están muy por encima de las ventas reales, así que lee con cautela las comparaciones con el objetivo.",
+    "whatIf": {
+      "title": "¿Y si…?",
+      "subtitle": "Dos palancas que controla el concesionario. Muévelas para ver cuánto vale cada una en 30 días.",
+      "winBack": "Recuperar leads perdidos por motivos corregibles",
+      "lift": "Convertir más de los leads que llegan (ahora {{now}})",
+      "points": "puntos",
+      "result": "Ingresos adicionales en 30 días",
+      "split": "{{winBack}} de leads recuperados, {{conversion}} de mayor conversión",
+      "share": "Eso es un {{pct}} más sobre el ritmo actual.",
+      "assumptions": "Un escenario, no una predicción. Los leads recuperados se valoran por el valor de su operación (financiación no aprobada, sin respuesta tras el seguimiento). Las conversiones adicionales se valoran por el ingreso medio de cada auto entregado. Ambos usan el ritmo de todo el periodo de datos, llevado a 30 días."
+    }
+  }
+}
