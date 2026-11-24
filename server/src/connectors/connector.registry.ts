@@ -7,7 +7,7 @@ export class ConnectorRegistry {
     list(): ConnectorInfo[] {
         return [
             { id: 'json-file', labelKey: 'connectors.jsonFile', available: true },
-            { id: 'excel', labelKey: 'connectors.excel', available: false },
+            { id: 'excel', labelKey: 'connectors.excel', available: true },
             { id: 'csv', labelKey: 'connectors.csv', available: false },
             { id: 'rest-erp', labelKey: 'connectors.restErp', available: false },
         ];

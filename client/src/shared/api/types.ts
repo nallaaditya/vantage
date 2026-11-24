@@ -11,6 +11,20 @@ export type Meta = S['MetaDto_Output'];
 export type WorkspaceStatus = S['WorkspaceStatusDto_Output'];
 export type IngestSummary = S['IngestSummaryDto_Output'];
 
+export type UploadTicket = S['UploadTicketDto_Output'];
+export type Job = S['JobDto_Output'];
+export type Inspect = S['InspectDto_Output'];
+export type Preview = S['PreviewDto_Output'];
+export type FieldList = S['FieldListDto_Output'];
+export type Batches = S['BatchListDto_Output'];
+export type Connectors = S['ConnectorListDto_Output'];
+export type LeadList = S['LeadListDto_Output'];
+
+export type Lead = LeadList['items'][number];
+/** Which spreadsheet columns feed each field; several columns are joined with `separator`. */
+export type Mapping = Inspect['sheets'][number]['suggested'];
+export type ImportField = FieldList['fields'][number];
+
 export type Metric = Overview['kpis']['revenue'];
 export type BranchRow = Overview['branches'][number];
 export type RepRow = Reps['items'][number];

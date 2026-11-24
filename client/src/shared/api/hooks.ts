@@ -2,7 +2,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ApiParams } from '../filters/filters';
 import { api } from './client';
 import type {
+    Batches,
+    Connectors,
+    FieldList,
     Funnel,
+    Inspect,
+    Job,
+    Mapping,
+    Preview,
     IngestSummary,
     Insights,
     Meta,
@@ -10,6 +17,7 @@ import type {
     Reps,
     WorkspaceStatus,
 } from './types';
+import { toast } from '../toast/toast';
 
 export const keys = {
     status: ['workspace-status'] as const,
@@ -18,6 +26,8 @@ export const keys = {
     funnel: (p: ApiParams) => ['funnel', p] as const,
     reps: (p: ApiParams) => ['reps', p] as const,
     insights: (p: ApiParams) => ['insights', p] as const,
+    jobs: ['jobs'] as const,
+    job: (id: string | undefined) => ['job', id] as const,
 };
 
 export const useWorkspaceStatus = () =>
@@ -72,5 +82,103 @@ export function useResetData() {
     return useMutation({
         mutationFn: () => api.delete<void>('/ingest/data'),
         onSuccess: () => qc.invalidateQueries(),
+    });
+}
+
+export const useConnectors = () =>
+    useQuery({
+        queryKey: ['connectors'],
+        queryFn: () => api.get<Connectors>('/ingest/connectors'),
+    });
+
+export const useBatches = () =>
+    useQuery({
+        queryKey: ['batches'],
+        queryFn: () => api.get<Batches>('/ingest/batches'),
+        staleTime: 0,
+    });
+
+export const useImportFields = () =>
+    useQuery({
+        queryKey: ['import-fields'],
+        queryFn: () => api.get<FieldList>('/imports/fields'),
+        staleTime: Infinity,
+    });
+
+export const isJobActive = (j: Pick<Job, 'status'> | undefined) =>
+    j?.status === 'queued' || j?.status === 'running';
+
+/** Polls every 2 seconds while anything is queued or running, then stops. */
+export const useJobs = () =>
+    useQuery({
+        queryKey: keys.jobs,
+        queryFn: () => api.get<{ items: Job[] }>('/jobs'),
+        staleTime: 0,
+        refetchInterval: (q) => (q.state.data?.items.some(isJobActive) ? 2000 : false),
+    });
+
+export const useJob = (id: string | undefined) =>
+    useQuery({
+        queryKey: keys.job(id),
+        enabled: !!id,
+        queryFn: () => api.get<Job>(`/jobs/${id}`),
+        staleTime: 0,
+        refetchInterval: (q) => (isJobActive(q.state.data) || !q.state.data ? 1500 : false),
+    });
+
+export const useInspect = () =>
+    useMutation({
+        mutationFn: (uploadId: string) => api.post<Inspect>('/imports/inspect', { uploadId }),
+    });
+
+export interface ImportRequest {
+    uploadId: string;
+    sheet: string;
+    mapping: Mapping;
+}
+
+export const usePreview = () =>
+    useMutation({ mutationFn: (r: ImportRequest) => api.post<Preview>('/imports/preview', r) });
+
+export function useStartImport() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (r: ImportRequest) => api.post<{ jobId: string }>('/imports', r),
+        onSuccess: () => qc.invalidateQueries({ queryKey: keys.jobs }),
+    });
+}
+
+export interface ExportRequest {
+    format: 'xlsx' | 'json';
+    filters: Record<string, string>;
+    ids?: string[];
+}
+
+export function useStartExport() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (r: ExportRequest) => api.post<{ jobId: string }>('/exports/leads', r),
+        onSuccess: () => {
+            toast.success('downloads.exportStarted');
+            return qc.invalidateQueries({ queryKey: keys.jobs });
+        },
+    });
+}
+
+export function useDeleteJob() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: (id: string) => api.delete<void>(`/jobs/${id}`),
+        onSuccess: () => qc.invalidateQueries({ queryKey: keys.jobs }),
+    });
+}
+
+/** Asks for a short-lived signed link, then lets the browser download straight from S3. */
+export function useDownloadJobFile() {
+    return useMutation({
+        mutationFn: async (id: string) => {
+            const { url } = await api.get<{ url: string }>(`/jobs/${id}/download`);
+            window.location.assign(url);
+        },
     });
 }

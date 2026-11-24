@@ -67,3 +67,11 @@ export function formatMonth(iso: string): string {
         new Date(`${iso}T00:00:00Z`),
     );
 }
+
+/** '2025-12-31T10:30:00Z' -> "31 Dec 2025, 4:00 pm" in the viewer's own time zone */
+export function formatDateTime(iso: string | null | undefined): string {
+    if (!iso) return '—';
+    return new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
+        new Date(iso),
+    );
+}

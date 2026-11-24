@@ -263,5 +263,146 @@
     "empty": "Nothing needs attention for this view.",
     "summary_other": "{{count}} actions, most urgent first",
     "summary_one": "{{count}} action"
+  },
+  "status": {
+    "new": "New",
+    "contacted": "Contacted",
+    "test_drive": "Test drive",
+    "negotiation": "Negotiation",
+    "order_placed": "Order placed",
+    "delivered": "Delivered",
+    "lost": "Lost"
+  },
+  "downloads": {
+    "title": "Downloads",
+    "subtitle": "Exports and rejected rows from imports are kept here for 7 days.",
+    "empty": "Nothing here yet",
+    "emptyHint": "Export leads or run an import and the files will appear here.",
+    "exportStarted": "Export started. It will appear in Downloads.",
+    "type": {
+      "import_leads": "Lead import",
+      "export_leads": "Leads export"
+    },
+    "status": {
+      "queued": "Waiting",
+      "running": "Running",
+      "succeeded": "Done",
+      "failed": "Failed"
+    },
+    "progress_one": "{{count}} row processed",
+    "progress_other": "{{count}} rows processed",
+    "importResult": "{{saved}} saved, {{rejected}} rejected",
+    "exportResult_one": "{{count}} lead exported",
+    "exportResult_other": "{{count}} leads exported",
+    "download": "Download",
+    "downloadRejected": "Download rejected rows",
+    "delete": "Remove",
+    "expires": "available until {{date}}",
+    "running_one": "{{count}} job running",
+    "running_other": "{{count}} jobs running"
+  },
+  "import": {
+    "title": "Import",
+    "subtitle": "Bring your own data: upload an Excel file, match its columns and load the leads.",
+    "tabsLabel": "Import sections",
+    "tabs": {
+      "upload": "Upload Excel",
+      "connectors": "Connectors",
+      "history": "History"
+    },
+    "back": "Back",
+    "steps": {
+      "label": "Import steps",
+      "upload": "Upload",
+      "map": "Match columns",
+      "review": "Review",
+      "run": "Import"
+    },
+    "upload": {
+      "drop": "Drop an Excel file here",
+      "hint": "Excel (.xlsx) up to 100 MB. The file goes straight to secure storage in parts, so large files are fine. Branches and sales reps in the file must already exist.",
+      "choose": "Choose a file",
+      "uploading": "Uploading {{name}}",
+      "reading": "Reading the workbook"
+    },
+    "map": {
+      "title": "Which column holds what?",
+      "hint": "Each spreadsheet column can feed only one field. Names and models can join several columns into one.",
+      "sheet": "Sheet",
+      "column": "Column",
+      "none": "Do not import",
+      "choose": "Choose a column",
+      "addColumn": "Add another column",
+      "remove": "Remove {{column}}",
+      "separator": "Join with",
+      "example": "e.g.",
+      "required": "Required",
+      "missing": "Still to match: {{fields}}",
+      "next": "Review rows"
+    },
+    "field": {
+      "id": "Lead ID",
+      "customerName": "Customer name",
+      "phone": "Phone",
+      "source": "Source",
+      "model": "Model",
+      "status": "Status",
+      "repId": "Sales rep ID",
+      "branchId": "Branch ID",
+      "createdAt": "Created on",
+      "lastActivityAt": "Last activity",
+      "expectedCloseDate": "Expected close",
+      "dealValue": "Deal value",
+      "lostReason": "Lost reason",
+      "deliveryDate": "Delivery date"
+    },
+    "hint": {
+      "status": "One of: new, contacted, test drive, negotiation, order placed, delivered, lost",
+      "datetime": "A date. Day first is read as 31/12/2025.",
+      "date": "A date. Day first is read as 31/12/2025.",
+      "money": "A number. ₹ and commas are fine."
+    },
+    "review": {
+      "summary": "{{ok}} of the first {{scanned}} rows look good",
+      "rejected_one": "{{count}} row will be rejected",
+      "rejected_other": "{{count}} rows will be rejected",
+      "note": "Only the first rows are checked here. The whole file is checked while importing, and any rejected rows come back as an Excel file with the reason for each.",
+      "problems": "Rows that would be rejected",
+      "willSave": "Rows that will be saved",
+      "row": "Row",
+      "reason": "Why",
+      "start": "Start import"
+    },
+    "run": {
+      "working": "Importing in the background",
+      "leaveHint": "You can leave this page. Progress also shows in Downloads.",
+      "done": "Import finished",
+      "failed": "The import did not finish",
+      "saved_one": "{{formatted}} lead saved",
+      "saved_other": "{{formatted}} leads saved",
+      "rejected_one": "{{formatted}} row rejected",
+      "rejected_other": "{{formatted}} rows rejected",
+      "viewDashboard": "See the dashboard",
+      "another": "Import another file"
+    },
+    "connectors": {
+      "hint": "Sources that can feed the workspace. Excel is ready; the others plug in through the same connector interface.",
+      "ready": "Ready",
+      "soon": "Planned"
+    },
+    "history": {
+      "empty": "No imports yet.",
+      "when": "When",
+      "source": "Source",
+      "file": "File",
+      "saved": "Saved",
+      "rejected": "Rejected"
+    }
+  },
+  "connectors": {
+    "jsonFile": "JSON file (sample dataset)",
+    "excel": "Excel workbook",
+    "csv": "CSV file",
+    "restErp": "ERP / DMS REST API"
   }
 }
